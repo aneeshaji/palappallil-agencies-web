@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Clock, Mail, MapPin, Phone, X } from 'lucide-react';
-import { COMPANY_INFO, PRODUCTS } from '../data/palappallilData';
+import { AnimatePresence, motion } from 'framer-motion';
+import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react';
+import { COMPANY_INFO, DELIVERY_DISTRICTS, PRODUCTS } from '../data/palappallilData';
 
 const INITIAL_FORM = {
   fullName: '',
@@ -12,6 +13,27 @@ const INITIAL_FORM = {
   location: '',
   notes: '',
 };
+
+const QUICK_MODES = [
+  {
+    id: 'retail',
+    label: 'Retail / Home',
+    orderType: 'Retail / Home Purchase',
+    quantity: '1 – 4 Units (Home / Single Set)',
+  },
+  {
+    id: 'bulk',
+    label: 'Bulk / Builder',
+    orderType: 'Builder / Apartment Project',
+    quantity: '15 – 40 Units',
+  },
+  {
+    id: 'showroom',
+    label: 'Showroom Partner',
+    orderType: 'Showroom / Dealer Partnership',
+    quantity: '40+ Units (Wholesale / Trade)',
+  },
+];
 
 export default function InquirySection({
   prefillProduct,
@@ -61,7 +83,10 @@ export default function InquirySection({
       ...prev,
       quantity: qtyMap[prefillTier.id] || prev.quantity,
       orderType: typeMap[prefillTier.id] || prev.orderType,
-      notes: `Interested in ${prefillTier.title} (${prefillTier.unitCount || prefillTier.label} units).`,
+      productLine: prefillTier.productMix || prev.productLine,
+      notes: `Interested in ${prefillTier.title} (${prefillTier.unitCount || prefillTier.label} units${
+        prefillTier.productMix ? ` · ${prefillTier.productMix}` : ''
+      }).`,
     }));
   }, [prefillTier]);
 
@@ -84,6 +109,14 @@ export default function InquirySection({
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
+  };
+
+  const handleQuickMode = (mode) => {
+    setForm((prev) => ({
+      ...prev,
+      orderType: mode.orderType,
+      quantity: mode.quantity,
+    }));
   };
 
   const handleSubmit = (e) => {
@@ -116,6 +149,11 @@ export default function InquirySection({
           your residence directly from our Karunagappally supply hub.
         </p>
 
+        <div className="response-guarantee-pill">
+          <ShieldCheck size={15} />
+          <span>24-Hour Quote Turnaround · Finish Swatch Kits Available</span>
+        </div>
+
         <div className="studio-details-full">
           <div className="studio-detail-line">
             <MapPin size={18} />
@@ -128,14 +166,14 @@ export default function InquirySection({
             <Phone size={18} />
             <div>
               <strong>Phone &amp; WhatsApp</strong>
-              <span>{COMPANY_INFO.phone}</span>
+              <a href={COMPANY_INFO.primaryPhoneHref}>{COMPANY_INFO.phone}</a>
             </div>
           </div>
           <div className="studio-detail-line">
             <Mail size={18} />
             <div>
               <strong>Trade Desk Email</strong>
-              <span>{COMPANY_INFO.email}</span>
+              <a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a>
             </div>
           </div>
           <div className="studio-detail-line">
@@ -146,14 +184,43 @@ export default function InquirySection({
             </div>
           </div>
         </div>
+
+        <div style={{ marginTop: '1.35rem', display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <a
+            href={COMPANY_INFO.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-mint"
+            style={{ padding: '0.72rem 1.3rem', fontSize: '0.82rem' }}
+          >
+            <MessageCircle size={15} /> Chat on WhatsApp
+          </a>
+        </div>
+
+        <div className="coverage-card">
+          <h4>Dispatch Coverage Across Kerala &amp; South India</h4>
+          <div className="coverage-chips">
+            {DELIVERY_DISTRICTS.map((district) => (
+              <span key={district} className="coverage-chip">
+                {district}
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
       <div className="inquiry-form-pane">
         {submittedRef ? (
-          <div className="confirmation-box" role="status">
+          <motion.div
+            className="confirmation-box"
+            role="status"
+            initial={{ opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.35 }}
+          >
             <span className="confirmation-ref">Quote Request Logged · {submittedRef}</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.85rem' }}>
-              <CheckCircle2 size={26} color="#135a47" />
+              <CheckCircle2 size={28} color="#00a890" />
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.85rem', fontWeight: 700 }}>
                 Thank you, {form.fullName}.
               </h3>
@@ -174,27 +241,62 @@ export default function InquirySection({
             <button type="button" className="btn btn-outline" onClick={handleReset}>
               Submit Another Quote Request
             </button>
-          </div>
+          </motion.div>
         ) : (
           <form onSubmit={handleSubmit} noValidate>
+            <div className="inquiry-mode-tabs" role="tablist" aria-label="Quick buyer type">
+              {QUICK_MODES.map((mode) => {
+                const isSelected = form.orderType === mode.orderType;
+                return (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`inquiry-mode-btn ${isSelected ? 'active' : ''}`}
+                    onClick={() => handleQuickMode(mode)}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="inquiryModePillBg"
+                        className="inquiry-mode-pill-bg"
+                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
+                      />
+                    )}
+                    <span>{mode.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+
             {shortlistedProducts.length > 0 && (
               <div className="shortlist-banner">
                 <div className="shortlist-banner-title">
                   Shortlisted Models ({shortlistedProducts.length})
                 </div>
                 <div className="shortlist-chips">
-                  {shortlistedProducts.map((item) => (
-                    <span key={item.id} className="shortlist-chip">
-                      {item.title}
-                      <button
-                        type="button"
-                        aria-label={`Remove ${item.title} from quote list`}
-                        onClick={() => onRemoveShortlist(item.id)}
+                  <AnimatePresence mode="popLayout">
+                    {shortlistedProducts.map((item) => (
+                      <motion.span
+                        layout
+                        key={item.id}
+                        className="shortlist-chip"
+                        initial={{ opacity: 0, scale: 0.85 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.8 }}
+                        transition={{ duration: 0.2 }}
                       >
-                        <X size={13} />
-                      </button>
-                    </span>
-                  ))}
+                        {item.title}
+                        <button
+                          type="button"
+                          aria-label={`Remove ${item.title} from quote list`}
+                          onClick={() => onRemoveShortlist(item.id)}
+                        >
+                          <X size={13} />
+                        </button>
+                      </motion.span>
+                    ))}
+                  </AnimatePresence>
                 </div>
               </div>
             )}
@@ -312,7 +414,16 @@ export default function InquirySection({
               </div>
             </div>
 
-            <div style={{ marginTop: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
+            <div
+              style={{
+                marginTop: '1.5rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '1rem',
+              }}
+            >
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                 Direct trade pricing · Same-day callback
               </span>

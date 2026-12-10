@@ -3,20 +3,25 @@ import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Building2,
+  Home,
   Layers,
   PackageCheck,
   Palette,
   ShieldCheck,
+  Sparkles,
   Store,
   Truck,
 } from 'lucide-react';
+import { SECTORS_SERVED } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
+import { AuroraInnerHero, TiltCard } from '../components/MotionPrimitives';
 import BulkSupplySection from '../components/BulkSupplySection';
 import Process from '../components/Process';
 
 const SERVICES_LIST = [
   {
     icon: PackageCheck,
+    tone: 'electric',
     tag: 'Wholesale & Trade',
     title: 'Bulk Furniture Supply',
     desc: 'High-volume supply of designer wardrobes, dining room tables, and designer dressing tables with tiered wholesale pricing and uniform batch quality.',
@@ -24,6 +29,7 @@ const SERVICES_LIST = [
   },
   {
     icon: Building2,
+    tone: 'coral',
     tag: 'Developers',
     title: 'Builder & Villa Packages',
     desc: 'Turnkey bedroom and dining furniture packages for apartment complexes, gated villas, and residential townships across Kerala.',
@@ -31,6 +37,7 @@ const SERVICES_LIST = [
   },
   {
     icon: Store,
+    tone: 'mint',
     tag: 'B2B Partners',
     title: 'Showroom & Dealer Supply',
     desc: 'Fast-moving designer SKUs stocked at our Karunagappally hub to keep regional furniture showrooms supplied year-round.',
@@ -38,6 +45,7 @@ const SERVICES_LIST = [
   },
   {
     icon: Palette,
+    tone: 'coral',
     tag: 'Customization',
     title: 'Finish & Dimension Tailoring',
     desc: 'Choose from Burma teak, fluted walnut, matte cashmere laminates, honed travertine tops, and 4/6/8-seater configurations.',
@@ -45,6 +53,7 @@ const SERVICES_LIST = [
   },
   {
     icon: ShieldCheck,
+    tone: 'mint',
     tag: 'Engineering',
     title: 'Coastal-Climate Treatment',
     desc: 'Every product is crafted using seasoned timber, BWP-grade substrates, and sealed edges engineered for Kerala’s tropical climate.',
@@ -52,6 +61,7 @@ const SERVICES_LIST = [
   },
   {
     icon: Truck,
+    tone: 'electric',
     tag: 'Logistics',
     title: 'Protected Crating & Delivery',
     desc: 'Multi-layer foam & corner-guarded packaging with dependable logistics from Karunagappally to every district in Kerala and South India.',
@@ -69,14 +79,18 @@ export default function ServicesPage({ onSelectTier }) {
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.35 }}
     >
-      <section className="inner-hero">
-        <div className="inner-breadcrumb">
-          <NavLink to="/">Home</NavLink>
-          <span>/</span>
-          <span>Services</span>
-        </div>
-        <div className="inner-hero-row">
-          <div>
+      <AuroraInnerHero>
+        <div className="inner-hero-container inner-hero-split">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+          >
+            <div className="inner-breadcrumb">
+              <NavLink to="/">Home</NavLink>
+              <span>/</span>
+              <span>Services</span>
+            </div>
             <h1 className="inner-hero-title">
               Supply, Trading &amp; <span className="gradient-span">Bulk Services</span>
             </h1>
@@ -84,13 +98,44 @@ export default function ServicesPage({ onSelectTier }) {
               From single-residence furniture orders to large-scale builder and showroom bulk
               contracts—Palappallil Agencies delivers quality and service since 2018.
             </p>
-          </div>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.5rem' }}>
+              <NavLink to="/contact" className="btn btn-electric">
+                Request Service Quote <ArrowUpRight size={16} />
+              </NavLink>
+              <NavLink to="/collections" className="btn btn-glass-light">
+                Browse 9 Models
+              </NavLink>
+            </div>
+          </motion.div>
 
-          <NavLink to="/contact" className="btn btn-electric">
-            Request Service Quote <ArrowUpRight size={16} />
-          </NavLink>
+          <TiltCard className="inner-hero-card" intensity={5}>
+            <div className="inner-hero-card-head">
+              <span className="inner-hero-card-title">Trade &amp; Supply Snapshot</span>
+              <span className="eyebrow eyebrow-mint" style={{ fontSize: '0.68rem', padding: '0.26rem 0.7rem' }}>
+                Direct Hub
+              </span>
+            </div>
+            <div className="inner-hero-metrics">
+              <div className="inner-hero-metric">
+                <strong>5+ / 10+</strong>
+                <span>Bulk Dining / Wardrobe MOQ</span>
+              </div>
+              <div className="inner-hero-metric">
+                <strong>24 Hours</strong>
+                <span>Itemized Quote Turnaround</span>
+              </div>
+              <div className="inner-hero-metric">
+                <strong>4 Tiers</strong>
+                <span>Home to 40+ Unit Wholesale</span>
+              </div>
+              <div className="inner-hero-metric">
+                <strong>14 Districts</strong>
+                <span>Kerala &amp; South India Reach</span>
+              </div>
+            </div>
+          </TiltCard>
         </div>
-      </section>
+      </AuroraInnerHero>
 
       {/* 6 Core Services Animated Grid */}
       <section className="services-full-band">
@@ -101,7 +146,7 @@ export default function ServicesPage({ onSelectTier }) {
             return (
               <motion.div
                 key={srv.title}
-                className={`service-modern-card ${isHovered ? 'hovered' : ''}`}
+                className={`service-modern-card accent-${srv.tone} ${isHovered ? 'hovered' : ''}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
@@ -128,6 +173,10 @@ export default function ServicesPage({ onSelectTier }) {
                     </li>
                   ))}
                 </ul>
+
+                <NavLink to="/contact" className="service-card-link">
+                  Inquire about {srv.tag} <ArrowUpRight size={14} />
+                </NavLink>
               </motion.div>
             );
           })}
@@ -135,6 +184,42 @@ export default function ServicesPage({ onSelectTier }) {
       </section>
 
       <BulkSupplySection onSelectTier={onSelectTier} />
+
+      {/* Sectors Served Band */}
+      <section className="sectors-band">
+        <div style={{ maxWidth: '1460px', marginInline: 'auto' }}>
+          <span className="eyebrow">Clientele &amp; Trade Segments</span>
+          <h2 className="section-title" style={{ marginTop: '0.65rem' }}>
+            Tailored fulfillment for <span className="gradient-span">every buyer profile</span>
+          </h2>
+        </div>
+
+        <div className="sectors-grid">
+          {SECTORS_SERVED.map((sector, idx) => {
+            const SectorIcon = [Home, Building2, Store, Sparkles][idx % 4];
+            return (
+              <motion.div
+                key={sector.title}
+                className="sector-card"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+              >
+                <div className="sector-card-top">
+                  <span className="sector-badge">{sector.badge}</span>
+                  <span className="sector-icon-chip" aria-hidden="true">
+                    <SectorIcon size={16} />
+                  </span>
+                </div>
+                <h3>{sector.title}</h3>
+                <p>{sector.desc}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
+
       <Process />
     </motion.div>
   );

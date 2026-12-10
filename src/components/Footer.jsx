@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowUp, ArrowUpRight, CheckCircle2, MessageCircle } from 'lucide-react';
 import { COMPANY_INFO } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
 import BrandLogo from './BrandLogo';
@@ -14,69 +16,141 @@ export default function Footer() {
     setCatalogEmail('');
   };
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <footer className="footer-full">
-      <div className="footer-top-full">
-        <div>
-          <BrandLogo inverted />
-          <p style={{ color: 'rgba(255, 255, 255, 0.82)', fontSize: '0.92rem', marginTop: '1.1rem', maxWidth: '38ch' }}>
-            Established in 2018 in Karunagappally, Kerala. Leading supplier and trader of
-            designer wardrobes, dining room tables, and designer dressing tables in retail and bulk.
-          </p>
-        </div>
+      <div className="footer-glow left" aria-hidden="true" />
+      <div className="footer-glow right" aria-hidden="true" />
 
-        <div>
-          <div className="footer-heading">Pages</div>
-          <ul className="footer-list">
-            <li><NavLink to="/">Home</NavLink></li>
-            <li><NavLink to="/about">About Us</NavLink></li>
-            <li><NavLink to="/collections">Products</NavLink></li>
-            <li><NavLink to="/services">Services</NavLink></li>
-            <li><NavLink to="/contact">Contact</NavLink></li>
-          </ul>
-        </div>
+      <div className="footer-inner">
+        {/* Clean Pre-Footer Trade & Showroom CTA Row */}
+        <motion.div
+          className="footer-cta-strip"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45 }}
+        >
+          <div>
+            <span className="eyebrow eyebrow-light">Karunagappally Supply Hub</span>
+            <h2>
+              Furnishing a home or a <span className="text-mint">40+ unit project?</span>
+            </h2>
+          </div>
+          <div className="footer-cta-actions">
+            <NavLink to="/contact" className="btn btn-mint">
+              Request Trade Quote <ArrowUpRight size={15} />
+            </NavLink>
+            <a
+              href={COMPANY_INFO.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-white-outline"
+            >
+              <MessageCircle size={15} /> WhatsApp Desk
+            </a>
+          </div>
+        </motion.div>
 
-        <div>
-          <div className="footer-heading">Product Lines</div>
-          <ul className="footer-list">
-            <li><NavLink to="/collections/wardrobes">Designer Wardrobes</NavLink></li>
-            <li><NavLink to="/collections/dining">Dining Room Tables</NavLink></li>
-            <li><NavLink to="/collections/dressing">Designer Dressing Tables</NavLink></li>
-            <li>{COMPANY_INFO.phone}</li>
-            <li>{COMPANY_INFO.email}</li>
-          </ul>
-        </div>
-
-        <div>
-          <div className="footer-heading">Get Wholesale Catalog</div>
-          <p style={{ fontSize: '0.88rem', color: 'rgba(255, 255, 255, 0.8)' }}>
-            Receive our latest product catalog with dimensions, finish options, and bulk pricing.
-          </p>
-          {subscribed ? (
-            <p style={{ marginTop: '0.85rem', fontSize: '0.88rem', color: '#FFD36E', fontWeight: 600 }}>
-              Thank you! Our Karunagappally sales desk will send the catalog shortly.
+        <div className="footer-top-full">
+          <div>
+            <BrandLogo inverted />
+            <p
+              style={{
+                color: 'rgba(255, 255, 255, 0.82)',
+                fontSize: '0.9rem',
+                marginTop: '1.1rem',
+                maxWidth: '38ch',
+              }}
+            >
+              Established in 2018 in Karunagappally, Kerala. Leading supplier and trader of
+              designer wardrobes, dining room tables, and designer dressing tables in retail and bulk.
             </p>
-          ) : (
-            <form className="newsletter-form" onSubmit={handleCatalogRequest}>
-              <input
-                type="email"
-                aria-label="Email address for wholesale catalog"
-                placeholder="Enter your email"
-                value={catalogEmail}
-                onChange={(e) => setCatalogEmail(e.target.value)}
-                required
-              />
-              <button type="submit" className="btn btn-electric" style={{ padding: '0.75rem 1.35rem' }}>
-                Send
-              </button>
-            </form>
-          )}
-        </div>
-      </div>
 
-      <div className="footer-bottom-full">
-        <span>© {new Date().getFullYear()} Palappallil Agencies · Karunagappally, Kerala, India.</span>
-        <span>Designer Wardrobes · Dining Room Tables · Dressing Tables</span>
+            <div className="footer-meta-lines">
+              <span>{COMPANY_INFO.location}</span>
+              <span className="footer-meta-hours">{COMPANY_INFO.hours}</span>
+            </div>
+          </div>
+
+          <div>
+            <div className="footer-heading">Explore</div>
+            <ul className="footer-list">
+              <li><NavLink to="/">Home</NavLink></li>
+              <li><NavLink to="/about">About Us</NavLink></li>
+              <li><NavLink to="/collections">Products (9 Models)</NavLink></li>
+              <li><NavLink to="/services">Services &amp; Bulk</NavLink></li>
+              <li><NavLink to="/contact">Request Quote</NavLink></li>
+            </ul>
+          </div>
+
+          <div>
+            <div className="footer-heading">Furniture &amp; Desk</div>
+            <ul className="footer-list">
+              <li><NavLink to="/collections/wardrobes">Designer Wardrobes</NavLink></li>
+              <li><NavLink to="/collections/dining">Dining Room Tables</NavLink></li>
+              <li><NavLink to="/collections/dressing">Designer Dressing Tables</NavLink></li>
+              <li><a href={COMPANY_INFO.primaryPhoneHref}>{COMPANY_INFO.phone}</a></li>
+              <li><a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <div className="footer-heading">Get Wholesale Catalog</div>
+            <p style={{ fontSize: '0.88rem', color: 'rgba(255, 255, 255, 0.8)' }}>
+              Receive our latest product catalog with dimensions, finish swatches, and bulk rate sheets.
+            </p>
+            {subscribed ? (
+              <motion.div
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                style={{
+                  marginTop: '0.95rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.5rem',
+                  fontSize: '0.86rem',
+                  color: '#7ef6e2',
+                  fontWeight: 600,
+                }}
+              >
+                <CheckCircle2 size={18} />
+                <span>Catalog request sent! Our sales desk will email you shortly.</span>
+              </motion.div>
+            ) : (
+              <form className="newsletter-form" onSubmit={handleCatalogRequest}>
+                <input
+                  type="email"
+                  aria-label="Email address for wholesale catalog"
+                  placeholder="Enter your email"
+                  value={catalogEmail}
+                  onChange={(e) => setCatalogEmail(e.target.value)}
+                  required
+                />
+                <button
+                  type="submit"
+                  className="btn btn-electric"
+                  style={{ padding: '0.72rem 1.3rem', flexShrink: 0 }}
+                >
+                  Send
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+
+        <div className="footer-bottom-full">
+          <span>
+            © {new Date().getFullYear()} Palappallil Agencies · Karunagappally, Kollam, Kerala.
+          </span>
+          <span>Serving Kollam · Kochi · Thiruvananthapuram · South India</span>
+          <button type="button" className="footer-top-btn" onClick={scrollToTop}>
+            Back to Top <ArrowUp size={13} />
+          </button>
+        </div>
       </div>
     </footer>
   );

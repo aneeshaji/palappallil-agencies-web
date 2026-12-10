@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { ABOUT_IMAGE } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
+import { ParallaxMedia } from './MotionPrimitives';
 
 export default function AboutSection({ compact = false }) {
   return (
@@ -13,13 +14,21 @@ export default function AboutSection({ compact = false }) {
         viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.55 }}
       >
-        <img
+        <ParallaxMedia
           src={ABOUT_IMAGE}
           alt="Seasoned timber samples, marble slabs, brushed brass hardware, and architectural layouts at Palappallil Agencies"
-        />
-        <div className="split-media-tag">
-          Karunagappally, Kerala · Est. 2018
-        </div>
+          className="split-media-inner"
+        >
+          <motion.div
+            className="split-media-tag"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+          >
+            Karunagappally, Kerala · Est. 2018
+          </motion.div>
+        </ParallaxMedia>
       </motion.div>
 
       <motion.div
@@ -45,26 +54,77 @@ export default function AboutSection({ compact = false }) {
         </p>
 
         <div className="split-feature-rows">
-          <div className="split-feature-row">
+          <motion.div
+            className="split-feature-row"
+            initial={{ opacity: 0, x: 16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.08 }}
+          >
             <CheckCircle2 size={20} className="icon-indigo" />
             <div>
               <h4>Coastal-Grade Durability</h4>
               <p>Seasoned wood, BWP-grade cores, and matte PU finishes made for Kerala humidity.</p>
             </div>
-          </div>
-          <div className="split-feature-row">
+          </motion.div>
+          <motion.div
+            className="split-feature-row"
+            initial={{ opacity: 0, x: 16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.16 }}
+          >
             <CheckCircle2 size={20} className="icon-coral" />
             <div>
               <h4>Seamless Bulk Fulfillment</h4>
               <p>Uniform batch finishes, protective trade crating, and responsive volume pricing.</p>
             </div>
-          </div>
+          </motion.div>
+          <motion.div
+            className="split-feature-row"
+            initial={{ opacity: 0, x: 16 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.24 }}
+          >
+            <CheckCircle2 size={20} className="icon-mint" />
+            <div>
+              <h4>Retail &amp; Wholesale Ready</h4>
+              <p>Order a single centerpiece for your home or 40+ matched units for multi-floor projects.</p>
+            </div>
+          </motion.div>
         </div>
 
+        {!compact && (
+          <motion.div
+            className="about-promise-box"
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+          >
+            <div>
+              <strong>2018</strong>
+              <span>Serving Kerala since</span>
+            </div>
+            <div>
+              <strong>20+</strong>
+              <span>Humidity-tested finishes</span>
+            </div>
+            <div>
+              <strong>14 Districts</strong>
+              <span>Scheduled delivery reach</span>
+            </div>
+          </motion.div>
+        )}
+
         {compact && (
-          <div style={{ marginTop: '1.75rem' }}>
+          <div style={{ marginTop: '1.75rem', display: 'flex', flexWrap: 'wrap', gap: '0.85rem' }}>
             <NavLink to="/about" className="btn btn-outline">
               Read Our Story &amp; Standards <ArrowUpRight size={15} />
+            </NavLink>
+            <NavLink to="/contact" className="btn btn-electric">
+              Visit or Contact Us <ArrowUpRight size={15} />
             </NavLink>
           </div>
         )}

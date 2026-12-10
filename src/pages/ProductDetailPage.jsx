@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowUpRight, Check, Plus } from 'lucide-react';
-import { PRODUCTS } from '../data/palappallilData';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowLeft, ArrowUpRight, Check, Plus, ShieldCheck, Sparkles } from 'lucide-react';
+import { CATEGORY_CARE_GUIDES, PRODUCTS } from '../data/palappallilData';
 import { NavLink, useRouter } from '../context/RouterContext';
 import ProductDiagram from '../components/ProductDiagram';
 
@@ -16,12 +17,20 @@ export default function ProductDetailPage({
   const [selectedVariant, setSelectedVariant] = useState(product.variants[0]);
   const [selectedSwatch, setSelectedSwatch] = useState(product.swatches[0]);
   const [orderMode, setOrderMode] = useState('Bulk Trade (10+ Units)');
+  const [galleryMode, setGalleryMode] = useState('photo');
 
   const isShortlisted = shortlistIds.includes(product.id);
   const related = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 3);
+  const careGuide = CATEGORY_CARE_GUIDES[product.categorySlug];
+  const suiteProduct = careGuide ? PRODUCTS.find((p) => p.id === careGuide.suitePairId) : null;
 
   return (
-    <div className="page-enter">
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.35 }}
+    >
       {/* Top Breadcrumb Bar */}
       <div className="product-crumb-bar">
         <div className="inner-breadcrumb" style={{ marginBottom: 0 }}>
@@ -44,13 +53,81 @@ export default function ProductDetailPage({
       <section className="product-detail-split">
         <div className="product-gallery-pane">
           <div className="sticky-photo-wrap">
-            <img src={product.image} alt={product.title} />
+            <div className="gallery-mode-switcher" role="tablist" aria-label="Preview mode">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={galleryMode === 'photo'}
+                className={`gallery-mode-btn ${galleryMode === 'photo' ? 'active' : ''}`}
+                onClick={() => setGalleryMode('photo')}
+              >
+                Studio Photo
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={galleryMode === 'blueprint'}
+                className={`gallery-mode-btn ${galleryMode === 'blueprint' ? 'active' : ''}`}
+                onClick={() => setGalleryMode('blueprint')}
+              >
+                Elevation Blueprint
+              </button>
+            </div>
+
+            <AnimatePresence mode="wait">
+              {galleryMode === 'photo' ? (
+                <motion.img
+                  key={`photo-${product.id}`}
+                  src={product.image}
+                  alt={product.title}
+                  initial={{ opacity: 0, scale: 1.04 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                />
+              ) : (
+                <motion.div
+                  key={`blueprint-${product.id}`}
+                  className="gallery-blueprint-stage"
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.32 }}
+                >
+                  <ProductDiagram type={product.diagramType} dimensions={product.dimensions} />
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {product.warranty && (
+              <div className="warranty-preview-chip">
+                <ShieldCheck size={15} />
+                <span>{product.warranty}</span>
+              </div>
+            )}
+
             <div className="swatch-preview-chip">
               <span
                 className="swatch-preview-dot"
                 style={{ backgroundColor: selectedSwatch.hex }}
               />
               <span>Selected Finish: {selectedSwatch.name}</span>
+            </div>
+
+            <div className="gallery-finish-strip" aria-label="Quick finish tone switch">
+              {product.swatches.map((swatch) => (
+                <button
+                  key={swatch.name}
+                  type="button"
+                  title={swatch.name}
+                  aria-label={`Select ${swatch.name} finish`}
+                  className={`gallery-finish-dot ${
+                    selectedSwatch.name === swatch.name ? 'active' : ''
+                  }`}
+                  style={{ backgroundColor: swatch.hex }}
+                  onClick={() => setSelectedSwatch(swatch)}
+                />
+              ))}
             </div>
           </div>
         </div>
@@ -135,6 +212,59 @@ export default function ProductDetailPage({
             </div>
           </div>
 
+          {/* Key Material & Finish Highlights */}
+          <div className="config-group">
+            <label>Key Craftsmanship Highlights</label>
+            <div className="detail-finishes-list">
+              {product.finishes.map((fin) => (
+                <span key={fin} className="detail-finish-tag">
+                  <Sparkles size={12} /> {fin}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Live Configuration Summary */}
+          <div className="order-summary-card">
+            <div>
+              <span>Configured Size</span>
+              <motion.strong
+                key={selectedVariant}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                {selectedVariant}
+              </motion.strong>
+            </div>
+            <div>
+              <span>Finish Tone</span>
+              <motion.strong
+                key={selectedSwatch.name}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                {selectedSwatch.name}
+              </motion.strong>
+            </div>
+            <div>
+              <span>Order Tier</span>
+              <motion.strong
+                key={orderMode}
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                {orderMode}
+              </motion.strong>
+            </div>
+            <div>
+              <span>Estimated Dispatch</span>
+              <strong>{product.leadTime} from Karunagappally</strong>
+            </div>
+          </div>
+
           {/* Action CTA Row */}
           <div className="detail-cta-row">
             <button
@@ -172,13 +302,48 @@ export default function ProductDetailPage({
           </div>
 
           <div className="specs-table">
-            {product.specsTable.map((row) => (
-              <div key={row.label} className="specs-table-row">
+            {product.specsTable.map((row, idx) => (
+              <motion.div
+                key={row.label}
+                className="specs-table-row"
+                initial={{ opacity: 0, x: -12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.3, delay: idx * 0.06 }}
+              >
                 <span>{row.label}</span>
                 <strong>{row.value}</strong>
-              </div>
+              </motion.div>
             ))}
           </div>
+
+          {/* Coastal Care & Suite Pairing */}
+          {careGuide && (
+            <div className="care-suite-grid">
+              <div className="care-guide-card">
+                <h4>{careGuide.careTitle}</h4>
+                <p>{careGuide.careText}</p>
+              </div>
+              {suiteProduct && (
+                <div className="suite-pair-card">
+                  <div>
+                    <span className="eyebrow" style={{ fontSize: '0.66rem', padding: '0.24rem 0.65rem' }}>
+                      Suite Pairing
+                    </span>
+                    <h4 style={{ marginTop: '0.5rem' }}>{careGuide.suitePairLabel}</h4>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-outline"
+                    style={{ alignSelf: 'flex-start', padding: '0.5rem 1rem', fontSize: '0.78rem' }}
+                    onClick={() => navigate(`/product/${suiteProduct.id}`)}
+                  >
+                    View {suiteProduct.title.split(' ')[0]} <ArrowUpRight size={14} />
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
@@ -188,7 +353,7 @@ export default function ProductDetailPage({
           <div>
             <span className="eyebrow">Continue Exploring</span>
             <h2 className="section-title" style={{ marginTop: '0.6rem' }}>
-              Companion <span className="highlight-coral">Pieces</span>
+              Companion <span className="gradient-span">Pieces</span>
             </h2>
           </div>
           <NavLink to="/collections" className="btn btn-outline">
@@ -197,29 +362,57 @@ export default function ProductDetailPage({
         </div>
 
         <div className="bright-catalog-grid">
-          {related.map((item) => (
-            <article
-              key={item.id}
-              className="bright-product-tile"
-              onClick={() => navigate(`/product/${item.id}`)}
-              tabIndex={0}
-              role="button"
-            >
-              <div className="bright-tile-media">
-                <img src={item.image} alt={item.title} />
-                <span className={`product-badge tone-${item.badgeTone}`}>{item.category}</span>
-                <span className="bright-dim-pill">{item.dimensions}</span>
-              </div>
-              <div className="bright-tile-body">
-                <h3 className="bright-title">{item.title}</h3>
-                <span className="bright-cta">
-                  Open Product Page <ArrowUpRight size={15} />
-                </span>
-              </div>
-            </article>
-          ))}
+          {related.map((item) => {
+            const itemShortlisted = shortlistIds.includes(item.id);
+            return (
+              <article
+                key={item.id}
+                className="bright-product-tile"
+                onClick={() => navigate(`/product/${item.id}`)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    navigate(`/product/${item.id}`);
+                  }
+                }}
+                tabIndex={0}
+                role="button"
+                aria-label={`Open ${item.title} details`}
+              >
+                <div className="bright-tile-media">
+                  <img src={item.image} alt={item.title} />
+                  <span className={`product-badge tone-${item.badgeTone}`}>{item.category}</span>
+                  <span className="bright-dim-pill">{item.dimensions}</span>
+                </div>
+                <div className="bright-tile-body">
+                  <div className="bright-meta-row">
+                    <span>{item.series}</span>
+                    <span className="moq-tag">{item.moq}</span>
+                  </div>
+                  <h3 className="bright-title">{item.title}</h3>
+                  <p className="bright-excerpt">{item.excerpt}</p>
+                  <div className="bright-actions">
+                    <span className="bright-cta">
+                      Open Product Page <ArrowUpRight size={15} />
+                    </span>
+                    <button
+                      type="button"
+                      className={`shortlist-pill ${itemShortlisted ? 'added' : ''}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleShortlist(item.id);
+                      }}
+                    >
+                      {itemShortlisted ? <Check size={14} /> : <Plus size={14} />}
+                      {itemShortlisted ? 'Shortlisted' : 'Add to Quote'}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
-    </div>
+    </motion.div>
   );
 }

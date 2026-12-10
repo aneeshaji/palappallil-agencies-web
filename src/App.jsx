@@ -32,8 +32,8 @@ function AppShell() {
     navigate('/contact');
   };
 
-  const handleSelectTier = (tier, unitCount) => {
-    setPrefillTier({ ...tier, unitCount });
+  const handleSelectTier = (tier, unitCount, productMix) => {
+    setPrefillTier({ ...tier, unitCount, productMix });
     navigate('/contact');
   };
 
@@ -93,12 +93,22 @@ function AppShell() {
       );
     }
 
-    return <HomePage key="home" onSelectTier={handleSelectTier} />;
+    return (
+      <HomePage
+        key="home"
+        onSelectTier={handleSelectTier}
+        shortlistIds={shortlistIds}
+        onToggleShortlist={handleToggleShortlist}
+      />
+    );
   };
 
   return (
     <>
-      <Navbar shortlistCount={shortlistIds.length} />
+      <Navbar
+        shortlistIds={shortlistIds}
+        onToggleShortlist={handleToggleShortlist}
+      />
       <main>
         <AnimatePresence mode="wait">{renderPage()}</AnimatePresence>
       </main>

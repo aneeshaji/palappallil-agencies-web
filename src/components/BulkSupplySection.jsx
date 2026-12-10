@@ -3,12 +3,22 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, SlidersHorizontal } from 'lucide-react';
 import { BULK_TIERS } from '../data/palappallilData';
 
+const MIX_OPTIONS = [
+  'Mixed / Full Bedroom & Dining Package',
+  'Designer Wardrobes',
+  'Dining Room Tables',
+  'Designer Dressing Tables',
+];
+
 export default function BulkSupplySection({ onSelectTier }) {
   const [unitCount, setUnitCount] = useState(18);
+  const [productMix, setProductMix] = useState(MIX_OPTIONS[0]);
 
   const activeTier =
     BULK_TIERS.find((t) => unitCount >= t.min && unitCount <= t.max) ||
     BULK_TIERS[BULK_TIERS.length - 1];
+
+  const sliderProgress = ((unitCount - 1) / (60 - 1)) * 100;
 
   return (
     <section id="trade" className="bulk-full-split">
@@ -46,8 +56,19 @@ export default function BulkSupplySection({ onSelectTier }) {
             value={unitCount}
             aria-label="Estimated order volume in units"
             className="volume-range"
+            style={{
+              background: `linear-gradient(90deg, var(--electric) 0%, var(--coral) ${sliderProgress}%, rgba(15, 23, 42, 0.1) ${sliderProgress}%)`,
+            }}
             onChange={(e) => setUnitCount(Number(e.target.value))}
           />
+
+          <div className="slider-ticks" aria-hidden="true">
+            <span>1</span>
+            <span>15</span>
+            <span>30</span>
+            <span>45</span>
+            <span>60+</span>
+          </div>
 
           <div className="tier-quick-row">
             {BULK_TIERS.map((tier) => (
@@ -61,6 +82,22 @@ export default function BulkSupplySection({ onSelectTier }) {
                 <small>{tier.badge}</small>
               </button>
             ))}
+          </div>
+
+          <div className="product-mix-block">
+            <label>Select Furniture Mix</label>
+            <div className="variant-pills">
+              {MIX_OPTIONS.map((mix) => (
+                <button
+                  key={mix}
+                  type="button"
+                  className={`variant-pill ${productMix === mix ? 'active' : ''}`}
+                  onClick={() => setProductMix(mix)}
+                >
+                  {mix === 'Mixed / Full Bedroom & Dining Package' ? 'Mixed Suite Package' : mix}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -81,12 +118,24 @@ export default function BulkSupplySection({ onSelectTier }) {
             <h3 className="tier-panel-title">{activeTier.title}</h3>
             <p className="tier-panel-desc">{activeTier.description}</p>
 
+            {activeTier.idealFor && (
+              <div className="tier-ideal-banner">
+                Selected Mix: {productMix} · Ideal for: {activeTier.idealFor}
+              </div>
+            )}
+
             <div className="tier-perks-grid">
-              {activeTier.perks.map((perk) => (
-                <div key={perk} className="tier-perk-item">
+              {activeTier.perks.map((perk, idx) => (
+                <motion.div
+                  key={perk}
+                  className="tier-perk-item"
+                  initial={{ opacity: 0, x: -10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.25, delay: idx * 0.05 }}
+                >
                   <Check size={15} />
                   <span>{perk}</span>
-                </div>
+                </motion.div>
               ))}
             </div>
           </motion.div>
@@ -98,9 +147,9 @@ export default function BulkSupplySection({ onSelectTier }) {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             className="btn btn-white-solid"
-            onClick={() => onSelectTier(activeTier, unitCount)}
+            onClick={() => onSelectTier(activeTier, unitCount, productMix)}
           >
-            Request Quote for {unitCount} Units <ArrowUpRight size={16} />
+            Request Quote for {unitCount} {unitCount === 1 ? 'Unit' : 'Units'} <ArrowUpRight size={16} />
           </motion.button>
         </div>
       </div>

@@ -42,6 +42,21 @@ export default function ProductDiagram({ type, dimensions }) {
             <motion.line x1="146" y1="104" x2="198" y2="104" opacity="0.55" {...drawProps} />
           </g>
         );
+      case 'wardrobe-walkin':
+        return (
+          <g stroke="currentColor" strokeWidth="1.4" fill="none">
+            <motion.rect x="34" y="16" width="172" height="124" rx="2" {...drawProps} />
+            <motion.line x1="34" y1="42" x2="206" y2="42" {...drawProps} />
+            <motion.line x1="91" y1="16" x2="91" y2="140" {...drawProps} />
+            <motion.line x1="148" y1="16" x2="148" y2="140" {...drawProps} />
+            <motion.line x1="102" y1="50" x2="102" y2="132" opacity="0.35" {...drawProps} />
+            <motion.line x1="114" y1="50" x2="114" y2="132" opacity="0.35" {...drawProps} />
+            <motion.line x1="126" y1="50" x2="126" y2="132" opacity="0.35" {...drawProps} />
+            <motion.line x1="138" y1="50" x2="138" y2="132" opacity="0.35" {...drawProps} />
+            <motion.line x1="85" y1="74" x2="85" y2="102" strokeWidth="2.4" {...drawProps} />
+            <motion.line x1="154" y1="74" x2="154" y2="102" strokeWidth="2.4" {...drawProps} />
+          </g>
+        );
       case 'dining-timber':
         return (
           <g stroke="currentColor" strokeWidth="1.4" fill="none">
@@ -68,6 +83,18 @@ export default function ProductDiagram({ type, dimensions }) {
             <motion.line x1="20" y1="136" x2="220" y2="136" opacity="0.35" {...drawProps} />
           </g>
         );
+      case 'dining-round':
+        return (
+          <g stroke="currentColor" strokeWidth="1.4" fill="none">
+            <motion.ellipse cx="120" cy="62" rx="74" ry="12" {...drawProps} />
+            <motion.path d="M46,62 L46,70 Q120,84 194,70 L194,62" {...drawProps} />
+            <motion.rect x="98" y="74" width="44" height="62" rx="3" {...drawProps} />
+            <motion.line x1="108" y1="78" x2="108" y2="132" opacity="0.4" {...drawProps} />
+            <motion.line x1="120" y1="78" x2="120" y2="132" opacity="0.4" {...drawProps} />
+            <motion.line x1="132" y1="78" x2="132" y2="132" opacity="0.4" {...drawProps} />
+            <motion.line x1="36" y1="136" x2="204" y2="136" opacity="0.35" {...drawProps} />
+          </g>
+        );
       case 'dressing-arched':
         return (
           <g stroke="currentColor" strokeWidth="1.4" fill="none">
@@ -79,6 +106,17 @@ export default function ProductDiagram({ type, dimensions }) {
             <circle cx="154" cy="97" r="2.2" fill="currentColor" />
             <motion.line x1="62" y1="108" x2="62" y2="138" {...drawProps} />
             <motion.line x1="178" y1="108" x2="178" y2="138" {...drawProps} />
+          </g>
+        );
+      case 'dressing-hollywood':
+        return (
+          <g stroke="currentColor" strokeWidth="1.4" fill="none">
+            <motion.rect x="46" y="20" width="58" height="118" rx="3" {...drawProps} />
+            <motion.rect x="52" y="26" width="46" height="106" rx="2" opacity="0.35" {...drawProps} />
+            <motion.rect x="104" y="76" width="90" height="26" rx="2" {...drawProps} />
+            <motion.line x1="104" y1="89" x2="194" y2="89" opacity="0.5" {...drawProps} />
+            <motion.rect x="148" y="102" width="46" height="36" rx="2" {...drawProps} />
+            <motion.line x1="112" y1="102" x2="112" y2="138" {...drawProps} />
           </g>
         );
       case 'dressing-console':

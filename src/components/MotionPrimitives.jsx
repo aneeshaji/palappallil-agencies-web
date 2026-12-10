@@ -15,16 +15,16 @@ export function ScrollProgressBar() {
   return <motion.div className="scroll-progress-bar" style={{ scaleX }} aria-hidden="true" />;
 }
 
-export function TiltCard({ children, className = '', style = {} }) {
+export function TiltCard({ children, className = '', style = {}, intensity = 7 }) {
   const ref = useRef(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
 
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [7, -7]), {
+  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [intensity, -intensity]), {
     stiffness: 240,
     damping: 22,
   });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-7, 7]), {
+  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-intensity, intensity]), {
     stiffness: 240,
     damping: 22,
   });
@@ -46,7 +46,7 @@ export function TiltCard({ children, className = '', style = {} }) {
       ref={ref}
       className={className}
       style={{
-        transformPerspective: 1000,
+        transformPerspective: 1100,
         rotateX,
         rotateY,
         ...style,
@@ -59,7 +59,7 @@ export function TiltCard({ children, className = '', style = {} }) {
   );
 }
 
-export function AnimatedNumber({ value }) {
+export function AnimatedNumber({ value, noComma = false }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.4 });
   const numericMatch = String(value).match(/\d[\d,]*/);
@@ -77,7 +77,7 @@ export function AnimatedNumber({ value }) {
       const progress = Math.min((now - start) / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(eased * target);
-      const formatted = target >= 1000 ? current.toLocaleString() : String(current);
+      const formatted = !noComma && target >= 1000 ? current.toLocaleString() : String(current);
       setDisplay(String(value).replace(/\d[\d,]*/, formatted));
       if (progress < 1) {
         frame = requestAnimationFrame(tick);
@@ -86,7 +86,65 @@ export function AnimatedNumber({ value }) {
 
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [isInView, target, value]);
+  }, [isInView, target, value, noComma]);
 
   return <span ref={ref}>{target !== null ? display : value}</span>;
+}
+
+export function AuroraInnerHero({ children, className = '' }) {
+  const [pointer, setPointer] = useState({ x: 60, y: 35 });
+
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setPointer({
+      x: ((e.clientX - rect.left) / rect.width) * 100,
+      y: ((e.clientY - rect.top) / rect.height) * 100,
+    });
+  };
+
+  return (
+    <section className={`inner-hero ${className}`.trim()} onMouseMove={handleMouseMove}>
+      <div
+        className="hero-spotlight"
+        style={{
+          background: `radial-gradient(560px circle at ${pointer.x}% ${pointer.y}%, rgba(91, 75, 255, 0.13), transparent 62%)`,
+        }}
+        aria-hidden="true"
+      />
+      <motion.div
+        className="inner-aurora-blob left"
+        animate={{ x: [0, 32, -16, 0], y: [0, -22, 18, 0], scale: [1, 1.12, 0.95, 1] }}
+        transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
+        aria-hidden="true"
+      />
+      <motion.div
+        className="inner-aurora-blob right"
+        animate={{ x: [0, -28, 22, 0], y: [0, 24, -18, 0], scale: [1, 0.94, 1.1, 1] }}
+        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
+        aria-hidden="true"
+      />
+      {children}
+    </section>
+  );
+}
+
+export function ParallaxMedia({ src, alt, className = '', children }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
+  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1.12, 1.06, 1.12]);
+
+  return (
+    <div ref={ref} className={className} style={{ overflow: 'hidden' }}>
+      <motion.img
+        src={src}
+        alt={alt}
+        style={{ y, scale, width: '100%', height: '100%', objectFit: 'cover' }}
+      />
+      {children}
+    </div>
+  );
 }

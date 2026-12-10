@@ -1,27 +1,56 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Layers, ShieldCheck, Sparkles, Truck } from 'lucide-react';
-import { CATEGORY_DOORS, HERO_SHOWCASE } from '../data/palappallilData';
+import {
+  ArrowUpRight,
+  Building2,
+  Check,
+  CheckCircle2,
+  Home,
+  Layers,
+  Plus,
+  ShieldCheck,
+  Sparkles,
+  Store,
+  Truck,
+} from 'lucide-react';
+import {
+  CATEGORY_DOORS,
+  FEATURED_PRODUCT_IDS,
+  HERO_SHOWCASE,
+  PRODUCTS,
+  SECTORS_SERVED,
+} from '../data/palappallilData';
 import { NavLink, useRouter } from '../context/RouterContext';
 import { TiltCard } from '../components/MotionPrimitives';
 import MarqueeStrip from '../components/MarqueeStrip';
 import StatsStrip from '../components/StatsStrip';
 import AboutSection from '../components/AboutSection';
 import MaterialExplorer from '../components/MaterialExplorer';
+import Process from '../components/Process';
 import Testimonials from '../components/Testimonials';
 
-export default function HomePage({ onSelectTier }) {
+export default function HomePage({
+  onSelectTier,
+  shortlistIds = [],
+  onToggleShortlist = () => {},
+}) {
   const { navigate } = useRouter();
   const [activeSlide, setActiveSlide] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
   const [pointer, setPointer] = useState({ x: 50, y: 40 });
   const current = HERO_SHOWCASE[activeSlide];
 
+  const featuredModels = FEATURED_PRODUCT_IDS.map((id) =>
+    PRODUCTS.find((p) => p.id === id)
+  ).filter(Boolean);
+
   useEffect(() => {
+    if (heroPaused) return undefined;
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SHOWCASE.length);
     }, 5200);
     return () => clearInterval(timer);
-  }, []);
+  }, [heroPaused]);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -39,7 +68,12 @@ export default function HomePage({ onSelectTier }) {
       transition={{ duration: 0.3 }}
     >
       {/* Dynamic Interactive Aurora Hero */}
-      <section className="hero-dynamic" onMouseMove={handleMouseMove}>
+      <section
+        className="hero-dynamic"
+        onMouseMove={handleMouseMove}
+        onMouseEnter={() => setHeroPaused(true)}
+        onMouseLeave={() => setHeroPaused(false)}
+      >
         <div
           className="hero-spotlight"
           style={{
@@ -102,6 +136,23 @@ export default function HomePage({ onSelectTier }) {
             </motion.p>
 
             <motion.div
+              className="hero-trust-row"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.2 }}
+            >
+              <span className="hero-trust-pill">
+                <CheckCircle2 size={14} /> Retail &amp; Bulk Ready
+              </span>
+              <span className="hero-trust-pill">
+                <CheckCircle2 size={14} /> BWP Coastal Cores
+              </span>
+              <span className="hero-trust-pill">
+                <CheckCircle2 size={14} /> 7–21 Day Dispatch
+              </span>
+            </motion.div>
+
+            <motion.div
               className="hero-dynamic-ctas"
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -140,6 +191,15 @@ export default function HomePage({ onSelectTier }) {
                       <small>{item.num}</small>
                       <strong>{item.category}</strong>
                     </span>
+                    {isSelected && !heroPaused && (
+                      <motion.span
+                        key={`progress-${activeSlide}`}
+                        className="morph-tab-progress"
+                        initial={{ scaleX: 0 }}
+                        animate={{ scaleX: 1 }}
+                        transition={{ duration: 5.2, ease: 'linear' }}
+                      />
+                    )}
                   </button>
                 );
               })}
@@ -159,6 +219,7 @@ export default function HomePage({ onSelectTier }) {
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <img src={current.image} alt={`${current.title} — ${current.category}`} />
+                  <div className="stage-scrim" aria-hidden="true" />
 
                   <div className="stage-glass-top">
                     <span className="stage-chip-live">
@@ -233,7 +294,7 @@ export default function HomePage({ onSelectTier }) {
             </h2>
           </div>
           <NavLink to="/collections" className="btn btn-outline">
-            Full Catalog <ArrowUpRight size={15} />
+            Full Catalog (9 Models) <ArrowUpRight size={15} />
           </NavLink>
         </motion.div>
 
@@ -253,6 +314,7 @@ export default function HomePage({ onSelectTier }) {
               <div className="door-img-wrap">
                 <img src={door.image} alt={door.category} />
                 <span className="door-num-badge">{door.num}</span>
+                {door.highlight && <span className="door-highlight-pill">{door.highlight}</span>}
               </div>
               <div className={`door-gradient-footer tone-${door.tone}`}>
                 <div>
@@ -269,9 +331,147 @@ export default function HomePage({ onSelectTier }) {
         </div>
       </section>
 
+      {/* Flagship Bestseller Models Preview */}
+      <section className="featured-models-band">
+        <div className="full-header-bar">
+          <div>
+            <span className="eyebrow eyebrow-coral">Flagship Models</span>
+            <h2 className="section-title" style={{ marginTop: '0.65rem' }}>
+              Most Requested in <span className="gradient-span">Kerala &amp; Trade</span>
+            </h2>
+          </div>
+          <NavLink to="/collections" className="btn btn-electric">
+            View All 9 Models <ArrowUpRight size={15} />
+          </NavLink>
+        </div>
+
+        <div className="bright-catalog-grid" style={{ paddingTop: '0.25rem' }}>
+          {featuredModels.map((product, idx) => {
+            const isShortlisted = shortlistIds.includes(product.id);
+            return (
+              <motion.article
+                key={product.id}
+                className="bright-product-tile"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                whileHover={{ y: -6 }}
+                onClick={() => navigate(`/product/${product.id}`)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    navigate(`/product/${product.id}`);
+                  }
+                }}
+                tabIndex={0}
+                role="button"
+                aria-label={`Open ${product.title} details`}
+              >
+                <div className="bright-tile-media">
+                  <img src={product.image} alt={`${product.title} — ${product.category}`} />
+                  <span className={`product-badge tone-${product.badgeTone}`}>
+                    {product.category}
+                  </span>
+                  <span className="bright-dim-pill">{product.dimensions}</span>
+                </div>
+
+                <div className="bright-tile-body">
+                  <div className="bright-meta-row">
+                    <span>{product.series}</span>
+                    <span className="moq-tag">{product.moq}</span>
+                  </div>
+                  <h3 className="bright-title">{product.title}</h3>
+                  <p className="bright-excerpt">{product.excerpt}</p>
+
+                  <div className="bright-swatch-strip">
+                    {product.swatches.map((s) => (
+                      <span
+                        key={s.name}
+                        className="bright-swatch-dot"
+                        style={{ backgroundColor: s.hex }}
+                        title={s.name}
+                      />
+                    ))}
+                    <small>{product.leadTime} dispatch</small>
+                  </div>
+
+                  <div className="bright-actions">
+                    <span className="bright-cta">
+                      Customize &amp; Specs <ArrowUpRight size={15} />
+                    </span>
+                    <button
+                      type="button"
+                      className={`shortlist-pill ${isShortlisted ? 'added' : ''}`}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleShortlist(product.id);
+                      }}
+                    >
+                      {isShortlisted ? <Check size={14} /> : <Plus size={14} />}
+                      {isShortlisted ? 'Shortlisted' : 'Add to Quote'}
+                    </button>
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+      </section>
+
       <AboutSection compact />
 
       <MaterialExplorer />
+
+      {/* Who We Serve Bento Band */}
+      <section className="sectors-band">
+        <div
+          style={{
+            maxWidth: '1460px',
+            marginInline: 'auto',
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'space-between',
+            alignItems: 'flex-end',
+            gap: '1.25rem',
+          }}
+        >
+          <div>
+            <span className="eyebrow">Who We Supply</span>
+            <h2 className="section-title" style={{ marginTop: '0.65rem' }}>
+              Built for <span className="gradient-span">Homes &amp; Trade Partners</span>
+            </h2>
+          </div>
+          <NavLink to="/services" className="btn btn-outline">
+            Explore Bulk Tiers <ArrowUpRight size={15} />
+          </NavLink>
+        </div>
+
+        <div className="sectors-grid">
+          {SECTORS_SERVED.map((sector, idx) => {
+            const SectorIcon = [Home, Building2, Store, Sparkles][idx % 4];
+            return (
+              <motion.div
+                key={sector.title}
+                className="sector-card"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+              >
+                <div className="sector-card-top">
+                  <span className="sector-badge">{sector.badge}</span>
+                  <span className="sector-icon-chip" aria-hidden="true">
+                    <SectorIcon size={16} />
+                  </span>
+                </div>
+                <h3>{sector.title}</h3>
+                <p>{sector.desc}</p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </section>
 
       {/* Dynamic Gradient Bulk Callout */}
       <motion.section
@@ -286,6 +486,17 @@ export default function HomePage({ onSelectTier }) {
           <h2 className="section-title" style={{ color: '#ffffff', marginTop: '0.85rem' }}>
             Buying in bulk for apartments, resorts, or showrooms?
           </h2>
+          <div className="bulk-banner-perks">
+            <span className="bulk-banner-perk">
+              <CheckCircle2 size={13} /> Tiered Wholesale Rates
+            </span>
+            <span className="bulk-banner-perk">
+              <CheckCircle2 size={13} /> Matched Wood-Grain Batches
+            </span>
+            <span className="bulk-banner-perk">
+              <CheckCircle2 size={13} /> Kerala-Wide Crate Dispatch
+            </span>
+          </div>
         </div>
         <div>
           <p className="bulk-banner-copy">
@@ -312,6 +523,7 @@ export default function HomePage({ onSelectTier }) {
         </div>
       </motion.section>
 
+      <Process />
       <Testimonials />
     </motion.div>
   );

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import { MATERIAL_PALETTES } from '../data/palappallilData';
+import { NavLink } from '../context/RouterContext';
 
 export default function MaterialExplorer() {
   const [selectedId, setSelectedId] = useState(MATERIAL_PALETTES[0].id);
@@ -76,7 +78,10 @@ export default function MaterialExplorer() {
               onClick={() => setActiveSwatchIdx(idx)}
               transition={{ type: 'spring', stiffness: 260, damping: 26 }}
             >
-              <span className="swatch-col-num">0{idx + 1}</span>
+              <div className="swatch-col-top">
+                <span className="swatch-col-num">0{idx + 1}</span>
+                <span className="swatch-hex-chip">{swatch.color}</span>
+              </div>
               <div className="swatch-col-info">
                 <strong>{swatch.name}</strong>
                 <span>{swatch.origin}</span>
@@ -90,7 +95,15 @@ export default function MaterialExplorer() {
         <p className="palette-notes-full">“{activePalette.notes}”</p>
         <div className="palette-meta-full">
           <span>Ideal For: {activePalette.idealFor}</span>
-          <span>Featured In: {activePalette.pairedProduct}</span>
+          {activePalette.pairedProductId && (
+            <NavLink
+              to={`/product/${activePalette.pairedProductId}`}
+              className="btn btn-white-outline"
+              style={{ padding: '0.52rem 1.05rem', fontSize: '0.78rem' }}
+            >
+              View {activePalette.pairedProduct} <ArrowUpRight size={14} />
+            </NavLink>
+          )}
         </div>
       </div>
     </section>

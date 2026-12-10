@@ -1,0 +1,17 @@
+{
+  "name": "Palappallil Agencies",
+  "short_name": "Palappallil",
+  "description": "Modern designer wardrobes, dining room tables, and designer dressing tables supplied in retail and bulk across Kerala.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#5b4bff",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

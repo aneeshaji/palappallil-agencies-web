@@ -1,5 +1,6 @@
 import { AnimatePresence } from 'framer-motion';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { PRODUCTS } from './data/palappallilData';
 import { RouterProvider, useRouter } from './context/RouterContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -15,6 +16,31 @@ function AppShell() {
   const [shortlistIds, setShortlistIds] = useState([]);
   const [prefillProduct, setPrefillProduct] = useState(null);
   const [prefillTier, setPrefillTier] = useState(null);
+
+  useEffect(() => {
+    const base = 'Palappallil Agencies';
+    if (path === '/collections') {
+      document.title = `Furniture Catalog — ${base}`;
+    } else if (path === '/collections/wardrobes') {
+      document.title = `Designer Wardrobes — ${base}`;
+    } else if (path === '/collections/dining') {
+      document.title = `Dining Room Tables — ${base}`;
+    } else if (path === '/collections/dressing') {
+      document.title = `Designer Dressing Tables — ${base}`;
+    } else if (path.startsWith('/product/')) {
+      const id = path.replace('/product/', '');
+      const prod = PRODUCTS.find((p) => p.id === id);
+      document.title = prod ? `${prod.title} — ${base}` : `Product Details — ${base}`;
+    } else if (path === '/services' || path === '/bulk-supply') {
+      document.title = `Services & Bulk Supply — ${base}`;
+    } else if (path === '/about') {
+      document.title = `About Us (Est. 2018) — ${base}`;
+    } else if (path === '/contact') {
+      document.title = `Request Quote & Contact — ${base}`;
+    } else {
+      document.title = `${base} — Modern Designer Wardrobes, Dining & Dressing Tables | Kerala`;
+    }
+  }, [path]);
 
   const handleToggleShortlist = (productId) => {
     setShortlistIds((prev) =>

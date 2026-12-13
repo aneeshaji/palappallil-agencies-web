@@ -2,16 +2,53 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react';
 import { COMPANY_INFO, DELIVERY_DISTRICTS, PRODUCTS } from '../data/palappallilData';
+import { MailRequestError, sendMailRequest } from '../lib/mailApi';
 
 const INITIAL_FORM = {
   fullName: '',
   phone: '',
   email: '',
+  requestType: 'quote',
   orderType: 'Bulk / Wholesale Order',
   productLine: 'Designer Wardrobes',
   quantity: '5 – 15 Units',
   location: '',
   notes: '',
+  companyWebsite: '',
+};
+
+const REQUEST_TYPES = [
+  { value: 'quote', label: 'Quote / Bulk Pricing' },
+  { value: 'contact', label: 'General Contact Enquiry' },
+  { value: 'service', label: 'Service / Warranty Request' },
+  { value: 'catalog', label: 'Wholesale Catalog Request' },
+];
+
+const REQUEST_COPY = {
+  quote: {
+    logged: 'Quote Request Logged',
+    title: 'Thank you',
+    submit: 'Request Trade / Retail Quote',
+    reset: 'Submit Another Quote Request',
+  },
+  contact: {
+    logged: 'Enquiry Logged',
+    title: 'Thank you',
+    submit: 'Send Enquiry',
+    reset: 'Send Another Enquiry',
+  },
+  service: {
+    logged: 'Service Request Logged',
+    title: 'Thank you',
+    submit: 'Request Service Support',
+    reset: 'Submit Another Service Request',
+  },
+  catalog: {
+    logged: 'Catalog Request Logged',
+    title: 'Thank you',
+    submit: 'Request Wholesale Catalog',
+    reset: 'Request Another Catalog',
+  },
 };
 
 const QUICK_MODES = [
@@ -44,8 +81,11 @@ export default function InquirySection({
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
   const [submittedRef, setSubmittedRef] = useState(null);
+  const [sending, setSending] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const shortlistedProducts = PRODUCTS.filter((p) => shortlistIds.includes(p.id));
+  const requestCopy = REQUEST_COPY[form.requestType] || REQUEST_COPY.quote;
 
   useEffect(() => {
     if (!prefillProduct) return;
@@ -99,7 +139,12 @@ export default function InquirySection({
     if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       nextErrors.email = 'Please enter a valid email address.';
     }
-    if (!form.location.trim()) nextErrors.location = 'Please enter your delivery city or district.';
+    if (form.requestType === 'quote' && !form.location.trim()) {
+      nextErrors.location = 'Please enter your delivery city or district.';
+    }
+    if (form.requestType === 'contact' && !form.notes.trim()) {
+      nextErrors.notes = 'Please include a short message so we can route your enquiry.';
+    }
     return nextErrors;
   };
 
@@ -109,6 +154,7 @@ export default function InquirySection({
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
+    if (submitError) setSubmitError('');
   };
 
   const handleQuickMode = (mode) => {
@@ -119,22 +165,58 @@ export default function InquirySection({
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (sending) return;
+
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
 
-    const randomCode = Math.floor(1000 + Math.random() * 9000);
-    setSubmittedRef(`PA-2026-${randomCode}`);
+    setSending(true);
+    setSubmitError('');
+
+    try {
+      const result = await sendMailRequest(form.requestType, {
+        fullName: form.fullName,
+        phone: form.phone,
+        email: form.email,
+        orderType: form.orderType,
+        productLine: form.productLine,
+        quantity: form.quantity,
+        location: form.location,
+        notes: form.notes,
+        shortlist: shortlistedProducts.map((p) => p.title).join(', '),
+        source: window.location.href,
+        companyWebsite: form.companyWebsite,
+      });
+      setSubmittedRef(result.reference || 'PA-RECEIVED');
+    } catch (error) {
+      if (error instanceof MailRequestError) {
+        const serverFields = error.fields || {};
+        const mapped = {};
+        if (serverFields.name) mapped.fullName = serverFields.name;
+        if (serverFields.email) mapped.email = serverFields.email;
+        if (serverFields.phone) mapped.phone = serverFields.phone;
+        if (serverFields.location) mapped.location = serverFields.location;
+        if (serverFields.notes) mapped.notes = serverFields.notes;
+        setErrors((prev) => ({ ...prev, ...mapped }));
+        setSubmitError(error.message);
+      } else {
+        setSubmitError('Something went wrong while sending your request. Please try again.');
+      }
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleReset = () => {
     setForm(INITIAL_FORM);
     setErrors({});
     setSubmittedRef(null);
+    setSubmitError('');
   };
 
   return (
@@ -218,20 +300,34 @@ export default function InquirySection({
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.35 }}
           >
-            <span className="confirmation-ref">Quote Request Logged · {submittedRef}</span>
+            <span className="confirmation-ref">{requestCopy.logged} · {submittedRef}</span>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.85rem' }}>
-              <CheckCircle2 size={28} color="#00a890" />
+              <CheckCircle2 size={28} color="#00c2a8" />
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.85rem', fontWeight: 700 }}>
-                Thank you, {form.fullName}.
+                {requestCopy.title}, {form.fullName}.
               </h3>
             </div>
             <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
-              Our sales desk in Karunagappally has received your{' '}
-              <strong>{form.orderType}</strong> inquiry for{' '}
-              <strong>{form.productLine}</strong> ({form.quantity}) to{' '}
-              <strong>{form.location}</strong>. We will send an itemized estimate to{' '}
-              <strong>{form.email}</strong> or reach you on <strong>{form.phone}</strong> within
-              one business day.
+              {form.requestType === 'contact' || form.requestType === 'service' ? (
+                <>
+                  Our Karunagappally team has received your enquiry and will reply to{' '}
+                  <strong>{form.email}</strong> or call <strong>{form.phone}</strong> within one
+                  business day.
+                </>
+              ) : (
+                <>
+                  Our sales desk in Karunagappally has received your{' '}
+                  <strong>{form.orderType}</strong> inquiry for{' '}
+                  <strong>{form.productLine}</strong> ({form.quantity})
+                  {form.location ? (
+                    <>
+                      {' '}to <strong>{form.location}</strong>
+                    </>
+                  ) : null}
+                  . We will send an itemized estimate to <strong>{form.email}</strong> or reach you
+                  on <strong>{form.phone}</strong> within one business day.
+                </>
+              )}
             </p>
             {shortlistedProducts.length > 0 && (
               <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '1.5rem' }}>
@@ -239,11 +335,33 @@ export default function InquirySection({
               </p>
             )}
             <button type="button" className="btn btn-outline" onClick={handleReset}>
-              Submit Another Quote Request
+              {requestCopy.reset}
             </button>
           </motion.div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate>
+          <>
+            <div className="inquiry-form-head">
+              <div>
+                <span className="eyebrow eyebrow-coral">Start a Request</span>
+                <h3>Tell us what you need</h3>
+                <p>One short form for pricing, finish samples, or service support.</p>
+              </div>
+              <span className="inquiry-reply-chip">
+                <Clock size={13} /> ~4 hr reply
+              </span>
+            </div>
+
+            <form onSubmit={handleSubmit} noValidate>
+            <input
+              type="text"
+              name="companyWebsite"
+              value={form.companyWebsite}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="form-honeypot"
+            />
             <div className="inquiry-mode-tabs" role="tablist" aria-label="Quick buyer type">
               {QUICK_MODES.map((mode) => {
                 const isSelected = form.orderType === mode.orderType;
@@ -302,6 +420,22 @@ export default function InquirySection({
             )}
 
             <div className="form-grid">
+              <div className="form-field full">
+                <label htmlFor="requestType">What can we help with? *</label>
+                <select
+                  id="requestType"
+                  name="requestType"
+                  value={form.requestType}
+                  onChange={handleChange}
+                >
+                  {REQUEST_TYPES.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <div className="form-field">
                 <label htmlFor="fullName">Name / Firm Name *</label>
                 <input
@@ -411,8 +545,15 @@ export default function InquirySection({
                   value={form.notes}
                   onChange={handleChange}
                 />
+                {errors.notes && <span className="form-error">{errors.notes}</span>}
               </div>
             </div>
+
+            {submitError && (
+              <div className="form-submit-error" role="alert">
+                {submitError}
+              </div>
+            )}
 
             <div
               style={{
@@ -427,11 +568,12 @@ export default function InquirySection({
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                 Direct trade pricing · Same-day callback
               </span>
-              <button type="submit" className="btn btn-electric">
-                Request Trade / Retail Quote
+              <button type="submit" className="btn btn-electric" disabled={sending}>
+                {sending ? 'Sending…' : requestCopy.submit}
               </button>
             </div>
-          </form>
+            </form>
+          </>
         )}
       </div>
     </section>

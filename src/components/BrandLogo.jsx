@@ -20,12 +20,12 @@ export default function BrandLogo({ inverted = false }) {
       >
         <defs>
           <linearGradient id="logoGrad1" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#5B4BFF" />
-            <stop offset="55%" stopColor="#7C4DFF" />
+            <stop offset="0%" stopColor="#4F46E5" />
+            <stop offset="55%" stopColor="#8B5CF6" />
             <stop offset="100%" stopColor="#FF5A5F" />
           </linearGradient>
           <linearGradient id="logoGrad2" x1="12" y1="10" x2="32" y2="34" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#00D9B8" />
+            <stop offset="0%" stopColor="#7EF6E2" />
             <stop offset="100%" stopColor="#FFB020" />
           </linearGradient>
         </defs>

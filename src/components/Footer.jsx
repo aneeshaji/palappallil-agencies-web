@@ -4,16 +4,41 @@ import { ArrowUp, ArrowUpRight, CheckCircle2, MessageCircle } from 'lucide-react
 import { COMPANY_INFO } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
 import BrandLogo from './BrandLogo';
+import { MailRequestError, sendMailRequest } from '../lib/mailApi';
 
 export default function Footer() {
   const [catalogEmail, setCatalogEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [sendingCatalog, setSendingCatalog] = useState(false);
+  const [catalogError, setCatalogError] = useState('');
 
-  const handleCatalogRequest = (e) => {
+  const handleCatalogRequest = async (e) => {
     e.preventDefault();
-    if (!catalogEmail.trim() || !catalogEmail.includes('@')) return;
-    setSubscribed(true);
-    setCatalogEmail('');
+    if (sendingCatalog) return;
+    if (!catalogEmail.trim() || !catalogEmail.includes('@')) {
+      setCatalogError('Please enter a valid email address.');
+      return;
+    }
+
+    setSendingCatalog(true);
+    setCatalogError('');
+
+    try {
+      await sendMailRequest('catalog', {
+        email: catalogEmail.trim(),
+        source: window.location.href,
+      });
+      setSubscribed(true);
+      setCatalogEmail('');
+    } catch (error) {
+      setCatalogError(
+        error instanceof MailRequestError
+          ? error.message
+          : 'Could not send your catalog request. Please try again.'
+      );
+    } finally {
+      setSendingCatalog(false);
+    }
   };
 
   const scrollToTop = () => {
@@ -121,23 +146,34 @@ export default function Footer() {
                 <span>Catalog request sent! Our sales desk will email you shortly.</span>
               </motion.div>
             ) : (
-              <form className="newsletter-form" onSubmit={handleCatalogRequest}>
-                <input
-                  type="email"
-                  aria-label="Email address for wholesale catalog"
-                  placeholder="Enter your email"
-                  value={catalogEmail}
-                  onChange={(e) => setCatalogEmail(e.target.value)}
-                  required
-                />
-                <button
-                  type="submit"
-                  className="btn btn-electric"
-                  style={{ padding: '0.72rem 1.3rem', flexShrink: 0 }}
-                >
-                  Send
-                </button>
-              </form>
+              <>
+                <form className="newsletter-form" onSubmit={handleCatalogRequest}>
+                  <input
+                    type="email"
+                    aria-label="Email address for wholesale catalog"
+                    placeholder="Enter your email"
+                    value={catalogEmail}
+                    onChange={(e) => {
+                      setCatalogEmail(e.target.value);
+                      if (catalogError) setCatalogError('');
+                    }}
+                    required
+                  />
+                  <button
+                    type="submit"
+                    className="btn btn-electric"
+                    disabled={sendingCatalog}
+                    style={{ padding: '0.72rem 1.3rem', flexShrink: 0 }}
+                  >
+                    {sendingCatalog ? 'Sending…' : 'Send'}
+                  </button>
+                </form>
+                {catalogError && (
+                  <p className="footer-form-error" role="alert">
+                    {catalogError}
+                  </p>
+                )}
+              </>
             )}
           </div>
         </div>

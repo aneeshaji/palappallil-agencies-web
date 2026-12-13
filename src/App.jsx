@@ -1,4 +1,4 @@
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { PRODUCTS } from './data/palappallilData';
 import { RouterProvider, useRouter } from './context/RouterContext';
@@ -136,7 +136,17 @@ function AppShell() {
         onToggleShortlist={handleToggleShortlist}
       />
       <main>
-        <AnimatePresence mode="wait">{renderPage()}</AnimatePresence>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={path}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {renderPage()}
+          </motion.div>
+        </AnimatePresence>
       </main>
       <Footer />
     </>
@@ -145,8 +155,10 @@ function AppShell() {
 
 export default function App() {
   return (
-    <RouterProvider>
-      <AppShell />
-    </RouterProvider>
+    <MotionConfig reducedMotion="user">
+      <RouterProvider>
+        <AppShell />
+      </RouterProvider>
+    </MotionConfig>
   );
 }

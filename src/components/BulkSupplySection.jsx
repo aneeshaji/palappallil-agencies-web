@@ -57,7 +57,7 @@ export default function BulkSupplySection({ onSelectTier }) {
             aria-label="Estimated order volume in units"
             className="volume-range"
             style={{
-              background: `linear-gradient(90deg, var(--electric) 0%, var(--coral) ${sliderProgress}%, rgba(15, 23, 42, 0.1) ${sliderProgress}%)`,
+              background: `linear-gradient(90deg, var(--electric) 0%, var(--coral) ${sliderProgress}%, rgba(14, 18, 32, 0.1) ${sliderProgress}%)`,
             }}
             onChange={(e) => setUnitCount(Number(e.target.value))}
           />

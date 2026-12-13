@@ -1,10 +1,66 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, MessageCircle, Phone } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Clock,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Navigation,
+  Phone,
+  ShieldCheck,
+} from 'lucide-react';
 import { COMPANY_INFO, FAQS } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
 import { AuroraInnerHero, TiltCard } from '../components/MotionPrimitives';
 import InquirySection from '../components/InquirySection';
+
+const CHANNELS = [
+  {
+    id: 'call',
+    label: 'Call the Sales Desk',
+    value: COMPANY_INFO.primaryPhoneDisplay,
+    hint: 'Mon – Sat · 09:30 AM – 07:30 PM',
+    href: COMPANY_INFO.primaryPhoneHref,
+    icon: Phone,
+    accent: 'electric',
+  },
+  {
+    id: 'whatsapp',
+    label: 'WhatsApp Trade Chat',
+    value: 'Message the team',
+    hint: 'Fastest for catalogs & finish photos',
+    href: COMPANY_INFO.whatsappHref,
+    icon: MessageCircle,
+    accent: 'mint',
+    external: true,
+  },
+  {
+    id: 'email',
+    label: 'Email Your Enquiry',
+    value: COMPANY_INFO.email,
+    hint: 'Detailed quotes within one business day',
+    href: `mailto:${COMPANY_INFO.email}`,
+    icon: Mail,
+    accent: 'coral',
+  },
+  {
+    id: 'visit',
+    label: 'Visit the Showroom',
+    value: 'Karunagappally, Kollam',
+    hint: 'Walk through full-size displays',
+    href: '#visit',
+    icon: MapPin,
+    accent: 'amber',
+  },
+];
+
+const HERO_CHIPS = [
+  { icon: Clock, label: 'Same-day callback' },
+  { icon: ShieldCheck, label: 'Finish swatch kits' },
+  { icon: MapPin, label: 'Pan-Kerala dispatch' },
+];
 
 export default function ContactPage({
   prefillProduct,
@@ -21,7 +77,7 @@ export default function ContactPage({
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.35 }}
     >
-      <AuroraInnerHero>
+      <AuroraInnerHero className="contact-hero">
         <div className="inner-hero-container inner-hero-split">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -40,6 +96,15 @@ export default function ContactPage({
               Connect with our Karunagappally team for bulk pricing, single residence orders,
               finish samples, or showroom dealer partnerships.
             </p>
+
+            <div className="contact-hero-chips">
+              {HERO_CHIPS.map(({ icon: Icon, label }) => (
+                <span key={label} className="contact-hero-chip">
+                  <Icon size={14} />
+                  {label}
+                </span>
+              ))}
+            </div>
           </motion.div>
 
           <TiltCard className="inner-hero-card" intensity={5}>
@@ -76,10 +141,54 @@ export default function ContactPage({
               >
                 <MessageCircle size={14} /> WhatsApp
               </a>
+              <a
+                href="#visit"
+                className="btn btn-outline"
+                style={{ padding: '0.62rem 1.15rem', fontSize: '0.8rem' }}
+              >
+                <MapPin size={14} /> Visit Showroom
+              </a>
+            </div>
+            <div className="inner-hero-card-foot">
+              <ShieldCheck size={14} />
+              <span>24-hour quote turnaround · Finish swatches on request</span>
             </div>
           </TiltCard>
         </div>
       </AuroraInnerHero>
+
+      <section className="contact-channels-band" aria-label="Contact channels">
+        <div className="contact-channels-grid">
+          {CHANNELS.map((channel, idx) => {
+            const Icon = channel.icon;
+            return (
+              <motion.a
+                key={channel.id}
+                href={channel.href}
+                className={`contact-channel-card accent-${channel.accent}`}
+                target={channel.external ? '_blank' : undefined}
+                rel={channel.external ? 'noopener noreferrer' : undefined}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+              >
+                <span className="contact-channel-top">
+                  <span className="contact-channel-icon">
+                    <Icon size={19} />
+                  </span>
+                  <span className="contact-channel-arrow">
+                    <ArrowUpRight size={16} />
+                  </span>
+                </span>
+                <strong>{channel.label}</strong>
+                <span className="contact-channel-value">{channel.value}</span>
+                <span className="contact-channel-hint">{channel.hint}</span>
+              </motion.a>
+            );
+          })}
+        </div>
+      </section>
 
       <InquirySection
         prefillProduct={prefillProduct}
@@ -88,10 +197,128 @@ export default function ContactPage({
         onRemoveShortlist={onRemoveShortlist}
       />
 
+      {/* Showroom location & Google Maps */}
+      <section id="visit" className="visit-map-band">
+        <div className="visit-map-inner">
+          <motion.div
+            className="visit-map-copy"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.55 }}
+          >
+            <span className="eyebrow eyebrow-mint">Visit the Showroom</span>
+            <h2 className="section-title" style={{ marginTop: '0.85rem' }}>
+              Experience the finishes <span className="gradient-span">in person.</span>
+            </h2>
+            <p className="visit-map-sub">
+              Walk through full-size wardrobes, dining sets, and dressing tables at our
+              Karunagappally showroom. Bring your floor plan or a room photo — our team will sketch
+              options on the spot.
+            </p>
+
+            <div className="visit-details">
+              <div className="visit-detail">
+                <span className="visit-detail-icon">
+                  <MapPin size={18} />
+                </span>
+                <div>
+                  <strong>Showroom Address</strong>
+                  <span>{COMPANY_INFO.location}</span>
+                </div>
+              </div>
+              <div className="visit-detail">
+                <span className="visit-detail-icon">
+                  <Clock size={18} />
+                </span>
+                <div>
+                  <strong>Showroom Hours</strong>
+                  <span>{COMPANY_INFO.hours}</span>
+                </div>
+              </div>
+              <div className="visit-detail">
+                <span className="visit-detail-icon">
+                  <Phone size={18} />
+                </span>
+                <div>
+                  <strong>Call Before Visiting</strong>
+                  <a href={COMPANY_INFO.primaryPhoneHref}>{COMPANY_INFO.phone}</a>
+                </div>
+              </div>
+            </div>
+
+            <div className="visit-map-actions">
+              <a
+                href={COMPANY_INFO.mapDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-electric"
+              >
+                <Navigation size={15} /> Get Directions
+              </a>
+              <a
+                href={COMPANY_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-outline"
+              >
+                <MessageCircle size={15} /> Ask for a Location Pin
+              </a>
+            </div>
+
+            <p className="visit-note">
+              Can&apos;t find us? Send a WhatsApp message and our team will share a live location
+              pin and parking guidance.
+            </p>
+          </motion.div>
+
+          <motion.div
+            className="visit-map-card"
+            initial={{ opacity: 0, scale: 0.97, y: 20 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="visit-map-frame">
+              <iframe
+                title="Palappallil Agencies showroom location on Google Maps"
+                src={COMPANY_INFO.mapEmbedUrl}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+            <div className="visit-map-overlay">
+              <span className="visit-map-pin">
+                <MapPin size={17} />
+              </span>
+              <div className="visit-map-overlay-copy">
+                <strong>Palappallil Agencies</strong>
+                <span>Main Road, Karunagappally</span>
+              </div>
+              <a
+                href={COMPANY_INFO.mapDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="visit-map-open"
+                aria-label="Open Palappallil Agencies in Google Maps"
+              >
+                <ArrowUpRight size={17} />
+              </a>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Full-Width FAQ Accordion Band */}
       <section className="faq-full">
         <div className="faq-split">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.55 }}
+          >
             <span className="eyebrow">Frequently Asked</span>
             <h2 className="section-title" style={{ marginTop: '0.75rem' }}>
               Bulk &amp; Delivery <span className="gradient-span">Answers</span>
@@ -99,13 +326,45 @@ export default function ContactPage({
             <p style={{ color: 'var(--text-secondary)', marginTop: '0.85rem', maxWidth: '38ch' }}>
               Everything builders, showroom partners, and homeowners ask before placing an order.
             </p>
-          </div>
+
+            <div className="faq-ask-card">
+              <div className="faq-ask-head">
+                <span className="faq-ask-icon">
+                  <MessageCircle size={18} />
+                </span>
+                <div>
+                  <strong>Still have a question?</strong>
+                  <span>Our desk replies fastest on WhatsApp.</span>
+                </div>
+              </div>
+              <div className="faq-ask-actions">
+                <a
+                  href={COMPANY_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-mint"
+                >
+                  <MessageCircle size={14} /> WhatsApp Us
+                </a>
+                <a href={COMPANY_INFO.primaryPhoneHref} className="btn btn-outline">
+                  <Phone size={14} /> Call Desk
+                </a>
+              </div>
+            </div>
+          </motion.div>
 
           <div className="faq-list">
             {FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div key={item.q} className={`faq-item ${isOpen ? 'open' : ''}`}>
+                <motion.div
+                  key={item.q}
+                  className={`faq-item ${isOpen ? 'open' : ''}`}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
+                >
                   <button
                     type="button"
                     className="faq-trigger"
@@ -134,7 +393,7 @@ export default function ContactPage({
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               );
             })}
           </div>

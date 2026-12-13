@@ -7,6 +7,9 @@ import commercialImg from '../assets/commercial.jpg';
 export const ABOUT_IMAGE = studioMaterialsImg;
 export const HERO_FALLBACK_IMAGE = kitchenImg;
 
+const SHOWROOM_MAP_QUERY =
+  'Palappallil Agencies, Main Road, Karunagappally, Kollam District, Kerala 690518';
+
 export const COMPANY_INFO = {
   name: 'Palappallil Agencies',
   shortName: 'Palappallil',
@@ -15,9 +18,15 @@ export const COMPANY_INFO = {
   location: 'Main Road, Karunagappally, Kollam District, Kerala 690518',
   email: 'sales@palappallilagencies.in',
   phone: '+91 476 262 0184 · +91 98470 02018',
+  primaryPhoneDisplay: '+91 98470 02018',
   primaryPhoneHref: 'tel:+919847002018',
   whatsappHref: 'https://wa.me/919847002018',
   hours: 'Mon – Sat · 09:30 AM – 07:30 PM IST',
+  mapQuery: SHOWROOM_MAP_QUERY,
+  mapEmbedUrl: `https://www.google.com/maps?q=${encodeURIComponent(SHOWROOM_MAP_QUERY)}&z=15&output=embed`,
+  mapDirectionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+    SHOWROOM_MAP_QUERY
+  )}`,
 };
 
 export const HERO_SHOWCASE = [
@@ -29,7 +38,7 @@ export const HERO_SHOWCASE = [
     title: 'Vembanad Fluted Wardrobe',
     subtitle: 'Floor-to-ceiling architectural storage with silent soft-close tracks & coastal-grade cores.',
     specs: '2400 × 2100 mm · Bulk MOQ 10+',
-    accentColor: '#5b4bff',
+    accentColor: '#4f46e5',
     image: kitchenImg,
   },
   {

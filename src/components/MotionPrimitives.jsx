@@ -107,7 +107,7 @@ export function AuroraInnerHero({ children, className = '' }) {
       <div
         className="hero-spotlight"
         style={{
-          background: `radial-gradient(560px circle at ${pointer.x}% ${pointer.y}%, rgba(91, 75, 255, 0.13), transparent 62%)`,
+          background: `radial-gradient(560px circle at ${pointer.x}% ${pointer.y}%, rgba(79, 70, 229, 0.12), transparent 62%)`,
         }}
         aria-hidden="true"
       />

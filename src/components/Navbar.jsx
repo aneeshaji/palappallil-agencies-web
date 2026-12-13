@@ -1,11 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowRight,
   ArrowUpRight,
   BookmarkCheck,
   ChevronDown,
+  DoorOpen,
+  LayoutGrid,
   Menu,
   Search,
+  Sparkles,
+  UtensilsCrossed,
   X,
 } from 'lucide-react';
 import { PRODUCTS } from '../data/palappallilData';
@@ -15,11 +20,66 @@ import CommandSearchModal from './CommandSearchModal';
 import { ScrollProgressBar } from './MotionPrimitives';
 
 const PRODUCT_DROPDOWN = [
-  { label: 'All Products', count: '9 Models', to: '/collections' },
-  { label: 'Designer Wardrobes', count: '3 Models', to: '/collections/wardrobes' },
-  { label: 'Dining Room Tables', count: '3 Models', to: '/collections/dining' },
-  { label: 'Designer Dressing Tables', count: '3 Models', to: '/collections/dressing' },
+  {
+    label: 'All Products',
+    desc: 'Full catalog with filters',
+    count: '9 Models',
+    to: '/collections',
+    icon: LayoutGrid,
+  },
+  {
+    label: 'Designer Wardrobes',
+    desc: 'Sliding, hinged & walk-in',
+    count: '3 Models',
+    to: '/collections/wardrobes',
+    icon: DoorOpen,
+  },
+  {
+    label: 'Dining Room Tables',
+    desc: '4, 6 & 8-seater sets',
+    count: '3 Models',
+    to: '/collections/dining',
+    icon: UtensilsCrossed,
+  },
+  {
+    label: 'Designer Dressing Tables',
+    desc: 'Arched mirrors & consoles',
+    count: '3 Models',
+    to: '/collections/dressing',
+    icon: Sparkles,
+  },
 ];
+
+const menuPanelVariants = {
+  hidden: { opacity: 0, y: 12, scale: 0.97 },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.26,
+      ease: [0.16, 1, 0.3, 1],
+      staggerChildren: 0.045,
+      delayChildren: 0.03,
+    },
+  },
+  exit: {
+    opacity: 0,
+    y: 8,
+    scale: 0.985,
+    transition: { duration: 0.16, ease: 'easeIn' },
+  },
+};
+
+const menuItemVariants = {
+  hidden: { opacity: 0, x: -10 },
+  show: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.28, ease: [0.16, 1, 0.3, 1] },
+  },
+  exit: { opacity: 0, x: -6, transition: { duration: 0.1 } },
+};
 
 export default function Navbar({
   shortlistIds = [],
@@ -31,6 +91,23 @@ export default function Navbar({
   const [productsMenuOpen, setProductsMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [shortlistOpen, setShortlistOpen] = useState(false);
+  const productsCloseTimer = useRef(null);
+
+  const openProductsMenu = () => {
+    if (productsCloseTimer.current) {
+      clearTimeout(productsCloseTimer.current);
+      productsCloseTimer.current = null;
+    }
+    setProductsMenuOpen(true);
+  };
+
+  const scheduleProductsClose = () => {
+    if (productsCloseTimer.current) clearTimeout(productsCloseTimer.current);
+    productsCloseTimer.current = setTimeout(() => {
+      productsCloseTimer.current = null;
+      setProductsMenuOpen(false);
+    }, 180);
+  };
 
   const shortlistCount = shortlistIds.length;
   const shortlistedProducts = PRODUCTS.filter((p) => shortlistIds.includes(p.id));
@@ -47,6 +124,12 @@ export default function Navbar({
     setProductsMenuOpen(false);
     setShortlistOpen(false);
   }, [path]);
+
+  useEffect(() => {
+    return () => {
+      if (productsCloseTimer.current) clearTimeout(productsCloseTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -118,14 +201,20 @@ export default function Navbar({
 
               <li
                 className="nav-dropdown-wrap"
-                onMouseEnter={() => setProductsMenuOpen(true)}
-                onMouseLeave={() => setProductsMenuOpen(false)}
+                onMouseEnter={openProductsMenu}
+                onMouseLeave={scheduleProductsClose}
+                onFocus={openProductsMenu}
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget)) scheduleProductsClose();
+                }}
               >
                 <NavLink
                   to="/collections"
                   className={`std-nav-link ${isProductsActive ? 'active' : ''}`}
+                  aria-haspopup="true"
+                  aria-expanded={productsMenuOpen}
                 >
-                  Products <ChevronDown size={14} />
+                  Products <ChevronDown size={14} className={`nav-chevron ${productsMenuOpen ? 'is-open' : ''}`} />
                   {isProductsActive && (
                     <motion.span layoutId="stdNavUnderline" className="std-nav-underline" />
                   )}
@@ -134,23 +223,47 @@ export default function Navbar({
                 <AnimatePresence>
                   {productsMenuOpen && (
                     <motion.div
-                      className="nav-dropdown-menu"
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 6 }}
-                      transition={{ duration: 0.18 }}
+                      className="nav-dropdown-panel"
+                      variants={menuPanelVariants}
+                      initial="hidden"
+                      animate="show"
+                      exit="exit"
                     >
-                      {PRODUCT_DROPDOWN.map((sub) => (
-                        <NavLink
-                          key={sub.to}
-                          to={sub.to}
-                          className="nav-dropdown-item"
-                          onClick={handleNavClick}
-                        >
-                          <span>{sub.label}</span>
-                          <small>{sub.count}</small>
-                        </NavLink>
-                      ))}
+                      <div className="nav-dropdown-menu">
+                        <motion.div className="nav-dropdown-head" variants={menuItemVariants}>
+                          <span>Browse Products</span>
+                          <span className="nav-dropdown-head-tag">Retail &amp; Bulk</span>
+                        </motion.div>
+
+                        {PRODUCT_DROPDOWN.map((sub) => {
+                          const Icon = sub.icon;
+                          return (
+                            <motion.div
+                              key={sub.to}
+                              className="nav-dropdown-row"
+                              variants={menuItemVariants}
+                            >
+                              <NavLink
+                                to={sub.to}
+                                className="nav-dropdown-item"
+                                onClick={handleNavClick}
+                              >
+                                <span className="nav-dropdown-icon">
+                                  <Icon size={17} strokeWidth={1.9} />
+                                </span>
+                                <span className="nav-dropdown-text">
+                                  <span className="nav-dropdown-label">{sub.label}</span>
+                                  <span className="nav-dropdown-desc">{sub.desc}</span>
+                                </span>
+                                <span className="nav-dropdown-meta">
+                                  <small>{sub.count}</small>
+                                  <ArrowRight size={14} className="nav-dropdown-arrow" />
+                                </span>
+                              </NavLink>
+                            </motion.div>
+                          );
+                        })}
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>

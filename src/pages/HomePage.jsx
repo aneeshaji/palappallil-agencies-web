@@ -5,11 +5,13 @@ import {
   Building2,
   Check,
   CheckCircle2,
+  Clock,
   Home,
   Layers,
   Plus,
   ShieldCheck,
   Sparkles,
+  Star,
   Store,
   Truck,
 } from 'lucide-react';
@@ -28,6 +30,10 @@ import AboutSection from '../components/AboutSection';
 import MaterialExplorer from '../components/MaterialExplorer';
 import Process from '../components/Process';
 import Testimonials from '../components/Testimonials';
+import ValueProps from '../components/ValueProps';
+import RoomInspiration from '../components/RoomInspiration';
+import ConsultCta from '../components/ConsultCta';
+import MobileCtaBar from '../components/MobileCtaBar';
 
 export default function HomePage({
   onSelectTier,
@@ -77,7 +83,7 @@ export default function HomePage({
         <div
           className="hero-spotlight"
           style={{
-            background: `radial-gradient(650px circle at ${pointer.x}% ${pointer.y}%, rgba(91, 75, 255, 0.14), transparent 60%)`,
+            background: `radial-gradient(650px circle at ${pointer.x}% ${pointer.y}%, rgba(79, 70, 229, 0.12), transparent 60%)`,
           }}
           aria-hidden="true"
         />
@@ -165,6 +171,34 @@ export default function HomePage({
                 <Sparkles size={15} />
                 Services &amp; Bulk Supply
               </NavLink>
+            </motion.div>
+
+            <motion.div
+              className="hero-proof-row"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.28 }}
+            >
+              <div className="hero-avatar-stack" aria-hidden="true">
+                {['RN', 'FM', 'AM', 'SK'].map((initials) => (
+                  <span key={initials} className="hero-avatar">
+                    {initials}
+                  </span>
+                ))}
+              </div>
+              <div className="hero-proof-copy">
+                <span className="hero-proof-stars" aria-label="Rated 4.9 out of 5">
+                  {Array.from({ length: 5 }).map((_, idx) => (
+                    <Star key={idx} size={12} fill="currentColor" />
+                  ))}
+                  <strong>4.9</strong>
+                </span>
+                <span>1,200+ deliveries across Kerala</span>
+              </div>
+              <span className="hero-proof-divider" aria-hidden="true" />
+              <span className="hero-proof-chip">
+                <Clock size={13} /> 24-hour quotes
+              </span>
             </motion.div>
 
             {/* Morphing layoutId Category Tabs */}
@@ -277,6 +311,7 @@ export default function HomePage({
 
       <MarqueeStrip />
       <StatsStrip />
+      <ValueProps />
 
       {/* Animated Category Showcase Doors */}
       <section className="category-doors-section">
@@ -333,7 +368,13 @@ export default function HomePage({
 
       {/* Flagship Bestseller Models Preview */}
       <section className="featured-models-band">
-        <div className="full-header-bar">
+        <motion.div
+          className="full-header-bar"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55 }}
+        >
           <div>
             <span className="eyebrow eyebrow-coral">Flagship Models</span>
             <h2 className="section-title" style={{ marginTop: '0.65rem' }}>
@@ -343,7 +384,7 @@ export default function HomePage({
           <NavLink to="/collections" className="btn btn-electric">
             View All 9 Models <ArrowUpRight size={15} />
           </NavLink>
-        </div>
+        </motion.div>
 
         <div className="bright-catalog-grid" style={{ paddingTop: '0.25rem' }}>
           {featuredModels.map((product, idx) => {
@@ -419,13 +460,19 @@ export default function HomePage({
         </div>
       </section>
 
+      <RoomInspiration />
+
       <AboutSection compact />
 
       <MaterialExplorer />
 
       {/* Who We Serve Bento Band */}
       <section className="sectors-band">
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.55 }}
           style={{
             maxWidth: '1460px',
             marginInline: 'auto',
@@ -445,7 +492,7 @@ export default function HomePage({
           <NavLink to="/services" className="btn btn-outline">
             Explore Bulk Tiers <ArrowUpRight size={15} />
           </NavLink>
-        </div>
+        </motion.div>
 
         <div className="sectors-grid">
           {SECTORS_SERVED.map((sector, idx) => {
@@ -523,8 +570,10 @@ export default function HomePage({
         </div>
       </motion.section>
 
+      <ConsultCta />
       <Process />
       <Testimonials />
+      <MobileCtaBar />
     </motion.div>
   );
 }

@@ -1,8 +1,8 @@
-import heroLivingImg from '../assets/hero-living.jpg';
-import kitchenImg from '../assets/kitchen.jpg';
-import hospitalityImg from '../assets/hospitality.jpg';
-import studioMaterialsImg from '../assets/studio-materials.jpg';
-import commercialImg from '../assets/commercial.jpg';
+import heroLivingImg from '../assets/hero-living.webp';
+import kitchenImg from '../assets/kitchen.webp';
+import hospitalityImg from '../assets/hospitality.webp';
+import studioMaterialsImg from '../assets/studio-materials.webp';
+import commercialImg from '../assets/commercial.webp';
 
 export const ABOUT_IMAGE = studioMaterialsImg;
 export const HERO_FALLBACK_IMAGE = kitchenImg;

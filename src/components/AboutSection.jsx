@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { ABOUT_IMAGE } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
-import { ParallaxMedia } from './MotionPrimitives';
+import { AnimatedNumber, ParallaxMedia } from './MotionPrimitives';
 
 export default function AboutSection({ compact = false }) {
   return (
@@ -104,15 +104,23 @@ export default function AboutSection({ compact = false }) {
             transition={{ delay: 0.2 }}
           >
             <div>
-              <strong>2018</strong>
+              <strong>
+                <AnimatedNumber value="2018" />
+              </strong>
               <span>Serving Kerala since</span>
             </div>
             <div>
-              <strong>20+</strong>
+              <strong>
+                <AnimatedNumber value="20" />
+              </strong>
+              +
               <span>Humidity-tested finishes</span>
             </div>
             <div>
-              <strong>14 Districts</strong>
+              <strong>
+                <AnimatedNumber value="14" />
+              </strong>{' '}
+              Districts
               <span>Scheduled delivery reach</span>
             </div>
           </motion.div>

@@ -9,6 +9,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { NavLink } from '../context/RouterContext';
+import { AnimatedNumber } from './MotionPrimitives';
 
 const VALUES = [
   {
@@ -126,7 +127,10 @@ export default function ValueProps() {
 
           <div className="value-proof-stats">
             <span>
-              <strong>1,200+</strong> deliveries
+              <strong>
+                <AnimatedNumber value="1,200" />
+              </strong>{' '}
+              deliveries
             </span>
             <span>
               <strong>7–21</strong> day dispatch

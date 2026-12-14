@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck, X } from 'lucide-react';
 import { COMPANY_INFO, DELIVERY_DISTRICTS, PRODUCTS } from '../data/palappallilData';
 import { MailRequestError, sendMailRequest } from '../lib/mailApi';
+import { NavLink } from '../context/RouterContext';
+import { trackEvent } from '../lib/analytics';
 
 const INITIAL_FORM = {
   fullName: '',
@@ -193,6 +195,13 @@ export default function InquirySection({
         companyWebsite: form.companyWebsite,
       });
       setSubmittedRef(result.reference || 'PA-RECEIVED');
+      trackEvent('quote_submitted', {
+        form: 'contact_page',
+        request_type: form.requestType,
+        order_type: form.orderType,
+        product_line: form.productLine,
+        quantity: form.quantity,
+      });
     } catch (error) {
       if (error instanceof MailRequestError) {
         const serverFields = error.fields || {};
@@ -566,7 +575,10 @@ export default function InquirySection({
               }}
             >
               <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
-                Direct trade pricing · Same-day callback
+                Direct trade pricing · Same-day callback ·{' '}
+                <NavLink to="/privacy" className="inline-legal-link">
+                  Privacy Policy
+                </NavLink>
               </span>
               <button type="submit" className="btn btn-electric" disabled={sending}>
                 {sending ? 'Sending…' : requestCopy.submit}

@@ -110,9 +110,7 @@ export default function ContactPage({
           <TiltCard className="inner-hero-card" intensity={5}>
             <div className="inner-hero-card-head">
               <span className="inner-hero-card-title">Instant Sales Desk</span>
-              <span className="eyebrow eyebrow-mint" style={{ fontSize: '0.68rem', padding: '0.26rem 0.7rem' }}>
-                Same-Day Callback
-              </span>
+              <span className="eyebrow eyebrow-mint">Same-Day Callback</span>
             </div>
             <div className="inner-hero-metrics">
               <div className="inner-hero-metric">
@@ -127,8 +125,7 @@ export default function ContactPage({
             <div className="inner-hero-quick-links">
               <a
                 href={COMPANY_INFO.primaryPhoneHref}
-                className="btn btn-electric"
-                style={{ padding: '0.62rem 1.15rem', fontSize: '0.8rem' }}
+                className="btn btn-electric btn-sm"
               >
                 <Phone size={14} /> Call Sales Desk
               </a>
@@ -136,15 +133,13 @@ export default function ContactPage({
                 href={COMPANY_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-mint"
-                style={{ padding: '0.62rem 1.15rem', fontSize: '0.8rem' }}
+                className="btn btn-mint btn-sm"
               >
                 <MessageCircle size={14} /> WhatsApp
               </a>
               <a
                 href="#visit"
-                className="btn btn-outline"
-                style={{ padding: '0.62rem 1.15rem', fontSize: '0.8rem' }}
+                className="btn btn-outline btn-sm"
               >
                 <MapPin size={14} /> Visit Showroom
               </a>
@@ -323,7 +318,7 @@ export default function ContactPage({
             <h2 className="section-title" style={{ marginTop: '0.75rem' }}>
               Bulk &amp; Delivery <span className="gradient-span">Answers</span>
             </h2>
-            <p style={{ color: 'var(--text-secondary)', marginTop: '0.85rem', maxWidth: '38ch' }}>
+            <p className="section-lede">
               Everything builders, showroom partners, and homeowners ask before placing an order.
             </p>
 
@@ -375,7 +370,7 @@ export default function ContactPage({
                       <span className="faq-num">0{idx + 1}</span>
                       <span>{item.q}</span>
                     </span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem' }}>
+                    <span className="faq-trigger-icons">
                       {item.category && <span className="faq-cat-chip">{item.category}</span>}
                       <ChevronDown size={18} />
                     </span>
@@ -387,7 +382,7 @@ export default function ContactPage({
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
                         transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                        style={{ overflow: 'hidden' }}
+                        className="overflow-hidden"
                       >
                         <p className="faq-answer">{item.a}</p>
                       </motion.div>

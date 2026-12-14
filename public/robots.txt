@@ -1,3 +1,6 @@
-# Staging / Demo subdomain — remove Disallow when launching production domain
+# Palappallil Agencies — production robots policy
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /api/
+
+Sitemap: https://palappallilagencies.in/sitemap.xml

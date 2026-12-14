@@ -9,17 +9,21 @@
       content="Established in 2018 in Karunagappally, Kerala, Palappallil Agencies supplies and trades modern designer wardrobes, dining room tables, and designer dressing tables in retail and bulk."
     />
     <meta name="theme-color" content="#4f46e5" />
-    <!-- Demo / staging preview under technobyteinnovations.in; change to index, follow for production -->
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://palappallilagencies.in/" />
 
-    <!-- Favicon & Manifest -->
+    <!-- Favicon, PWA & touch icons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Open Graph / Social Preview -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Palappallil Agencies" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://palappallilagencies.in/" />
     <meta
       property="og:title"
       content="Palappallil Agencies — Modern Designer Wardrobes, Dining &amp; Dressing Tables"
@@ -27,6 +31,13 @@
     <meta
       property="og:description"
       content="Karunagappally, Kerala · Est. 2018. Retail and bulk supplier of coastal-grade designer wardrobes, dining room tables, and dressing tables."
+    />
+    <meta property="og:image" content="https://palappallilagencies.in/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Palappallil Agencies — designer wardrobes, dining tables and dressing tables from Karunagappally, Kerala"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
@@ -37,6 +48,7 @@
       name="twitter:description"
       content="Modern designer wardrobes, dining room tables, and designer dressing tables in retail and bulk."
     />
+    <meta name="twitter:image" content="https://palappallilagencies.in/og-image.jpg" />
 
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,6 +57,51 @@
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Local business structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FurnitureStore",
+        "@id": "https://palappallilagencies.in/#store",
+        "name": "Palappallil Agencies",
+        "url": "https://palappallilagencies.in/",
+        "image": "https://palappallilagencies.in/og-image.jpg",
+        "logo": "https://palappallilagencies.in/icon-512.png",
+        "description": "Retail and bulk supplier of designer wardrobes, dining room tables and designer dressing tables, established 2018 in Karunagappally, Kerala.",
+        "foundingDate": "2018",
+        "telephone": "+91-98470-02018",
+        "email": "sales@palappallilagencies.in",
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=Palappallil%20Agencies%20Karunagappally%20Kollam%20Kerala",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Main Road",
+          "addressLocality": "Karunagappally",
+          "addressRegion": "Kerala",
+          "postalCode": "690518",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 9.0544,
+          "longitude": 76.535
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "09:30",
+            "closes": "19:30"
+          }
+        ],
+        "areaServed": ["Kollam", "Kochi", "Thiruvananthapuram", "Kerala", "South India"],
+        "department": {
+          "@type": "FurnitureStore",
+          "name": "Palappallil Agencies Wholesale & Trade Desk",
+          "telephone": "+91-476-262-0184"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

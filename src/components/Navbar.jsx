@@ -84,6 +84,7 @@ const menuItemVariants = {
 export default function Navbar({
   shortlistIds = [],
   onToggleShortlist = () => {},
+  onOpenQuote = () => {},
 }) {
   const { path, navigate } = useRouter();
   const [scrolled, setScrolled] = useState(false);
@@ -160,6 +161,7 @@ export default function Navbar({
     { label: 'Home', to: '/' },
     { label: 'About', to: '/about' },
     { label: 'Services', to: '/services' },
+    { label: 'Projects', to: '/projects' },
     { label: 'Contact', to: '/contact' },
   ];
 
@@ -283,6 +285,18 @@ export default function Navbar({
 
               <li>
                 <NavLink
+                  to="/projects"
+                  className={`std-nav-link ${path === '/projects' ? 'active' : ''}`}
+                >
+                  Projects
+                  {path === '/projects' && (
+                    <motion.span layoutId="stdNavUnderline" className="std-nav-underline" />
+                  )}
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink
                   to="/contact"
                   className={`std-nav-link ${path === '/contact' ? 'active' : ''}`}
                 >
@@ -372,21 +386,32 @@ export default function Navbar({
                       </div>
                     )}
 
-                    <NavLink
-                      to={shortlistCount > 0 ? '/contact' : '/collections'}
+                    <button
+                      type="button"
                       className="btn btn-electric"
                       style={{ width: '100%', padding: '0.58rem 1rem', fontSize: '0.8rem' }}
-                      onClick={() => setShortlistOpen(false)}
+                      onClick={() => {
+                        setShortlistOpen(false);
+                        if (shortlistCount > 0) {
+                          onOpenQuote(null, 'shortlist');
+                        } else {
+                          navigate('/collections');
+                        }
+                      }}
                     >
                       {shortlistCount > 0 ? 'Request Shortlist Quote' : 'Browse Catalog'}{' '}
                       <ArrowUpRight size={14} />
-                    </NavLink>
+                    </button>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
 
-            <NavLink to="/contact" className="btn btn-electric nav-cta">
+            <button
+              type="button"
+              className="btn btn-electric nav-cta"
+              onClick={() => onOpenQuote(null, 'header')}
+            >
               Get Quote
               {shortlistCount > 0 && (
                 <motion.span
@@ -399,7 +424,7 @@ export default function Navbar({
                 </motion.span>
               )}
               <ArrowUpRight size={15} />
-            </NavLink>
+            </button>
 
             <button
               type="button"
@@ -452,9 +477,16 @@ export default function Navbar({
               >
                 <Search size={15} /> Search Furniture Models
               </button>
-              <NavLink to="/contact" className="btn btn-electric" onClick={handleNavClick}>
+              <button
+                type="button"
+                className="btn btn-electric"
+                onClick={() => {
+                  handleNavClick();
+                  onOpenQuote(null, 'mobile_drawer');
+                }}
+              >
                 Get Quote{shortlistCount > 0 ? ` (${shortlistCount})` : ''}
-              </NavLink>
+              </button>
             </motion.div>
           )}
         </AnimatePresence>

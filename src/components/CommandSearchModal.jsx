@@ -3,10 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Layers, Search, Sparkles, X } from 'lucide-react';
 import { CATEGORY_DOORS, PRODUCTS } from '../data/palappallilData';
 import { useRouter } from '../context/RouterContext';
+import { useFocusTrap } from '../lib/useFocusTrap';
 
 const QUICK_ACTIONS = [
   { label: 'Explore All 9 Models', sub: 'Full furniture catalog', to: '/collections', badge: 'Catalog' },
   { label: 'Interactive Bulk Tier Estimator', sub: 'Calculate 1 to 60+ unit wholesale tiers', to: '/services', badge: 'Bulk Supply' },
+  { label: 'Projects & Trade Programmes', sub: 'Builders, resorts, showrooms & homes', to: '/projects', badge: 'Projects' },
   { label: 'Direct Trade & Retail Quote Desk', sub: 'Karunagappally · Same-day callback', to: '/contact', badge: 'Quote' },
 ];
 
@@ -14,6 +16,9 @@ export default function CommandSearchModal({ open, onClose }) {
   const { navigate } = useRouter();
   const [query, setQuery] = useState('');
   const inputRef = useRef(null);
+  const cardRef = useRef(null);
+
+  useFocusTrap(cardRef, open);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -65,6 +70,8 @@ export default function CommandSearchModal({ open, onClose }) {
           aria-label="Quick Furniture & Page Finder"
         >
           <motion.div
+            ref={cardRef}
+            tabIndex={-1}
             className="cmd-modal-card"
             initial={{ opacity: 0, scale: 0.96, y: -12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}

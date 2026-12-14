@@ -62,10 +62,10 @@ export default function ConsultCta() {
 
           <div className="consult-meta">
             <span>
-              <MapPin size={14} /> Main Road, Karunagappally
+              <MapPin size={14} /> {COMPANY_INFO.location}
             </span>
             <span>
-              <Clock size={14} /> Mon – Sat · 09:30 – 19:30
+              <Clock size={14} /> {COMPANY_INFO.hours}
             </span>
           </div>
         </motion.div>

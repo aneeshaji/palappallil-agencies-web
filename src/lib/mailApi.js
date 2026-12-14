@@ -52,7 +52,7 @@ export async function sendMailRequest(type, payload) {
     clearTimeout(timeout);
   }
 
-  let data = null;
+  let data;
   try {
     data = await response.json();
   } catch {

@@ -33,7 +33,7 @@ export default function ProductDetailPage({
     >
       {/* Top Breadcrumb Bar */}
       <div className="product-crumb-bar">
-        <div className="inner-breadcrumb" style={{ marginBottom: 0 }}>
+        <div className="inner-breadcrumb crumb-flush">
           <NavLink to="/">Home</NavLink>
           <span>/</span>
           <NavLink to={`/collections/${product.categorySlug}`}>{product.category}</NavLink>
@@ -291,6 +291,11 @@ export default function ProductDetailPage({
             </button>
           </div>
 
+          <p className="product-pricing-hint">
+            Pricing is quoted per finish, size and volume — usually within one business day.{' '}
+            <NavLink to="/services">Estimate bulk tier pricing →</NavLink>
+          </p>
+
           {/* Elevation Diagram + Technical Table */}
           <div className="detail-blueprint-block">
             <ProductDiagram type={product.diagramType} dimensions={product.dimensions} />
@@ -327,15 +332,12 @@ export default function ProductDetailPage({
               {suiteProduct && (
                 <div className="suite-pair-card">
                   <div>
-                    <span className="eyebrow" style={{ fontSize: '0.66rem', padding: '0.24rem 0.65rem' }}>
-                      Suite Pairing
-                    </span>
+                    <span className="eyebrow">Suite Pairing</span>
                     <h4 style={{ marginTop: '0.5rem' }}>{careGuide.suitePairLabel}</h4>
                   </div>
                   <button
                     type="button"
-                    className="btn btn-outline"
-                    style={{ alignSelf: 'flex-start', padding: '0.5rem 1rem', fontSize: '0.78rem' }}
+                    className="btn btn-outline btn-xs"
                     onClick={() => navigate(`/product/${suiteProduct.id}`)}
                   >
                     View {suiteProduct.title.split(' ')[0]} <ArrowUpRight size={14} />

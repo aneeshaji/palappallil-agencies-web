@@ -5,27 +5,57 @@ const RouterContext = createContext({
   navigate: () => {},
 });
 
-export function RouterProvider({ children }) {
-  const [path, setPath] = useState(() => {
-    const p = window.location.pathname || '/';
-    return p === '' ? '/' : p;
-  });
+function normalizePath(input) {
+  const raw = (input || '/').split('?')[0].split('#')[0] || '/';
+  const withSlash = raw.startsWith('/') ? raw : `/${raw}`;
+  const trimmed = withSlash.replace(/\/+$/, '');
+  return trimmed || '/';
+}
 
-  const navigate = useCallback((to) => {
-    if (!to) return;
-    if (to === path) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    window.history.pushState({}, '', to);
-    setPath(to);
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [path]);
+function currentPath() {
+  return normalizePath(window.location.pathname || '/');
+}
+
+export function RouterProvider({ children }) {
+  const [path, setPath] = useState(() => currentPath());
+
+  const navigate = useCallback(
+    (to) => {
+      if (!to) return;
+      const target = normalizePath(to);
+
+      if (target === path) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+
+      window.history.pushState({ scrollY: window.scrollY }, '', to);
+      setPath(target);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    },
+    [path]
+  );
 
   useEffect(() => {
-    const onPopState = () => {
-      setPath(window.location.pathname || '/');
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+
+    const onPopState = (event) => {
+      const restoreY = event.state && typeof event.state.scrollY === 'number' ? event.state.scrollY : 0;
+      setPath(currentPath());
+
+      // Wait for the route transition (AnimatePresence) to mount the previous
+      // page before restoring the saved scroll offset.
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          window.setTimeout(() => {
+            window.scrollTo({ top: restoreY, behavior: 'auto' });
+          }, 60);
+        });
+      });
     };
+
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
@@ -41,7 +71,7 @@ export function useRouter() {
   return useContext(RouterContext);
 }
 
-export function NavLink({ to, className = '', children, onClick, ...rest }) {
+export function NavLink({ to, className = '', children, onClick, 'aria-current': ariaCurrent, ...rest }) {
   const { path, navigate } = useRouter();
   const isActive = to === '/' ? path === '/' : path.startsWith(to);
 
@@ -57,6 +87,7 @@ export function NavLink({ to, className = '', children, onClick, ...rest }) {
       href={to}
       className={`${className} ${isActive ? 'is-active' : ''}`.trim()}
       onClick={handleClick}
+      aria-current={ariaCurrent ?? (isActive ? 'page' : undefined)}
       {...rest}
     >
       {children}

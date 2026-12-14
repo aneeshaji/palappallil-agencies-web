@@ -5,6 +5,7 @@ import { COMPANY_INFO } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
 import BrandLogo from './BrandLogo';
 import { MailRequestError, sendMailRequest } from '../lib/mailApi';
+import { trackEvent } from '../lib/analytics';
 
 export default function Footer() {
   const [catalogEmail, setCatalogEmail] = useState('');
@@ -30,6 +31,7 @@ export default function Footer() {
       });
       setSubscribed(true);
       setCatalogEmail('');
+      trackEvent('catalog_request', { source: 'footer_form' });
     } catch (error) {
       setCatalogError(
         error instanceof MailRequestError
@@ -108,6 +110,7 @@ export default function Footer() {
               <li><NavLink to="/about">About Us</NavLink></li>
               <li><NavLink to="/collections">Products (9 Models)</NavLink></li>
               <li><NavLink to="/services">Services &amp; Bulk</NavLink></li>
+              <li><NavLink to="/projects">Projects &amp; Trade</NavLink></li>
               <li><NavLink to="/contact">Request Quote</NavLink></li>
             </ul>
           </div>
@@ -128,6 +131,14 @@ export default function Footer() {
             <p style={{ fontSize: '0.88rem', color: 'rgba(255, 255, 255, 0.8)' }}>
               Receive our latest product catalog with dimensions, finish swatches, and bulk rate sheets.
             </p>
+            <a
+              href="/palappallil-catalog.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-catalog-download"
+            >
+              Download the 2026 catalog (PDF)
+            </a>
             {subscribed ? (
               <motion.div
                 initial={{ opacity: 0, y: 6 }}
@@ -182,7 +193,31 @@ export default function Footer() {
           <span>
             © {new Date().getFullYear()} Palappallil Agencies · Karunagappally, Kollam, Kerala.
           </span>
-          <span>Serving Kollam · Kochi · Thiruvananthapuram · South India</span>
+          <span className="footer-credit">
+            Developed by{' '}
+            <a
+              href="https://technobyteinnovations.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-credit-link"
+            >
+              TechnoByte Innovations
+            </a>
+          </span>
+          <span className="footer-legal-links">
+            <NavLink to="/privacy">Privacy Policy</NavLink>
+            <span aria-hidden="true">·</span>
+            <NavLink to="/terms">Terms of Supply</NavLink>
+            <span aria-hidden="true">·</span>
+            <a
+              href={COMPANY_INFO.mapDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-legal-link"
+            >
+              Google Maps
+            </a>
+          </span>
           <button type="button" className="footer-top-btn" onClick={scrollToTop}>
             Back to Top <ArrowUp size={13} />
           </button>

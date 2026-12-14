@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { NavLink } from '../context/RouterContext';
-import heroLivingImg from '../assets/hero-living.jpg';
-import kitchenImg from '../assets/kitchen.jpg';
-import hospitalityImg from '../assets/hospitality.jpg';
-import commercialImg from '../assets/commercial.jpg';
+import heroLivingImg from '../assets/hero-living.webp';
+import kitchenImg from '../assets/kitchen.webp';
+import hospitalityImg from '../assets/hospitality.webp';
+import commercialImg from '../assets/commercial.webp';
 
 const TILES = [
   {

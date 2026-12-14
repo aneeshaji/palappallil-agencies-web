@@ -281,16 +281,16 @@ export default function CollectionsPage({
         <div className="catalog-bottom-card">
           <div>
             <span className="eyebrow eyebrow-light">Custom Sizes &amp; Trade Rates</span>
-            <h2 className="section-title" style={{ color: '#ffffff', marginTop: '0.65rem', fontSize: 'clamp(1.6rem, 2.8vw, 2.3rem)' }}>
+            <h2 className="section-title dark-section-title">
               Need custom dimensions or <span className="text-mint">10+ unit bulk pricing?</span>
             </h2>
-            <p style={{ color: 'rgba(255, 255, 255, 0.84)', marginTop: '0.55rem', maxWidth: '58ch', fontSize: '0.94rem' }}>
+            <p className="dark-section-lede">
               Share your architectural room dimensions or showroom order list with our Karunagappally
               supply desk for itemized wholesale pricing within 24 hours.
             </p>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+          <div className="cta-row">
             <NavLink to="/services" className="btn btn-white-outline">
               Bulk Tier Estimator
             </NavLink>
@@ -316,7 +316,7 @@ export default function CollectionsPage({
                 {shortlistIds.length === 1 ? 'Model' : 'Models'} added to your quote shortlist
               </span>
             </div>
-            <NavLink to="/contact" className="btn btn-mint" style={{ padding: '0.62rem 1.25rem' }}>
+            <NavLink to="/contact" className="btn btn-mint btn-sm">
               Request Bulk / Retail Quote <ArrowUpRight size={15} />
             </NavLink>
           </motion.div>

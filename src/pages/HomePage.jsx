@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import {
   ArrowUpRight,
   Building2,
@@ -23,7 +23,7 @@ import {
   SECTORS_SERVED,
 } from '../data/palappallilData';
 import { NavLink, useRouter } from '../context/RouterContext';
-import { TiltCard } from '../components/MotionPrimitives';
+import { TiltCard, AnimatedNumber } from '../components/MotionPrimitives';
 import MarqueeStrip from '../components/MarqueeStrip';
 import StatsStrip from '../components/StatsStrip';
 import AboutSection from '../components/AboutSection';
@@ -34,9 +34,10 @@ import ValueProps from '../components/ValueProps';
 import RoomInspiration from '../components/RoomInspiration';
 import ConsultCta from '../components/ConsultCta';
 import MobileCtaBar from '../components/MobileCtaBar';
+import TrustStrip from '../components/TrustStrip';
 
 export default function HomePage({
-  onSelectTier,
+  onOpenQuote = () => {},
   shortlistIds = [],
   onToggleShortlist = () => {},
 }) {
@@ -45,6 +46,10 @@ export default function HomePage({
   const [heroPaused, setHeroPaused] = useState(false);
   const [pointer, setPointer] = useState({ x: 50, y: 40 });
   const current = HERO_SHOWCASE[activeSlide];
+
+  // Scroll parallax for the hero's right showcase stage.
+  const { scrollYProgress } = useScroll();
+  const stageY = useTransform(scrollYProgress, [0, 1], ['0%', '-8%']);
 
   const featuredModels = FEATURED_PRODUCT_IDS.map((id) =>
     PRODUCTS.find((p) => p.id === id)
@@ -193,7 +198,9 @@ export default function HomePage({
                   ))}
                   <strong>4.9</strong>
                 </span>
-                <span>1,200+ deliveries across Kerala</span>
+                <span>
+                  <AnimatedNumber value="1,200" />+ deliveries across Kerala
+                </span>
               </div>
               <span className="hero-proof-divider" aria-hidden="true" />
               <span className="hero-proof-chip">
@@ -241,7 +248,7 @@ export default function HomePage({
           </div>
 
           {/* 3D Interactive Tilt Showcase Stage */}
-          <div className="hero-dynamic-right">
+          <motion.div className="hero-dynamic-right" style={{ y: stageY }}>
             <TiltCard className="tilt-stage-card">
               <AnimatePresence mode="wait">
                 <motion.div
@@ -305,7 +312,7 @@ export default function HomePage({
                 </div>
               </motion.div>
             </TiltCard>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -558,9 +565,14 @@ export default function HomePage({
               type="button"
               className="btn btn-white-outline"
               onClick={() =>
-                onSelectTier(
-                  { id: 'project', title: 'Builders & Apartment Projects', label: '16 – 40 Units' },
-                  20
+                onOpenQuote(
+                  {
+                    orderType: 'Builder / Apartment Project',
+                    quantity: '15 – 40 Units',
+                    productLine: 'Mixed / Full Bedroom & Dining Package',
+                    notes: 'Interested in Builders & Apartment Projects (16 – 40 units).',
+                  },
+                  'home_bulk'
                 )
               }
             >
@@ -570,10 +582,11 @@ export default function HomePage({
         </div>
       </motion.section>
 
+      <TrustStrip />
       <ConsultCta />
       <Process />
       <Testimonials />
-      <MobileCtaBar />
+      <MobileCtaBar onOpenQuote={onOpenQuote} />
     </motion.div>
   );
 }

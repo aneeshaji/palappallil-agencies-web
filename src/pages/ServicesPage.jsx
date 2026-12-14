@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { SECTORS_SERVED } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
-import { AuroraInnerHero, TiltCard } from '../components/MotionPrimitives';
+import { AnimatedNumber, AuroraInnerHero, TiltCard } from '../components/MotionPrimitives';
 import BulkSupplySection from '../components/BulkSupplySection';
 import Process from '../components/Process';
 
@@ -98,7 +98,7 @@ export default function ServicesPage({ onSelectTier }) {
               From single-residence furniture orders to large-scale builder and showroom bulk
               contracts—Palappallil Agencies delivers quality and service since 2018.
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.5rem' }}>
+            <div className="cta-row">
               <NavLink to="/contact" className="btn btn-electric">
                 Request Service Quote <ArrowUpRight size={16} />
               </NavLink>
@@ -111,9 +111,7 @@ export default function ServicesPage({ onSelectTier }) {
           <TiltCard className="inner-hero-card" intensity={5}>
             <div className="inner-hero-card-head">
               <span className="inner-hero-card-title">Trade &amp; Supply Snapshot</span>
-              <span className="eyebrow eyebrow-mint" style={{ fontSize: '0.68rem', padding: '0.26rem 0.7rem' }}>
-                Direct Hub
-              </span>
+              <span className="eyebrow eyebrow-mint">Direct Hub</span>
             </div>
             <div className="inner-hero-metrics">
               <div className="inner-hero-metric">
@@ -121,15 +119,24 @@ export default function ServicesPage({ onSelectTier }) {
                 <span>Bulk Dining / Wardrobe MOQ</span>
               </div>
               <div className="inner-hero-metric">
-                <strong>24 Hours</strong>
+                <strong>
+                  <AnimatedNumber value="24" />
+                </strong>
+                Hours
                 <span>Itemized Quote Turnaround</span>
               </div>
               <div className="inner-hero-metric">
-                <strong>4 Tiers</strong>
+                <strong>
+                  <AnimatedNumber value="4" />
+                </strong>
+                Tiers
                 <span>Home to 40+ Unit Wholesale</span>
               </div>
               <div className="inner-hero-metric">
-                <strong>14 Districts</strong>
+                <strong>
+                  <AnimatedNumber value="14" />
+                </strong>
+                Districts
                 <span>Kerala &amp; South India Reach</span>
               </div>
             </div>
@@ -187,7 +194,7 @@ export default function ServicesPage({ onSelectTier }) {
 
       {/* Sectors Served Band */}
       <section className="sectors-band">
-        <div style={{ maxWidth: '1460px', marginInline: 'auto' }}>
+        <div className="container-1460">
           <span className="eyebrow">Clientele &amp; Trade Segments</span>
           <h2 className="section-title" style={{ marginTop: '0.65rem' }}>
             Tailored fulfillment for <span className="gradient-span">every buyer profile</span>

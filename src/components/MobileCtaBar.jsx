@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MessageCircle, Phone, Sparkles } from 'lucide-react';
 import { COMPANY_INFO } from '../data/palappallilData';
-import { NavLink } from '../context/RouterContext';
 
-export default function MobileCtaBar() {
+export default function MobileCtaBar({ onOpenQuote = () => {} }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -37,10 +36,10 @@ export default function MobileCtaBar() {
         <MessageCircle size={16} />
         <span>WhatsApp</span>
       </a>
-      <NavLink to="/contact" className="mobile-cta-btn primary">
+      <button type="button" className="mobile-cta-btn primary" onClick={() => onOpenQuote(null, 'mobile_bar')}>
         <Sparkles size={16} />
         <span>Free Quote</span>
-      </NavLink>
+      </button>
     </motion.div>
   );
 }

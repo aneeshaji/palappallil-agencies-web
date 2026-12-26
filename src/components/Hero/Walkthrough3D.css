@@ -1,0 +1,222 @@
+/* =========================================================================
+   PALAPPALLIL SCROLL-GLIDE ROOM SHOWCASE (CLEAN TEXT POSITIONING)
+   ========================================================================= */
+
+.wt-root {
+  position: relative;
+  width: 100%;
+  height: 440vh;
+  background: #0f172a;
+}
+
+.wt-pin {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.wt-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.wt-portal-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.wt-portal-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.wt-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 23, 42, 0.56) 0%,
+      rgba(15, 23, 42, 0.22) 38%,
+      rgba(15, 23, 42, 0) 68%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(15, 23, 42, 0) 65%,
+      rgba(15, 23, 42, 0.5) 100%
+    );
+}
+
+.wt-hud-wrap {
+  position: absolute;
+  inset: 72px 0 0;
+  z-index: 10;
+  max-width: 1380px;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+}
+
+.wt-editorial {
+  position: absolute;
+  left: var(--gutter);
+  top: 46%;
+  transform: translateY(-50%);
+  max-width: 500px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.wt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.88rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  margin-bottom: 0.75rem;
+}
+
+.wt-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 3.3vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  margin-bottom: 0.55rem;
+  text-shadow: 0 4px 24px rgba(15, 23, 42, 0.58);
+}
+
+.wt-spec {
+  font-size: clamp(0.88rem, 0.98vw, 0.98rem);
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 2px 14px rgba(15, 23, 42, 0.55);
+  margin-bottom: 1.15rem;
+}
+
+.wt-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.82rem 1.42rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 12px 26px rgba(37, 99, 235, 0.38);
+  transition: transform 0.22s var(--ease-spring), box-shadow 0.22s ease;
+}
+
+.wt-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(37, 99, 235, 0.48);
+}
+
+/* Single-Row Centered Bottom Dock (clears bottom-right WhatsApp button) */
+.wt-room-strip {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  bottom: 1.35rem;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.74);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
+  max-width: calc(100% - 11rem);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.wt-room-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.wt-room-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.wt-room-num {
+  font-size: 0.68rem;
+  opacity: 0.65;
+}
+
+.wt-room-tab.active,
+.wt-room-tab:hover {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.wt-room-tab.active .wt-room-num {
+  color: #2563eb;
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .wt-root {
+    height: 320vh;
+  }
+
+  .wt-hud-wrap {
+    inset: 66px 0 0;
+  }
+
+  .wt-editorial {
+    top: auto;
+    bottom: 5.5rem;
+    transform: none;
+    right: var(--gutter);
+    max-width: none;
+  }
+
+  .wt-room-strip {
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 1.1rem;
+    transform: none;
+    max-width: none;
+  }
+}

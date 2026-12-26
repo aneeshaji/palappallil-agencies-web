@@ -7,35 +7,37 @@ export const SITE_URL = (
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 const CATEGORY_SLUGS = {
-  wardrobes: 'Designer Wardrobes',
-  dining: 'Dining Room Tables',
-  dressing: 'Designer Dressing Tables',
+  kitchen: 'Modular Kitchens',
+  hall: 'Living & Hall',
+  bedroom: 'Bedroom Systems',
+  stair: 'Architectural Stairs',
+  partition: 'Designer Partitions',
 };
 
 const STATIC_META = {
   '/': {
     title:
-      'Palappallil Agencies — Modern Designer Wardrobes, Dining & Dressing Tables | Kerala',
+      'Palappallil Agencies — Modular Kitchens, Living Halls, Bedroom, Stair & Partition | Kerala',
     description:
-      'Established in 2018 in Karunagappally, Kerala, Palappallil Agencies supplies and trades modern designer wardrobes, dining room tables, and designer dressing tables in retail and bulk.',
+      'Established in 2018 in Karunagappally, Kerala, Palappallil Agencies supplies modular kitchens, living hall consoles, bedroom wardrobes, staircases, and partitions in retail and bulk.',
     canonical: '/',
   },
   '/collections': {
-    title: 'Furniture Catalog — 9 Designer Models | Palappallil Agencies',
+    title: 'Architectural Catalog — 15 Kitchen, Hall, Bedroom, Stair & Partition Systems | Palappallil Agencies',
     description:
-      'Browse all 9 designer furniture models — sliding and hinged wardrobes, 4/6/8-seater dining tables, and arched dressing tables. Dimensions, finishes, MOQ and dispatch from Karunagappally, Kerala.',
+      'Browse all 15 architectural systems — IS:710 BWP modular kitchens, living hall walls, fluted bedroom wardrobes, cantilevered stairs, and reeded glass partitions from Karunagappally, Kerala.',
     canonical: '/collections',
   },
   '/services': {
-    title: 'Services & Bulk Furniture Supply — Tiered Trade Pricing | Palappallil Agencies',
+    title: 'Services & Bulk Trade Supply — Tiered Project Pricing | Palappallil Agencies',
     description:
-      'Wholesale furniture supply from Karunagappally: bulk wardrobe and dining tiers from 5+ units, builder and apartment packages, showroom partnerships, coastal-climate engineering and crated Kerala delivery.',
+      'Wholesale and project supply from Karunagappally: bulk kitchen, hall, bedroom, stair and partition tiers, builder packages, swatch kits, coastal engineering and crated Kerala delivery.',
     canonical: '/services',
   },
   '/about': {
-    title: 'About Palappallil Agencies — Furniture Supplier Since 2018, Karunagappally',
+    title: 'About Palappallil Agencies — Architectural Woodwork Since 2018, Karunagappally',
     description:
-      'Founded in 2018 in Karunagappally, Kerala. Learn how Palappallil Agencies supplies designer wardrobes, dining tables and dressing tables in retail and bulk with coastal-grade materials.',
+      'Founded in 2018 in Karunagappally, Kerala. Learn how Palappallil Agencies supplies coastal-grade modular kitchens, living halls, bedrooms, staircases and partitions in retail and bulk.',
     canonical: '/about',
   },
   '/contact': {
@@ -190,7 +192,7 @@ export function getRouteMeta(rawPath = '/') {
     return {
       title: `${category} — ${COMPANY_INFO.established} Kerala Trade Supplier | Palappallil Agencies`,
       description: trimDescription(
-        `${intro.note} Retail and bulk${category.toLowerCase()} supplied from Karunagappally, Kerala.`
+        `${intro.note} Retail and bulk ${category.toLowerCase()} supplied from Karunagappally, Kerala.`
       ),
       canonical: `/collections/${slug}`,
       image: DEFAULT_OG_IMAGE,

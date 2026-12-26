@@ -11,7 +11,16 @@ import path from 'node:path';
 import sharp from 'sharp';
 
 const ASSET_DIR = path.resolve('src/assets');
-const NAMES = ['hero-living', 'kitchen', 'hospitality', 'studio-materials', 'commercial'];
+const NAMES = [
+  'hero-living',
+  'kitchen',
+  'hospitality',
+  'studio-materials',
+  'commercial',
+  'bedroom-suite',
+  'stair-feature',
+  'partition-divider',
+];
 
 const TARGETS = [{ suffix: '', width: 1600, quality: 78 }];
 

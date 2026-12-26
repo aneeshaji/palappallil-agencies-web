@@ -12,7 +12,7 @@ import {
   Store,
   Truck,
 } from 'lucide-react';
-import { SECTORS_SERVED } from '../data/palappallilData';
+import { ABOUT_IMAGE, SECTORS_SERVED } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
 import { AnimatedNumber, AuroraInnerHero, TiltCard } from '../components/MotionPrimitives';
 import BulkSupplySection from '../components/BulkSupplySection';
@@ -24,15 +24,15 @@ const SERVICES_LIST = [
     tone: 'electric',
     tag: 'Wholesale & Trade',
     title: 'Bulk Furniture Supply',
-    desc: 'High-volume supply of designer wardrobes, dining room tables, and designer dressing tables with tiered wholesale pricing and uniform batch quality.',
-    points: ['MOQ from 5+ dining sets or 10+ units', 'Consistent color & grain matching', 'Factory-direct Kerala trade rates'],
+    desc: 'High-volume supply of bedroom systems, architectural staircase components, and designer partitions with tiered wholesale pricing and uniform batch quality.',
+    points: ['MOQ from 5+ stairs/partitions or 10+ bedroom units', 'Consistent Burma teak & BWP matching', 'Factory-direct Kerala trade rates'],
   },
   {
     icon: Building2,
     tone: 'coral',
     tag: 'Developers',
     title: 'Builder & Villa Packages',
-    desc: 'Turnkey bedroom and dining furniture packages for apartment complexes, gated villas, and residential townships across Kerala.',
+    desc: 'Turnkey bedroom wardrobe, stair tread, and foyer partition packages for apartment complexes, gated villas, and residential townships across Kerala.',
     points: ['Floor-by-floor scheduled dispatch', 'Standardized room dimensions', 'Dedicated project coordinator'],
   },
   {
@@ -48,8 +48,8 @@ const SERVICES_LIST = [
     tone: 'coral',
     tag: 'Customization',
     title: 'Finish & Dimension Tailoring',
-    desc: 'Choose from Burma teak, fluted walnut, matte cashmere laminates, honed travertine tops, and 4/6/8-seater configurations.',
-    points: ['20+ humidity-tested finishes', '2-door, 3-door & sliding layouts', 'Custom upholstery fabric shades'],
+    desc: 'Choose from Burma teak, smoked walnut, matte cashmere BWP laminates, 12mm toughened glass, and brushed brass hardware.',
+    points: ['20+ humidity-tested finishes', 'Cantilever, stringer & spiral stairs', 'Fixed, pivot & sliding partitions'],
   },
   {
     icon: ShieldCheck,
@@ -79,12 +79,12 @@ export default function ServicesPage({ onSelectTier }) {
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.35 }}
     >
-      <AuroraInnerHero>
+      <AuroraInnerHero image={ABOUT_IMAGE} imageAlt="Palappallil Agencies Supply & Craftsmanship">
         <div className="inner-hero-container inner-hero-split">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="inner-breadcrumb">
               <NavLink to="/">Home</NavLink>
@@ -103,7 +103,7 @@ export default function ServicesPage({ onSelectTier }) {
                 Request Service Quote <ArrowUpRight size={16} />
               </NavLink>
               <NavLink to="/collections" className="btn btn-glass-light">
-                Browse 9 Models
+                Browse 15 Models
               </NavLink>
             </div>
           </motion.div>
@@ -116,7 +116,7 @@ export default function ServicesPage({ onSelectTier }) {
             <div className="inner-hero-metrics">
               <div className="inner-hero-metric">
                 <strong>5+ / 10+</strong>
-                <span>Bulk Dining / Wardrobe MOQ</span>
+                <span>Bulk Stair / Bedroom MOQ</span>
               </div>
               <div className="inner-hero-metric">
                 <strong>
@@ -156,7 +156,7 @@ export default function ServicesPage({ onSelectTier }) {
                 className={`service-modern-card accent-${srv.tone} ${isHovered ? 'hovered' : ''}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.4, delay: (idx % 3) * 0.08 }}
                 whileHover={{ y: -6 }}
                 onMouseEnter={() => setHoveredIdx(idx)}
@@ -210,7 +210,7 @@ export default function ServicesPage({ onSelectTier }) {
                 className="sector-card"
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
               >
                 <div className="sector-card-top">

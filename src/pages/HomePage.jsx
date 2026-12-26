@@ -1,29 +1,23 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
   Building2,
   Check,
   CheckCircle2,
-  Clock,
   Home,
-  Layers,
   Plus,
-  ShieldCheck,
   Sparkles,
-  Star,
   Store,
-  Truck,
 } from 'lucide-react';
 import {
   CATEGORY_DOORS,
   FEATURED_PRODUCT_IDS,
-  HERO_SHOWCASE,
   PRODUCTS,
   SECTORS_SERVED,
 } from '../data/palappallilData';
 import { NavLink, useRouter } from '../context/RouterContext';
-import { TiltCard, AnimatedNumber } from '../components/MotionPrimitives';
+import Walkthrough3D from '../components/Hero/Walkthrough3D';
+import { useHomeScrollMotion } from '../lib/scrollMotion';
 import MarqueeStrip from '../components/MarqueeStrip';
 import StatsStrip from '../components/StatsStrip';
 import AboutSection from '../components/AboutSection';
@@ -42,33 +36,17 @@ export default function HomePage({
   onToggleShortlist = () => {},
 }) {
   const { navigate } = useRouter();
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
-  const [pointer, setPointer] = useState({ x: 50, y: 40 });
-  const current = HERO_SHOWCASE[activeSlide];
-
-  // Scroll parallax for the hero's right showcase stage.
-  const { scrollYProgress } = useScroll();
-  const stageY = useTransform(scrollYProgress, [0, 1], ['0%', '-8%']);
+  useHomeScrollMotion();
 
   const featuredModels = FEATURED_PRODUCT_IDS.map((id) =>
     PRODUCTS.find((p) => p.id === id)
   ).filter(Boolean);
 
-  useEffect(() => {
-    if (heroPaused) return undefined;
-    const timer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % HERO_SHOWCASE.length);
-    }, 5200);
-    return () => clearInterval(timer);
-  }, [heroPaused]);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setPointer({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-    });
+  const sectionReveal = {
+    initial: { opacity: 0, y: 28, scale: 0.985 },
+    whileInView: { opacity: 1, y: 0, scale: 1 },
+    viewport: { once: true, amount: 0.15 },
+    transition: { duration: 0.58, ease: [0.16, 1, 0.3, 1] },
   };
 
   return (
@@ -78,247 +56,19 @@ export default function HomePage({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
     >
-      {/* Dynamic Interactive Aurora Hero */}
-      <section
-        className="hero-dynamic"
-        onMouseMove={handleMouseMove}
-        onMouseEnter={() => setHeroPaused(true)}
-        onMouseLeave={() => setHeroPaused(false)}
-      >
-        <div
-          className="hero-spotlight"
-          style={{
-            background: `radial-gradient(650px circle at ${pointer.x}% ${pointer.y}%, rgba(79, 70, 229, 0.12), transparent 60%)`,
-          }}
-          aria-hidden="true"
-        />
+      <Walkthrough3D />
 
-        {/* Animated Drifting Mesh Blobs */}
-        <motion.div
-          className="aurora-blob blob-indigo"
-          animate={{ x: [0, 45, -20, 0], y: [0, -30, 25, 0], scale: [1, 1.12, 0.96, 1] }}
-          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-          aria-hidden="true"
-        />
-        <motion.div
-          className="aurora-blob blob-coral"
-          animate={{ x: [0, -35, 30, 0], y: [0, 35, -20, 0], scale: [1, 0.94, 1.1, 1] }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          aria-hidden="true"
-        />
-        <motion.div
-          className="aurora-blob blob-mint"
-          animate={{ x: [0, 25, -35, 0], y: [0, 20, -35, 0] }}
-          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-          aria-hidden="true"
-        />
+      <motion.div {...sectionReveal}>
+        <MarqueeStrip />
+      </motion.div>
 
-        <div className="hero-dynamic-grid">
-          <div className="hero-dynamic-left">
-            <motion.div
-              className="hero-badge-live"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="pulse-orb" />
-              <span>Karunagappally, Kerala · Est. 2018</span>
-            </motion.div>
+      <motion.div {...sectionReveal}>
+        <StatsStrip />
+      </motion.div>
 
-            <motion.h1
-              className="hero-dynamic-title"
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.08 }}
-            >
-              Sculpted <span className="animated-gradient-text">Wardrobes,</span> Dining &amp;
-              Dressing Tables.
-            </motion.h1>
-
-            <motion.p
-              className="hero-dynamic-desc"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.16 }}
-            >
-              Palappallil Agencies supplies and trades contemporary home and bulk furniture across
-              Kerala—engineered for coastal durability, vibrant living, and rapid wholesale
-              fulfillment.
-            </motion.p>
-
-            <motion.div
-              className="hero-trust-row"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.2 }}
-            >
-              <span className="hero-trust-pill">
-                <CheckCircle2 size={14} /> Retail &amp; Bulk Ready
-              </span>
-              <span className="hero-trust-pill">
-                <CheckCircle2 size={14} /> BWP Coastal Cores
-              </span>
-              <span className="hero-trust-pill">
-                <CheckCircle2 size={14} /> 7–21 Day Dispatch
-              </span>
-            </motion.div>
-
-            <motion.div
-              className="hero-dynamic-ctas"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.24 }}
-            >
-              <NavLink to="/collections" className="btn btn-electric">
-                Explore Collections <ArrowUpRight size={16} />
-              </NavLink>
-              <NavLink to="/services" className="btn btn-glass-light">
-                <Sparkles size={15} />
-                Services &amp; Bulk Supply
-              </NavLink>
-            </motion.div>
-
-            <motion.div
-              className="hero-proof-row"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.28 }}
-            >
-              <div className="hero-avatar-stack" aria-hidden="true">
-                {['RN', 'FM', 'AM', 'SK'].map((initials) => (
-                  <span key={initials} className="hero-avatar">
-                    {initials}
-                  </span>
-                ))}
-              </div>
-              <div className="hero-proof-copy">
-                <span className="hero-proof-stars" aria-label="Rated 4.9 out of 5">
-                  {Array.from({ length: 5 }).map((_, idx) => (
-                    <Star key={idx} size={12} fill="currentColor" />
-                  ))}
-                  <strong>4.9</strong>
-                </span>
-                <span>
-                  <AnimatedNumber value="1,200" />+ deliveries across Kerala
-                </span>
-              </div>
-              <span className="hero-proof-divider" aria-hidden="true" />
-              <span className="hero-proof-chip">
-                <Clock size={13} /> 24-hour quotes
-              </span>
-            </motion.div>
-
-            {/* Morphing layoutId Category Tabs */}
-            <div className="hero-morph-tabs" role="tablist" aria-label="Featured collections">
-              {HERO_SHOWCASE.map((item, idx) => {
-                const isSelected = idx === activeSlide;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    className={`morph-tab-btn ${isSelected ? 'active' : ''}`}
-                    onClick={() => setActiveSlide(idx)}
-                  >
-                    {isSelected && (
-                      <motion.span
-                        layoutId="heroTabIndicator"
-                        className="morph-tab-bg"
-                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                      />
-                    )}
-                    <span className="morph-tab-content">
-                      <small>{item.num}</small>
-                      <strong>{item.category}</strong>
-                    </span>
-                    {isSelected && !heroPaused && (
-                      <motion.span
-                        key={`progress-${activeSlide}`}
-                        className="morph-tab-progress"
-                        initial={{ scaleX: 0 }}
-                        animate={{ scaleX: 1 }}
-                        transition={{ duration: 5.2, ease: 'linear' }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 3D Interactive Tilt Showcase Stage */}
-          <motion.div className="hero-dynamic-right" style={{ y: stageY }}>
-            <TiltCard className="tilt-stage-card">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  className="tilt-stage-inner"
-                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.97, y: -12 }}
-                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <img src={current.image} alt={`${current.title} — ${current.category}`} />
-                  <div className="stage-scrim" aria-hidden="true" />
-
-                  <div className="stage-glass-top">
-                    <span className="stage-chip-live">
-                      <Layers size={14} /> {current.category}
-                    </span>
-                    <span className="stage-chip-specs">{current.specs}</span>
-                  </div>
-
-                  <div className="stage-glass-bottom">
-                    <div>
-                      <h3>{current.title}</h3>
-                      <p>{current.subtitle}</p>
-                    </div>
-                    <motion.button
-                      type="button"
-                      className="btn btn-coral"
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.96 }}
-                      onClick={() => navigate(`/collections/${current.slug}`)}
-                    >
-                      View <ArrowUpRight size={15} />
-                    </motion.button>
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Floating Spring Micro-Badges */}
-              <motion.div
-                className="floating-micro-card top-right"
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <ShieldCheck size={18} />
-                <div>
-                  <strong>Coastal-Grade BWP</strong>
-                  <span>Moisture-sealed finishes</span>
-                </div>
-              </motion.div>
-
-              <motion.div
-                className="floating-micro-card bottom-left"
-                animate={{ y: [0, 9, 0] }}
-                transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut', delay: 0.6 }}
-              >
-                <Truck size={18} />
-                <div>
-                  <strong>Bulk &amp; Home Dispatch</strong>
-                  <span>Karunagappally, Kerala</span>
-                </div>
-              </motion.div>
-            </TiltCard>
-          </motion.div>
-        </div>
-      </section>
-
-      <MarqueeStrip />
-      <StatsStrip />
-      <ValueProps />
+      <motion.div {...sectionReveal}>
+        <ValueProps />
+      </motion.div>
 
       {/* Animated Category Showcase Doors */}
       <section className="category-doors-section">
@@ -336,7 +86,7 @@ export default function HomePage({
             </h2>
           </div>
           <NavLink to="/collections" className="btn btn-outline">
-            Full Catalog (9 Models) <ArrowUpRight size={15} />
+            Full Catalog ({PRODUCTS.length} Models) <ArrowUpRight size={15} />
           </NavLink>
         </motion.div>
 
@@ -389,7 +139,7 @@ export default function HomePage({
             </h2>
           </div>
           <NavLink to="/collections" className="btn btn-electric">
-            View All 9 Models <ArrowUpRight size={15} />
+            View All {PRODUCTS.length} Models <ArrowUpRight size={15} />
           </NavLink>
         </motion.div>
 
@@ -467,11 +217,17 @@ export default function HomePage({
         </div>
       </section>
 
-      <RoomInspiration />
+      <motion.div {...sectionReveal}>
+        <RoomInspiration />
+      </motion.div>
 
-      <AboutSection compact />
+      <motion.div {...sectionReveal}>
+        <AboutSection compact />
+      </motion.div>
 
-      <MaterialExplorer />
+      <motion.div {...sectionReveal}>
+        <MaterialExplorer />
+      </motion.div>
 
       {/* Who We Serve Bento Band */}
       <section className="sectors-band">
@@ -563,29 +319,31 @@ export default function HomePage({
             </NavLink>
             <button
               type="button"
-              className="btn btn-white-outline"
-              onClick={() =>
-                onOpenQuote(
-                  {
-                    orderType: 'Builder / Apartment Project',
-                    quantity: '15 – 40 Units',
-                    productLine: 'Mixed / Full Bedroom & Dining Package',
-                    notes: 'Interested in Builders & Apartment Projects (16 – 40 units).',
-                  },
-                  'home_bulk'
-                )
-              }
+              className="btn btn-ghost-light"
+              onClick={() => onOpenQuote({ source: 'Home Bulk Banner', mode: 'Bulk' })}
             >
-              Get Instant Trade Quote
+              Request Bulk BOQ
             </button>
           </div>
         </div>
       </motion.section>
 
-      <TrustStrip />
-      <ConsultCta />
-      <Process />
-      <Testimonials />
+      <motion.div {...sectionReveal}>
+        <TrustStrip />
+      </motion.div>
+
+      <motion.div {...sectionReveal}>
+        <ConsultCta onOpenQuote={onOpenQuote} />
+      </motion.div>
+
+      <motion.div {...sectionReveal}>
+        <Process />
+      </motion.div>
+
+      <motion.div {...sectionReveal}>
+        <Testimonials />
+      </motion.div>
+
       <MobileCtaBar onOpenQuote={onOpenQuote} />
     </motion.div>
   );

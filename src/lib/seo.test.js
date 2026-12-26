@@ -17,9 +17,9 @@ describe('getRouteMeta', () => {
   });
 
   it('maps collection slugs to category metadata', () => {
-    const meta = getRouteMeta('/collections/wardrobes');
-    expect(meta.title).toContain('Designer Wardrobes');
-    expect(meta.canonical).toBe('/collections/wardrobes');
+    const meta = getRouteMeta('/collections/kitchen');
+    expect(meta.title).toContain('Modular Kitchens');
+    expect(meta.canonical).toBe('/collections/kitchen');
     expect(meta.description.length).toBeLessThanOrEqual(165);
   });
 
@@ -63,7 +63,7 @@ describe('getRouteMeta', () => {
   });
 
   it('exposes a category intro for every collection page', () => {
-    const categories = ['wardrobes', 'dining', 'dressing'];
+    const categories = ['kitchen', 'hall', 'bedroom', 'stair', 'partition'];
     for (const slug of categories) {
       const meta = getRouteMeta(`/collections/${slug}`);
       expect(meta.noindex).toBe(false);

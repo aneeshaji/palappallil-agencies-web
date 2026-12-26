@@ -32,7 +32,7 @@ const INITIAL_FORM = {
   phone: '',
   email: '',
   location: '',
-  productLine: 'Designer Wardrobes',
+  productLine: 'Modular Kitchens',
   orderType: 'Retail / Home Purchase',
   quantity: '1 – 4 Units (Home / Single Set)',
   notes: '',
@@ -54,10 +54,12 @@ const QUANTITIES = [
 ];
 
 const PRODUCT_LINES = [
-  'Designer Wardrobes',
-  'Dining Room Tables',
-  'Designer Dressing Tables',
-  'Mixed / Full Bedroom & Dining Package',
+  'Modular Kitchens',
+  'Living & Hall',
+  'Bedroom Systems',
+  'Architectural Stairs',
+  'Designer Partitions',
+  'Mixed / Full Interior Package',
 ];
 
 function readDraft() {

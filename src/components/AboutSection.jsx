@@ -11,7 +11,7 @@ export default function AboutSection({ compact = false }) {
         className="split-media-pane"
         initial={{ opacity: 0, x: -24 }}
         whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.55 }}
       >
         <ParallaxMedia
@@ -35,7 +35,7 @@ export default function AboutSection({ compact = false }) {
         className="split-copy-pane"
         initial={{ opacity: 0, x: 24 }}
         whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
+        viewport={{ once: true, amount: 0.12 }}
         transition={{ duration: 0.55 }}
       >
         <span className="eyebrow">About Palappallil Agencies</span>
@@ -43,9 +43,9 @@ export default function AboutSection({ compact = false }) {
           Contemporary craft meets <span className="gradient-span">dependable scale.</span>
         </h2>
         <p className="philosophy-lead">
-          Established in 2018 in Karunagappally, Kerala, Palappallil Agencies has gained immense
-          expertise in supplying and trading designer wardrobes, dining room tables, and
-          designer dressing tables.
+          Established in 2018 in Karunagappally, Kerala, Palappallil Agencies crafts and supplies
+          modular kitchens, living hall feature walls, bedroom suites, architectural staircases, and
+          designer partitions.
         </p>
         <p className="philosophy-body">
           Recognized as one of the leading sellers in the region, we unite contemporary styling
@@ -64,7 +64,7 @@ export default function AboutSection({ compact = false }) {
             <CheckCircle2 size={20} className="icon-indigo" />
             <div>
               <h4>Coastal-Grade Durability</h4>
-              <p>Seasoned wood, BWP-grade cores, and matte PU finishes made for Kerala humidity.</p>
+              <p>Seasoned Burma teak, BWP-grade cores, and matte PU finishes made for Kerala humidity.</p>
             </div>
           </motion.div>
           <motion.div

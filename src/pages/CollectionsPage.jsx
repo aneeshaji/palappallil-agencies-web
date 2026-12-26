@@ -1,21 +1,25 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, Plus, Search, X } from 'lucide-react';
-import { CATEGORY_INTROS, PRODUCT_CATEGORIES, PRODUCTS } from '../data/palappallilData';
+import { CATEGORY_INTROS, HERO_SHOWCASE, PRODUCT_CATEGORIES, PRODUCTS } from '../data/palappallilData';
 import { NavLink, useRouter } from '../context/RouterContext';
 import { AuroraInnerHero } from '../components/MotionPrimitives';
 
 const SLUG_TO_CATEGORY = {
-  wardrobes: 'Designer Wardrobes',
-  dining: 'Dining Room Tables',
-  dressing: 'Designer Dressing Tables',
+  kitchen: 'Modular Kitchens',
+  hall: 'Living & Hall',
+  bedroom: 'Bedroom Systems',
+  stair: 'Architectural Stairs',
+  partition: 'Designer Partitions',
 };
 
 const CATEGORY_TO_SLUG = {
   All: '/collections',
-  'Designer Wardrobes': '/collections/wardrobes',
-  'Dining Room Tables': '/collections/dining',
-  'Designer Dressing Tables': '/collections/dressing',
+  'Modular Kitchens': '/collections/kitchen',
+  'Living & Hall': '/collections/hall',
+  'Bedroom Systems': '/collections/bedroom',
+  'Architectural Stairs': '/collections/stair',
+  'Designer Partitions': '/collections/partition',
 };
 
 export default function CollectionsPage({
@@ -29,6 +33,8 @@ export default function CollectionsPage({
 
   const activeCategory = SLUG_TO_CATEGORY[categorySlug] || 'All';
   const categoryIntro = CATEGORY_INTROS[activeCategory] || CATEGORY_INTROS.All;
+  const heroBackdrop =
+    HERO_SHOWCASE.find((item) => item.slug === categorySlug)?.image || HERO_SHOWCASE[0].image;
 
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter((product) => {
@@ -59,9 +65,14 @@ export default function CollectionsPage({
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.35 }}
     >
-      <AuroraInnerHero>
+      <AuroraInnerHero image={heroBackdrop} imageAlt={activeCategory}>
         <div className="inner-hero-container">
-          <div className="inner-breadcrumb">
+          <motion.div
+            className="inner-breadcrumb"
+            initial={{ opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.35 }}
+          >
             <NavLink to="/">Home</NavLink>
             <span>/</span>
             <span>Collections</span>
@@ -71,14 +82,19 @@ export default function CollectionsPage({
                 <span>{activeCategory}</span>
               </>
             )}
-          </div>
+          </motion.div>
 
           <div className="inner-hero-row">
-            <div>
+            <motion.div
+              key={`hero-title-${activeCategory}`}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+            >
               <h1 className="inner-hero-title">
                 {activeCategory === 'All' ? (
                   <>
-                    Signature <span className="gradient-span">Furniture</span> Catalog
+                    Signature <span className="gradient-span">Interior</span> Catalog
                   </>
                 ) : (
                   <>
@@ -91,13 +107,13 @@ export default function CollectionsPage({
                 Select any model to configure dimensions, inspect architectural blueprints, and
                 request direct retail or bulk trade pricing from Karunagappally.
               </p>
-            </div>
+            </motion.div>
 
             <div className="search-box-full">
               <Search size={16} />
               <input
                 type="search"
-                placeholder="Search models or finishes (e.g. Walnut, Teak)..."
+                placeholder="Search models or finishes (e.g. Teak, Stair, Reeded)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search furniture catalog"

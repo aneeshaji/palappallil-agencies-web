@@ -12,7 +12,7 @@ const INITIAL_FORM = {
   email: '',
   requestType: 'quote',
   orderType: 'Bulk / Wholesale Order',
-  productLine: 'Designer Wardrobes',
+  productLine: 'Modular Kitchens',
   quantity: '5 – 15 Units',
   location: '',
   notes: '',
@@ -236,8 +236,8 @@ export default function InquirySection({
           Request a tailored <span className="gradient-span">quotation.</span>
         </h2>
         <p style={{ color: 'var(--text-secondary)', marginTop: '1.1rem', maxWidth: '44ch' }}>
-          Buy designer wardrobes, dining room tables, and designer dressing tables in bulk or for
-          your residence directly from our Karunagappally supply hub.
+          Order bespoke bedroom wardrobes &amp; suites, architectural staircases, and designer room
+          partitions in retail or bulk directly from our Karunagappally supply hub.
         </p>
 
         <div className="response-guarantee-pill">
@@ -520,11 +520,13 @@ export default function InquirySection({
                   value={form.productLine}
                   onChange={handleChange}
                 >
-                  <option value="Designer Wardrobes">Designer Wardrobes</option>
-                  <option value="Dining Room Tables">Dining Room Tables</option>
-                  <option value="Designer Dressing Tables">Designer Dressing Tables</option>
-                  <option value="Mixed / Full Bedroom & Dining Package">
-                    Mixed / Full Bedroom &amp; Dining Package
+                  <option value="Modular Kitchens">Modular Kitchens</option>
+                  <option value="Living & Hall">Living &amp; Hall</option>
+                  <option value="Bedroom Systems">Bedroom Systems</option>
+                  <option value="Architectural Stairs">Architectural Stairs</option>
+                  <option value="Designer Partitions">Designer Partitions</option>
+                  <option value="Mixed / Full Interior Package">
+                    Mixed / Full Interior Package
                   </option>
                 </select>
               </div>
@@ -550,7 +552,7 @@ export default function InquirySection({
                   id="notes"
                   name="notes"
                   rows={4}
-                  placeholder="Share preferred wood/laminate shades, seating count (4/6/8-seater), wardrobe door style, or target delivery timeline..."
+                  placeholder="Share room dimensions, preferred wood/glass shades, staircase ceiling height, or target delivery timeline..."
                   value={form.notes}
                   onChange={handleChange}
                 />

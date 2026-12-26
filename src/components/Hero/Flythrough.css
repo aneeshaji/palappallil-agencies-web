@@ -1,0 +1,366 @@
+/* =========================================================================
+   SCROLL FLYTHROUGH HERO — the scene dollies into the home as you scroll.
+   Layered planes pull toward the camera and hand over to the next room,
+   approximating a scrubbed walkthrough video without a 3D engine.
+   ========================================================================= */
+
+.fly-root {
+  position: relative;
+  width: 100%;
+  background: #0b0b0c;
+}
+
+.fly-pin {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  padding-top: 72px;
+  box-sizing: border-box;
+}
+
+.fly-planes {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+
+.fly-plane {
+  position: absolute;
+  inset: -6%;
+  overflow: hidden;
+  will-change: opacity, transform;
+  transform-origin: 50% 52%;
+}
+
+.fly-plane img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 52%;
+  will-change: transform, filter;
+  transform: scale(1.02);
+}
+
+.fly-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(8, 8, 9, 0.72) 0%,
+      rgba(8, 8, 9, 0.12) 28%,
+      rgba(8, 8, 9, 0.2) 62%,
+      rgba(8, 8, 9, 0.88) 100%
+    ),
+    linear-gradient(90deg, rgba(8, 8, 9, 0.55) 0%, rgba(8, 8, 9, 0) 46%);
+}
+
+.fly-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  box-shadow: inset 0 0 220px rgba(0, 0, 0, 0.62);
+}
+
+/* Camera viewfinder corners */
+.fly-frame {
+  position: absolute;
+  inset: clamp(3.2rem, 6vh, 5rem) clamp(1rem, 3vw, 3rem) clamp(4.5rem, 8vh, 6rem);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.fly-frame-corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+}
+
+.fly-frame-corner.tl {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.fly-frame-corner.tr {
+  top: 0;
+  right: 0;
+  border-left: none;
+  border-bottom: none;
+}
+
+.fly-frame-corner.bl {
+  bottom: 0;
+  left: 0;
+  border-right: none;
+  border-top: none;
+}
+
+.fly-frame-corner.br {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}
+
+/* Copy block */
+.fly-copy-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(5.5rem, 11vh, 8rem);
+  z-index: 7;
+  max-width: 1460px;
+  margin-inline: auto;
+  padding: 0 var(--gutter);
+  pointer-events: none;
+}
+
+.fly-copy {
+  max-width: 620px;
+  pointer-events: auto;
+  animation: flyCopyIn 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes flyCopyIn {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fly-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #dfcaae;
+  margin-bottom: 1rem;
+}
+
+.fly-count {
+  font-family: var(--font-display);
+  letter-spacing: 0.1em;
+  color: #ffffff;
+}
+
+.fly-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4.6vw, 4.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  margin-bottom: 0.85rem;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
+}
+
+.fly-desc {
+  font-size: clamp(0.92rem, 1.05vw, 1rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 46ch;
+  margin-bottom: 1.5rem;
+}
+
+.fly-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d8bd95, #c5a880);
+  color: #17140f;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+
+.fly-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+}
+
+/* HUD stage rail */
+.fly-hud {
+  position: absolute;
+  top: 50%;
+  right: clamp(1.25rem, 3.2vw, 3.4rem);
+  transform: translateY(-50%);
+  z-index: 7;
+}
+
+.fly-hud-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding-left: 14px;
+}
+
+.fly-hud-rail::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 4px;
+  bottom: 4px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.fly-hud-line-fill {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  width: 1px;
+  height: calc(100% - 8px);
+  background: #c5a880;
+  transform-origin: top center;
+  z-index: 1;
+}
+
+.fly-hud-stop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.42);
+  transition: color 0.3s ease;
+}
+
+.fly-hud-stop i {
+  position: absolute;
+  left: -18px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fly-hud-stop.is-active {
+  color: #ffffff;
+}
+
+.fly-hud-stop.is-active i {
+  background: #c5a880;
+  box-shadow: 0 0 0 4px rgba(197, 168, 128, 0.26);
+}
+
+.fly-hud-stop em {
+  font-style: normal;
+}
+
+/* Scroll cue */
+.fly-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+  animation: flyCue 2.4s ease-in-out infinite;
+}
+
+@keyframes flyCue {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: translate(-50%, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-50%, 5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fly-scroll,
+  .fly-copy {
+    animation: none;
+  }
+}
+
+/* Mobile: no pin, each stage becomes a stacked scene */
+@media (max-width: 900px) {
+  .fly-pin {
+    height: auto;
+    min-height: 0;
+    padding-top: 66px;
+  }
+
+  .fly-planes {
+    position: relative;
+    inset: auto;
+    perspective: none;
+  }
+
+  .fly-plane {
+    position: relative;
+    inset: auto;
+    height: 58svh;
+    min-height: 320px;
+    opacity: 1 !important;
+    transform: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .fly-plane img {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .fly-scrim,
+  .fly-frame,
+  .fly-hud,
+  .fly-scroll {
+    display: none;
+  }
+
+  .fly-copy-wrap {
+    position: relative;
+    inset: auto;
+    padding: 2rem var(--gutter) 2.6rem;
+    background: #0b0b0c;
+  }
+
+  .fly-copy {
+    max-width: none;
+  }
+
+  .fly-vignette {
+    display: none;
+  }
+}

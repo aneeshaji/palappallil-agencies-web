@@ -11,7 +11,7 @@ import {
   Phone,
   ShieldCheck,
 } from 'lucide-react';
-import { COMPANY_INFO, FAQS } from '../data/palappallilData';
+import { COMPANY_INFO, FAQS, HERO_SHOWCASE } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
 import { AuroraInnerHero, TiltCard } from '../components/MotionPrimitives';
 import InquirySection from '../components/InquirySection';
@@ -77,12 +77,16 @@ export default function ContactPage({
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.35 }}
     >
-      <AuroraInnerHero className="contact-hero">
+      <AuroraInnerHero
+        className="contact-hero"
+        image={HERO_SHOWCASE[1]?.image || HERO_SHOWCASE[0].image}
+        imageAlt="Palappallil Agencies Showroom & Consultation Desk"
+      >
         <div className="inner-hero-container inner-hero-split">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="inner-breadcrumb">
               <NavLink to="/">Home</NavLink>
@@ -165,8 +169,9 @@ export default function ContactPage({
                 rel={channel.external ? 'noopener noreferrer' : undefined}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.45, delay: idx * 0.06 }}
+                whileHover={{ y: -6, scale: 1.015 }}
               >
                 <span className="contact-channel-top">
                   <span className="contact-channel-icon">
@@ -199,7 +204,7 @@ export default function ContactPage({
             className="visit-map-copy"
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.55 }}
           >
             <span className="eyebrow eyebrow-mint">Visit the Showroom</span>
@@ -207,9 +212,9 @@ export default function ContactPage({
               Experience the finishes <span className="gradient-span">in person.</span>
             </h2>
             <p className="visit-map-sub">
-              Walk through full-size wardrobes, dining sets, and dressing tables at our
-              Karunagappally showroom. Bring your floor plan or a room photo — our team will sketch
-              options on the spot.
+              Walk through full-size bedroom wardrobes, floating staircase treads, and fluted or
+              reeded-glass partitions at our Karunagappally showroom. Bring your floor plan — our
+              team will sketch options on the spot.
             </p>
 
             <div className="visit-details">
@@ -271,7 +276,7 @@ export default function ContactPage({
             className="visit-map-card"
             initial={{ opacity: 0, scale: 0.97, y: 20 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="visit-map-frame">
@@ -311,7 +316,7 @@ export default function ContactPage({
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.55 }}
           >
             <span className="eyebrow">Frequently Asked</span>

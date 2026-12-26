@@ -3,13 +3,15 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
+  BedDouble,
   BookmarkCheck,
   ChevronDown,
-  DoorOpen,
+  Columns3,
   LayoutGrid,
   Menu,
   Search,
-  Sparkles,
+  Sofa,
+  TrendingUp,
   UtensilsCrossed,
   X,
 } from 'lucide-react';
@@ -21,32 +23,46 @@ import { ScrollProgressBar } from './MotionPrimitives';
 
 const PRODUCT_DROPDOWN = [
   {
-    label: 'All Products',
+    label: 'All Systems',
     desc: 'Full catalog with filters',
-    count: '9 Models',
+    count: '15 Models',
     to: '/collections',
     icon: LayoutGrid,
   },
   {
-    label: 'Designer Wardrobes',
-    desc: 'Sliding, hinged & walk-in',
+    label: 'Modular Kitchens',
+    desc: 'Islands, L-shape & BWP pantries',
     count: '3 Models',
-    to: '/collections/wardrobes',
-    icon: DoorOpen,
-  },
-  {
-    label: 'Dining Room Tables',
-    desc: '4, 6 & 8-seater sets',
-    count: '3 Models',
-    to: '/collections/dining',
+    to: '/collections/kitchen',
     icon: UtensilsCrossed,
   },
   {
-    label: 'Designer Dressing Tables',
-    desc: 'Arched mirrors & consoles',
+    label: 'Living & Hall',
+    desc: 'TV walls, arches & consoles',
     count: '3 Models',
-    to: '/collections/dressing',
-    icon: Sparkles,
+    to: '/collections/hall',
+    icon: Sofa,
+  },
+  {
+    label: 'Bedroom Systems',
+    desc: 'Wardrobes, beds & walk-in bays',
+    count: '3 Models',
+    to: '/collections/bedroom',
+    icon: BedDouble,
+  },
+  {
+    label: 'Architectural Stairs',
+    desc: 'Floating teak, stringer & spiral',
+    count: '3 Models',
+    to: '/collections/stair',
+    icon: TrendingUp,
+  },
+  {
+    label: 'Designer Partitions',
+    desc: 'Fluted louvers, reeded glass & jaali',
+    count: '3 Models',
+    to: '/collections/partition',
+    icon: Columns3,
   },
 ];
 
@@ -175,29 +191,33 @@ export default function Navbar({
             <NavLink to="/" className="brand-mark" aria-label="Palappallil Agencies Home">
               <BrandLogo />
             </NavLink>
-            <span className="nav-hub-pill" title="Supplying retail & bulk across Kerala">
-              <span className="nav-hub-dot" />
-              Retail &amp; Bulk Hub
-            </span>
           </div>
 
           <nav className="nav-capsule" aria-label="Primary Navigation">
             <ul className="nav-links-standard">
               <li>
                 <NavLink to="/" className={`std-nav-link ${path === '/' ? 'active' : ''}`}>
-                  Home
                   {path === '/' && (
-                    <motion.span layoutId="stdNavUnderline" className="std-nav-underline" />
+                    <motion.span
+                      layoutId="stdNavPill"
+                      className="std-nav-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    />
                   )}
+                  <span className="std-nav-text">Home</span>
                 </NavLink>
               </li>
 
               <li>
                 <NavLink to="/about" className={`std-nav-link ${path === '/about' ? 'active' : ''}`}>
-                  About
                   {path === '/about' && (
-                    <motion.span layoutId="stdNavUnderline" className="std-nav-underline" />
+                    <motion.span
+                      layoutId="stdNavPill"
+                      className="std-nav-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    />
                   )}
+                  <span className="std-nav-text">About</span>
                 </NavLink>
               </li>
 
@@ -216,10 +236,17 @@ export default function Navbar({
                   aria-haspopup="true"
                   aria-expanded={productsMenuOpen}
                 >
-                  Products <ChevronDown size={14} className={`nav-chevron ${productsMenuOpen ? 'is-open' : ''}`} />
                   {isProductsActive && (
-                    <motion.span layoutId="stdNavUnderline" className="std-nav-underline" />
+                    <motion.span
+                      layoutId="stdNavPill"
+                      className="std-nav-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    />
                   )}
+                  <span className="std-nav-text">
+                    Products
+                    <ChevronDown size={14} className={`nav-chevron ${productsMenuOpen ? 'is-open' : ''}`} />
+                  </span>
                 </NavLink>
 
                 <AnimatePresence>
@@ -276,10 +303,14 @@ export default function Navbar({
                   to="/services"
                   className={`std-nav-link ${isServicesActive ? 'active' : ''}`}
                 >
-                  Services
                   {isServicesActive && (
-                    <motion.span layoutId="stdNavUnderline" className="std-nav-underline" />
+                    <motion.span
+                      layoutId="stdNavPill"
+                      className="std-nav-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    />
                   )}
+                  <span className="std-nav-text">Services</span>
                 </NavLink>
               </li>
 
@@ -288,10 +319,14 @@ export default function Navbar({
                   to="/projects"
                   className={`std-nav-link ${path === '/projects' ? 'active' : ''}`}
                 >
-                  Projects
                   {path === '/projects' && (
-                    <motion.span layoutId="stdNavUnderline" className="std-nav-underline" />
+                    <motion.span
+                      layoutId="stdNavPill"
+                      className="std-nav-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    />
                   )}
+                  <span className="std-nav-text">Projects</span>
                 </NavLink>
               </li>
 
@@ -300,10 +335,14 @@ export default function Navbar({
                   to="/contact"
                   className={`std-nav-link ${path === '/contact' ? 'active' : ''}`}
                 >
-                  Contact
                   {path === '/contact' && (
-                    <motion.span layoutId="stdNavUnderline" className="std-nav-underline" />
+                    <motion.span
+                      layoutId="stdNavPill"
+                      className="std-nav-pill"
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                    />
                   )}
+                  <span className="std-nav-text">Contact</span>
                 </NavLink>
               </li>
             </ul>
@@ -315,10 +354,11 @@ export default function Navbar({
               className="nav-search-trigger"
               onClick={() => setSearchOpen(true)}
               aria-label="Open quick model finder"
+              title="Search models (Ctrl+K)"
             >
-              <Search size={15} />
-              <span className="nav-search-label">Search models...</span>
-              <span className="nav-search-kbd">Ctrl K</span>
+              <Search size={14} />
+              <span className="nav-search-label">Search</span>
+              <kbd className="nav-kbd">⌘K</kbd>
             </button>
 
             <div className="nav-shortlist-wrap">
@@ -358,8 +398,8 @@ export default function Navbar({
 
                     {shortlistedProducts.length === 0 ? (
                       <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '0.85rem' }}>
-                        Add wardrobes, dining tables, or dressing vanities from the catalog to build a
-                        multi-item quote.
+                        Add kitchens, hall consoles, bedrooms, stairs, or partitions from the catalog to
+                        build a multi-item quote.
                       </p>
                     ) : (
                       <div className="nav-shortlist-items">

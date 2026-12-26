@@ -4,10 +4,12 @@ import { ArrowUpRight, Check, SlidersHorizontal } from 'lucide-react';
 import { BULK_TIERS } from '../data/palappallilData';
 
 const MIX_OPTIONS = [
-  'Mixed / Full Bedroom & Dining Package',
-  'Designer Wardrobes',
-  'Dining Room Tables',
-  'Designer Dressing Tables',
+  'Mixed / Full Interior Package',
+  'Modular Kitchens',
+  'Living & Hall',
+  'Bedroom Systems',
+  'Architectural Stairs',
+  'Designer Partitions',
 ];
 
 export default function BulkSupplySection({ onSelectTier }) {
@@ -94,7 +96,7 @@ export default function BulkSupplySection({ onSelectTier }) {
                   className={`variant-pill ${productMix === mix ? 'active' : ''}`}
                   onClick={() => setProductMix(mix)}
                 >
-                  {mix === 'Mixed / Full Bedroom & Dining Package' ? 'Mixed Suite Package' : mix}
+                  {mix === 'Mixed / Full Interior Package' ? 'Mixed Interior Package' : mix}
                 </button>
               ))}
             </div>

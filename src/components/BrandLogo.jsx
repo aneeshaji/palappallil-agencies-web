@@ -4,42 +4,52 @@ export default function BrandLogo({ inverted = false }) {
   return (
     <motion.span
       className={`brand-lockup ${inverted ? 'inverted' : ''}`}
-      whileHover={{ scale: 1.03 }}
-      transition={{ type: 'spring', stiffness: 320, damping: 20 }}
+      whileHover={{ scale: 1.02 }}
+      transition={{ type: 'spring', stiffness: 320, damping: 22 }}
     >
       <motion.svg
-        width="42"
-        height="42"
-        viewBox="0 0 44 44"
+        width="38"
+        height="38"
+        viewBox="0 0 42 42"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="brand-svg"
         aria-hidden="true"
-        whileHover={{ rotate: [0, -6, 4, 0] }}
-        transition={{ duration: 0.5 }}
+        whileHover={{ rotate: [0, -3, 2, 0], scale: 1.04 }}
+        transition={{ duration: 0.45 }}
       >
         <defs>
-          <linearGradient id="logoGrad1" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#4F46E5" />
-            <stop offset="55%" stopColor="#8B5CF6" />
-            <stop offset="100%" stopColor="#FF5A5F" />
+          <linearGradient id="paLogoBlue" x1="4" y1="4" x2="14" y2="38" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#2563EB" />
+            <stop offset="100%" stopColor="#0EA5E9" />
           </linearGradient>
-          <linearGradient id="logoGrad2" x1="12" y1="10" x2="32" y2="34" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#7EF6E2" />
-            <stop offset="100%" stopColor="#FFB020" />
+          <linearGradient id="paLogoInk" x1="16" y1="4" x2="39" y2="24" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor={inverted ? '#FFFFFF' : '#0F172A'} />
+            <stop offset="100%" stopColor={inverted ? '#E2E8F0' : '#334155'} />
+          </linearGradient>
+          <linearGradient id="paLogoCoral" x1="16" y1="27" x2="32" y2="35" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stopColor="#FF5E3A" />
+            <stop offset="100%" stopColor="#F59E0B" />
           </linearGradient>
         </defs>
-        <rect x="2" y="2" width="40" height="40" rx="13" fill="url(#logoGrad1)" />
-        {/* Modular Furniture Geometric Monogram */}
-        <rect x="11" y="11" width="9" height="22" rx="2.5" fill="#FFFFFF" />
-        <rect x="23" y="11" width="10" height="10" rx="2.5" fill="url(#logoGrad2)" />
-        <rect x="23" y="24" width="10" height="9" rx="2.5" fill="#FFFFFF" fillOpacity="0.88" />
+
+        {/* Architectural Beveled Vertical Pillar */}
+        <polygon points="4,4 13,4 13,38 4,33.5" fill="url(#paLogoBlue)" />
+
+        {/* Cantilevered Geometric P Arch */}
+        <path
+          d="M16.5 4H28.5C34.8 4 38.5 8.2 38.5 13.8C38.5 19.4 34.8 23.6 28.5 23.6H16.5V17.4H27.6C30.2 17.4 31.8 15.9 31.8 13.8C31.8 11.7 30.2 10.2 27.6 10.2H16.5V4Z"
+          fill="url(#paLogoInk)"
+        />
+
+        {/* Floating Stair Step Accent */}
+        <polygon points="16.5,27 32,27 27.5,34.5 16.5,34.5" fill="url(#paLogoCoral)" />
       </motion.svg>
+
       <span className="brand-text-group">
         <span className="brand-title-main">
           Palappallil <span className="brand-title-accent">Agencies</span>
         </span>
-        <span className="brand-sub-line">Karunagappally · Est. 2018</span>
       </span>
     </motion.span>
   );

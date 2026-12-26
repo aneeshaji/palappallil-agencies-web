@@ -30,22 +30,22 @@ const PROJECT_PROFILES = [
     tone: 'electric',
     image: imageFor('vembanad-fluted-wardrobe', 0),
     title: 'Apartment towers & gated villa packages',
-    desc: 'Standardised wardrobe, vanity and dining packages for multi-floor residential projects, with matched wood-grain batches and staggered dispatch that follows the site schedule.',
+    desc: 'Standardised bedroom wardrobe, stair tread and foyer partition packages for multi-floor residential projects, with matched wood-grain batches and staggered dispatch.',
     metrics: [
       { label: 'Largest contract', value: '28 units' },
       { label: 'Dispatch model', value: 'Floor-by-floor' },
     ],
     bullets: [
       'Dedicated trade account manager per project',
-      'Uniform soft-close hardware kits across units',
+      'Uniform soft-close & brass hardware kits',
       'Moisture-resistant BWP cores for coastal sites',
     ],
     quoteIndex: 0,
     quotePrefill: {
       orderType: 'Builder / Apartment Project',
       quantity: '15 – 40 Units',
-      productLine: 'Mixed / Full Bedroom & Dining Package',
-      notes: 'Interested in an apartment / builder furniture package (16–40 units).',
+      productLine: 'Mixed / Full Interior Package',
+      notes: 'Interested in an apartment / builder bedroom, stair & partition package (16–40 systems).',
     },
   },
   {
@@ -54,15 +54,15 @@ const PROJECT_PROFILES = [
     badge: '5 – 20 Suites',
     icon: Waves,
     tone: 'mint',
-    image: imageFor('ashtamudi-dining-table', 1),
-    title: 'Boutique resort and homestay suites',
-    desc: 'High-turnover dining tables and guest-room storage finished for Kerala’s humidity, with stain-shielded tops and repeatable finish tones so every suite photographs the same.',
+    image: imageFor('ashtamudi-floating-stair', 3),
+    title: 'Boutique resort and villa staircases & rooms',
+    desc: 'Coastal-grade bedroom wardrobes, cantilevered teak stairs and acoustic room partitions finished for Kerala’s humidity, so every suite photographs identically.',
     metrics: [
       { label: 'Typical scope', value: '8 – 18 suites' },
       { label: 'Finish standard', value: 'Coastal PU seal' },
     ],
     bullets: [
-      'Heat and stain resistant dining surfaces',
+      '50mm Burma teak & 12mm toughened glass specs',
       'Matched grain and laminate batches per floor',
       'Transit-safe crating for island and backwater access',
     ],
@@ -70,8 +70,8 @@ const PROJECT_PROFILES = [
     quotePrefill: {
       orderType: 'Bulk / Wholesale Order',
       quantity: '5 – 15 Units',
-      productLine: 'Mixed / Full Bedroom & Dining Package',
-      notes: 'Interested in a resort / homestay furniture programme (5–20 suites).',
+      productLine: 'Mixed / Full Interior Package',
+      notes: 'Interested in a resort / villa bedroom, stair & partition programme (5–20 suites).',
     },
   },
   {
@@ -80,24 +80,24 @@ const PROJECT_PROFILES = [
     badge: 'Wholesale Partner',
     icon: Store,
     tone: 'coral',
-    image: imageFor('kayal-console-dresser', 4),
-    title: 'Dealer and showroom replenishment',
-    desc: 'Fast-moving designer SKUs held at the Karunagappally hub, backed by display swatch kits and predictable replenishment cycles for regional furniture retailers.',
+    image: imageFor('kayal-reeded-glass-partition', 7),
+    title: 'Architect & showroom trade supply',
+    desc: 'Custom bedroom profiles, steel-glass partitions and stair treads held at the Karunagappally hub, backed by physical swatch kits and predictable fabrication lead times.',
     metrics: [
       { label: 'Partner since', value: '2019' },
       { label: 'Replenishment', value: '10 – 15 days' },
     ],
     bullets: [
-      'Dealer margin guidance on every model',
-      'Physical laminate, veneer and stone swatch kits',
+      'Dealer & architect trade pricing on every model',
+      'Physical teak, brass and reeded glass swatch kits',
       'Priority fabrication slots for repeat partners',
     ],
     quoteIndex: 1,
     quotePrefill: {
       orderType: 'Showroom / Dealer Partnership',
       quantity: '40+ Units (Wholesale / Trade)',
-      productLine: 'Mixed / Full Bedroom & Dining Package',
-      notes: 'Interested in a showroom / dealer wholesale partnership.',
+      productLine: 'Mixed / Full Interior Package',
+      notes: 'Interested in an architect / showroom trade partnership.',
     },
   },
   {
@@ -106,24 +106,24 @@ const PROJECT_PROFILES = [
     badge: '1 – 4 Units',
     icon: Home,
     tone: 'electric',
-    image: imageFor('malabar-hinged-wardrobe', 2),
-    title: 'Homeowner and single-room orders',
-    desc: 'One wardrobe, one dining suite or one vanity — sized, finished and delivered with the same material standard used on our largest builder contracts.',
+    image: imageFor('kollam-fluted-partition', 6),
+    title: 'Homeowner and single-room systems',
+    desc: 'One fluted bedroom suite, one floating stair or one living-dining partition — sized, finished and delivered with the same material standard used on our largest contracts.',
     metrics: [
-      { label: 'Minimum order', value: '1 unit' },
-      { label: 'Dispatch', value: '7 – 12 days' },
+      { label: 'Minimum order', value: '1 system' },
+      { label: 'Dispatch', value: '7 – 14 days' },
     ],
     bullets: [
-      '1-on-1 dimension and layout guidance',
+      '1-on-1 dimension and elevation guidance',
       'Doorstep delivery across Kerala',
-      'Ready-to-assemble or installed handover',
+      'Ready-to-fit or installed handover',
     ],
     quoteIndex: 2,
     quotePrefill: {
       orderType: 'Retail / Home Purchase',
       quantity: '1 – 4 Units (Home / Single Set)',
-      productLine: 'Designer Wardrobes',
-      notes: 'Planning a home / single-room furniture order.',
+      productLine: 'Bedroom Systems',
+      notes: 'Planning a home bedroom, stair or partition order.',
     },
   },
 ];
@@ -137,12 +137,12 @@ export default function ProjectsPage({ onOpenQuote = () => {} }) {
       transition={{ duration: 0.35 }}
       className="projects-page"
     >
-      <AuroraInnerHero>
+      <AuroraInnerHero image={imageFor('ashtamudi-floating-stair', 3)} imageAlt="Architectural Interior Installations">
         <div className="inner-hero-container inner-hero-split">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="inner-breadcrumb">
               <NavLink to="/">Home</NavLink>
@@ -166,7 +166,7 @@ export default function ProjectsPage({ onOpenQuote = () => {} }) {
                 Request a Project Quote <ArrowUpRight size={16} />
               </button>
               <NavLink to="/collections" className="btn btn-glass-light">
-                Browse 9 Models
+                Browse 15 Models
               </NavLink>
             </div>
           </motion.div>
@@ -214,7 +214,7 @@ export default function ProjectsPage({ onOpenQuote = () => {} }) {
                 className={`project-profile-card tone-${profile.tone}`}
                 initial={{ opacity: 0, y: 22 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
               >
                 <div className="project-profile-media">
@@ -287,10 +287,18 @@ export default function ProjectsPage({ onOpenQuote = () => {} }) {
             </p>
           </div>
           <div className="district-chip-row">
-            {DELIVERY_DISTRICTS.map((district) => (
-              <span key={district} className="district-chip">
+            {DELIVERY_DISTRICTS.map((district, idx) => (
+              <motion.span
+                key={district}
+                className="district-chip"
+                initial={{ opacity: 0, scale: 0.9, y: 8 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.3, delay: idx * 0.03 }}
+                whileHover={{ y: -2, scale: 1.04 }}
+              >
                 <MapPin size={12} /> {district}
-              </span>
+              </motion.span>
             ))}
           </div>
         </div>
@@ -303,21 +311,39 @@ export default function ProjectsPage({ onOpenQuote = () => {} }) {
             The same engineering on <span className="gradient-span">one unit or forty.</span>
           </h2>
           <div className="project-assurance-grid">
-            <div>
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.4 }}
+              whileHover={{ y: -4 }}
+            >
               <ShieldCheck size={20} />
               <h3>5-year warranty cover</h3>
               <p>Track, hinge and core warranties documented on the quote.</p>
-            </div>
-            <div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.4, delay: 0.08 }}
+              whileHover={{ y: -4 }}
+            >
               <Sparkles size={20} />
               <h3>Matched batch finishes</h3>
               <p>One laminate or veneer batch per project to avoid shade drift.</p>
-            </div>
-            <div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.4, delay: 0.16 }}
+              whileHover={{ y: -4 }}
+            >
               <Waves size={20} />
               <h3>Coastal-climate cores</h3>
               <p>BWP marine-grade substrates with sealed edges and anti-warp treatment.</p>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>

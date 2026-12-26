@@ -6,9 +6,9 @@ import { useRouter } from '../context/RouterContext';
 import { useFocusTrap } from '../lib/useFocusTrap';
 
 const QUICK_ACTIONS = [
-  { label: 'Explore All 9 Models', sub: 'Full furniture catalog', to: '/collections', badge: 'Catalog' },
+  { label: 'Explore All 15 Systems', sub: 'Kitchen, Hall, Bedroom, Stair & Partition', to: '/collections', badge: 'Catalog' },
   { label: 'Interactive Bulk Tier Estimator', sub: 'Calculate 1 to 60+ unit wholesale tiers', to: '/services', badge: 'Bulk Supply' },
-  { label: 'Projects & Trade Programmes', sub: 'Builders, resorts, showrooms & homes', to: '/projects', badge: 'Projects' },
+  { label: 'Projects & Trade Programmes', sub: 'Builders, architects, resorts & homes', to: '/projects', badge: 'Projects' },
   { label: 'Direct Trade & Retail Quote Desk', sub: 'Karunagappally · Same-day callback', to: '/contact', badge: 'Quote' },
 ];
 
@@ -84,7 +84,7 @@ export default function CommandSearchModal({ open, onClose }) {
               <input
                 ref={inputRef}
                 type="search"
-                placeholder="Search wardrobes, dining tables, dressing vanities, teak, BWP..."
+                placeholder="Search kitchens, hall consoles, bedrooms, stairs, partitions, BWP..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 aria-label="Search models and pages"
@@ -175,7 +175,7 @@ export default function CommandSearchModal({ open, onClose }) {
 
               {query.trim() && matchingProducts.length === 0 && matchingCategories.length === 0 && (
                 <div style={{ padding: '1.75rem', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
-                  No models matched “{query}”. Try “Walnut”, “Dining”, “Vanity”, or “Wardrobe”.
+                  No models matched “{query}”. Try “Kitchen”, “Hall”, “Bedroom”, “Stair”, or “Partition”.
                 </div>
               )}
             </div>

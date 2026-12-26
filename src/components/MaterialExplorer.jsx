@@ -63,7 +63,7 @@ export default function MaterialExplorer() {
       <div className="swatch-accordion-full" role="tabpanel">
         {activePalette.swatches.map((swatch, idx) => {
           const isExpanded = idx === activeSwatchIdx;
-          const isLight = ['#EBE4D8', '#EAE3D6', '#F0EAE0', '#DCD2C3', '#E7C582', '#6EB39D'].includes(
+          const isLight = ['#E8E0D4', '#D4DCD9', '#D8BD95', '#F0EBE1', '#C59B5F'].includes(
             swatch.color
           );
           return (

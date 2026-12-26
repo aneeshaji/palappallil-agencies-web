@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Droplets, Package, Sliders, Trees } from 'lucide-react';
-import { MILESTONES, QUALITY_PILLARS } from '../data/palappallilData';
+import { ABOUT_IMAGE, MILESTONES, QUALITY_PILLARS } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
 import { AnimatedNumber, AuroraInnerHero, TiltCard } from '../components/MotionPrimitives';
 import AboutSection from '../components/AboutSection';
@@ -18,12 +18,12 @@ export default function AboutPage() {
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.35 }}
     >
-      <AuroraInnerHero>
+      <AuroraInnerHero image={ABOUT_IMAGE} imageAlt="Palappallil Agencies Karunagappally Studio">
         <div className="inner-hero-container inner-hero-split">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="inner-breadcrumb">
               <NavLink to="/">Home</NavLink>
@@ -34,9 +34,9 @@ export default function AboutPage() {
               Our Story Since <span className="gradient-span">2018</span>
             </h1>
             <p className="inner-hero-sub">
-              From our trading hub in Karunagappally, Kerala, Palappallil Agencies has become a
-              trusted regional leader in supplying designer wardrobes, dining room tables, and
-              designer dressing tables.
+              From our trading hub in Karunagappally, Kerala, Palappallil Agencies crafts and
+              supplies modular kitchens, living hall feature walls, bedroom suites, architectural
+              staircases, and designer partitions.
             </p>
             <div className="cta-row">
               <NavLink to="/collections" className="btn btn-electric">
@@ -62,8 +62,8 @@ export default function AboutPage() {
                 <span>Bulk &amp; Home Deliveries</span>
               </div>
               <div className="inner-hero-metric">
-                <strong>3 Core Lines</strong>
-                <span>Wardrobes, Dining &amp; Vanities</span>
+                <strong>5 Specialties</strong>
+                <span>Kitchen, Hall, Bedroom, Stair &amp; Partition</span>
               </div>
               <div className="inner-hero-metric">
                 <strong>100% BWP</strong>
@@ -104,7 +104,7 @@ export default function AboutPage() {
                 className="pillar-card"
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
                 whileHover={{ y: -4 }}
               >
@@ -150,7 +150,7 @@ export default function AboutPage() {
                 className="milestone-card"
                 initial={{ opacity: 0, y: 24, scale: 0.96 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.12 }}
                 transition={{ type: 'spring', stiffness: 240, damping: 22, delay: idx * 0.1 }}
               >
                 <div className="milestone-node-row">

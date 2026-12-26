@@ -51,7 +51,12 @@ export default function ProductDetailPage({
 
       {/* Full-Width 50/50 Sticky Product Showcase */}
       <section className="product-detail-split">
-        <div className="product-gallery-pane">
+        <motion.div
+          className="product-gallery-pane"
+          initial={{ opacity: 0, x: -24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div className="sticky-photo-wrap">
             <div className="gallery-mode-switcher" role="tablist" aria-label="Preview mode">
               <button
@@ -61,7 +66,14 @@ export default function ProductDetailPage({
                 className={`gallery-mode-btn ${galleryMode === 'photo' ? 'active' : ''}`}
                 onClick={() => setGalleryMode('photo')}
               >
-                Studio Photo
+                {galleryMode === 'photo' && (
+                  <motion.span
+                    layoutId="productModePill"
+                    className="gallery-mode-pill-bg"
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  />
+                )}
+                <span className="gallery-mode-btn-text">Studio Photo</span>
               </button>
               <button
                 type="button"
@@ -70,7 +82,14 @@ export default function ProductDetailPage({
                 className={`gallery-mode-btn ${galleryMode === 'blueprint' ? 'active' : ''}`}
                 onClick={() => setGalleryMode('blueprint')}
               >
-                Elevation Blueprint
+                {galleryMode === 'blueprint' && (
+                  <motion.span
+                    layoutId="productModePill"
+                    className="gallery-mode-pill-bg"
+                    transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                  />
+                )}
+                <span className="gallery-mode-btn-text">Elevation Blueprint</span>
               </button>
             </div>
 
@@ -130,9 +149,14 @@ export default function ProductDetailPage({
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="product-spec-pane">
+        <motion.div
+          className="product-spec-pane"
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+        >
           <span className={`product-badge inline tone-${product.badgeTone}`}>
             {product.category} · {product.series}
           </span>
@@ -160,16 +184,26 @@ export default function ProductDetailPage({
           <div className="config-group">
             <label>Select Configuration / Size</label>
             <div className="variant-pills">
-              {product.variants.map((variant) => (
-                <button
-                  key={variant}
-                  type="button"
-                  className={`variant-pill ${selectedVariant === variant ? 'active' : ''}`}
-                  onClick={() => setSelectedVariant(variant)}
-                >
-                  {variant}
-                </button>
-              ))}
+              {product.variants.map((variant) => {
+                const isSelected = selectedVariant === variant;
+                return (
+                  <button
+                    key={variant}
+                    type="button"
+                    className={`variant-pill ${isSelected ? 'active' : ''}`}
+                    onClick={() => setSelectedVariant(variant)}
+                  >
+                    {isSelected && (
+                      <motion.span
+                        layoutId="variantActivePill"
+                        className="variant-pill-bg"
+                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      />
+                    )}
+                    <span className="variant-pill-text">{variant}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -178,9 +212,11 @@ export default function ProductDetailPage({
             <label>Select Finish Tone — {selectedSwatch.name}</label>
             <div className="detail-swatch-row">
               {product.swatches.map((swatch) => (
-                <button
+                <motion.button
                   key={swatch.name}
                   type="button"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.96 }}
                   className={`detail-swatch-btn ${
                     selectedSwatch.name === swatch.name ? 'active' : ''
                   }`}
@@ -188,7 +224,7 @@ export default function ProductDetailPage({
                 >
                   <span style={{ backgroundColor: swatch.hex }} />
                   <small>{swatch.name}</small>
-                </button>
+                </motion.button>
               ))}
             </div>
           </div>
@@ -198,16 +234,26 @@ export default function ProductDetailPage({
             <label>Order Type</label>
             <div className="variant-pills">
               {['Single Home Order', 'Bulk Trade (10+ Units)', 'Builder / Showroom (25+ Units)'].map(
-                (mode) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    className={`variant-pill ${orderMode === mode ? 'active' : ''}`}
-                    onClick={() => setOrderMode(mode)}
-                  >
-                    {mode}
-                  </button>
-                )
+                (mode) => {
+                  const isSelected = orderMode === mode;
+                  return (
+                    <button
+                      key={mode}
+                      type="button"
+                      className={`variant-pill ${isSelected ? 'active' : ''}`}
+                      onClick={() => setOrderMode(mode)}
+                    >
+                      {isSelected && (
+                        <motion.span
+                          layoutId="orderTierPill"
+                          className="variant-pill-bg"
+                          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                        />
+                      )}
+                      <span className="variant-pill-text">{mode}</span>
+                    </button>
+                  );
+                }
               )}
             </div>
           </div>
@@ -324,13 +370,19 @@ export default function ProductDetailPage({
 
           {/* Coastal Care & Suite Pairing */}
           {careGuide && (
-            <div className="care-suite-grid">
+            <motion.div
+              className="care-suite-grid"
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.45 }}
+            >
               <div className="care-guide-card">
                 <h4>{careGuide.careTitle}</h4>
                 <p>{careGuide.careText}</p>
               </div>
               {suiteProduct && (
-                <div className="suite-pair-card">
+                <motion.div className="suite-pair-card" whileHover={{ y: -3 }}>
                   <div>
                     <span className="eyebrow">Suite Pairing</span>
                     <h4 style={{ marginTop: '0.5rem' }}>{careGuide.suitePairLabel}</h4>
@@ -342,16 +394,22 @@ export default function ProductDetailPage({
                   >
                     View {suiteProduct.title.split(' ')[0]} <ArrowUpRight size={14} />
                   </button>
-                </div>
+                </motion.div>
               )}
-            </div>
+            </motion.div>
           )}
-        </div>
+        </motion.div>
       </section>
 
       {/* Related Products Band */}
       <section className="related-full">
-        <div className="full-header-bar">
+        <motion.div
+          className="full-header-bar"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.45 }}
+        >
           <div>
             <span className="eyebrow">Continue Exploring</span>
             <h2 className="section-title" style={{ marginTop: '0.6rem' }}>
@@ -361,15 +419,20 @@ export default function ProductDetailPage({
           <NavLink to="/collections" className="btn btn-outline">
             All Collections <ArrowUpRight size={15} />
           </NavLink>
-        </div>
+        </motion.div>
 
         <div className="bright-catalog-grid">
-          {related.map((item) => {
+          {related.map((item, idx) => {
             const itemShortlisted = shortlistIds.includes(item.id);
             return (
-              <article
+              <motion.article
                 key={item.id}
                 className="bright-product-tile"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.42, delay: idx * 0.08 }}
+                whileHover={{ y: -6 }}
                 onClick={() => navigate(`/product/${item.id}`)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -410,7 +473,7 @@ export default function ProductDetailPage({
                     </button>
                   </div>
                 </div>
-              </article>
+              </motion.article>
             );
           })}
         </div>

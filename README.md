@@ -77,6 +77,25 @@ sends the visitor a confirmation copy with a reference number.
 Full configuration, deployment and troubleshooting guide:
 [`api/README.md`](api/README.md).
 
+## cPanel GitHub Actions deploy
+
+Workflow: `.github/workflows/deploy-cpanel.yml` (runs on push to `main` or manual dispatch).
+
+Add these GitHub repository secrets:
+
+- `CPANEL_FTP_SERVER` — FTP host (e.g. `ftp.palappallilagencies.in`)
+- `CPANEL_FTP_USERNAME`
+- `CPANEL_FTP_PASSWORD`
+- `CPANEL_FTP_SERVER_DIR` — remote web root, ending with `/` (e.g. `/public_html/`)
+
+Optional GitHub repository variables (used at build time):
+
+- `VITE_SITE_URL`
+- `VITE_GA_MEASUREMENT_ID`
+- `VITE_MAIL_ENDPOINT`
+
+The workflow builds the Vite site, packages `dist/` + `api/`, and deploys over FTPS. It **does not** upload `api/config.php` or `api/logs/`; create `api/config.php` manually on the server from `api/config.example.php`.
+
 ## Go-live checklist
 
 1. **Mail** — copy `api/config.example.php` to `api/config.php` on the server,

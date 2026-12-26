@@ -39,7 +39,15 @@ function LegalLayout({ breadcrumb, title, lede, sections }) {
 
         <div className="legal-sections">
           {sections.map((section, index) => (
-            <section key={section.id} id={section.id} className="legal-section">
+            <motion.section
+              key={section.id}
+              id={section.id}
+              className="legal-section"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.24) }}
+            >
               <h2>
                 <span>{String(index + 1).padStart(2, '0')}</span> {section.heading}
               </h2>
@@ -53,7 +61,7 @@ function LegalLayout({ breadcrumb, title, lede, sections }) {
                   ))}
                 </ul>
               )}
-            </section>
+            </motion.section>
           ))}
 
           <div className="legal-contact-card">
@@ -82,7 +90,7 @@ const PRIVACY_SECTIONS = [
     id: 'who-we-are',
     heading: 'Who we are',
     paragraphs: [
-      `${COMPANY_INFO.name} is a retail and bulk supplier of designer wardrobes, dining room tables and dressing tables established in ${COMPANY_INFO.established} at ${COMPANY_INFO.location}.`,
+      `${COMPANY_INFO.name} is a retail and bulk supplier of bespoke bedroom systems, architectural staircases and designer partitions established in ${COMPANY_INFO.established} at ${COMPANY_INFO.location}.`,
       'This policy explains how we handle the information you share through our website forms, catalog requests, phone calls and WhatsApp conversations.',
     ],
   },

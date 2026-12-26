@@ -44,7 +44,19 @@ export default function Footer() {
   };
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const behavior = reduceMotion ? 'auto' : 'smooth';
+    window.scrollTo({ top: 0, left: 0, behavior });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    // Ensure smooth-scroll attempts don't leave mobile users mid-page.
+    if (behavior === 'smooth') {
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      });
+    }
   };
 
   return (
@@ -93,8 +105,9 @@ export default function Footer() {
                 maxWidth: '38ch',
               }}
             >
-              Established in 2018 in Karunagappally, Kerala. Leading supplier and trader of
-              designer wardrobes, dining room tables, and designer dressing tables in retail and bulk.
+              Established in 2018 in Karunagappally, Kerala. Leading supplier and architectural
+              interior partner for modular kitchens, living halls, bedrooms, staircases, and
+              partitions in retail and bulk.
             </p>
 
             <div className="footer-meta-lines">
@@ -108,7 +121,7 @@ export default function Footer() {
             <ul className="footer-list">
               <li><NavLink to="/">Home</NavLink></li>
               <li><NavLink to="/about">About Us</NavLink></li>
-              <li><NavLink to="/collections">Products (9 Models)</NavLink></li>
+              <li><NavLink to="/collections">Products (15 Models)</NavLink></li>
               <li><NavLink to="/services">Services &amp; Bulk</NavLink></li>
               <li><NavLink to="/projects">Projects &amp; Trade</NavLink></li>
               <li><NavLink to="/contact">Request Quote</NavLink></li>
@@ -118,9 +131,11 @@ export default function Footer() {
           <div>
             <div className="footer-heading">Furniture &amp; Desk</div>
             <ul className="footer-list">
-              <li><NavLink to="/collections/wardrobes">Designer Wardrobes</NavLink></li>
-              <li><NavLink to="/collections/dining">Dining Room Tables</NavLink></li>
-              <li><NavLink to="/collections/dressing">Designer Dressing Tables</NavLink></li>
+              <li><NavLink to="/collections/kitchen">Modular Kitchens</NavLink></li>
+              <li><NavLink to="/collections/hall">Living &amp; Hall</NavLink></li>
+              <li><NavLink to="/collections/bedroom">Bedroom Systems</NavLink></li>
+              <li><NavLink to="/collections/stair">Architectural Stairs</NavLink></li>
+              <li><NavLink to="/collections/partition">Designer Partitions</NavLink></li>
               <li><a href={COMPANY_INFO.primaryPhoneHref}>{COMPANY_INFO.phone}</a></li>
               <li><a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a></li>
             </ul>

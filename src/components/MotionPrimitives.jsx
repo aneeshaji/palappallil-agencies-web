@@ -91,8 +91,14 @@ export function AnimatedNumber({ value, noComma = false }) {
   return <span ref={ref}>{target !== null ? display : value}</span>;
 }
 
-export function AuroraInnerHero({ children, className = '' }) {
+export function AuroraInnerHero({ children, className = '', image = '', imageAlt = '' }) {
   const [pointer, setPointer] = useState({ x: 60, y: 35 });
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -103,11 +109,31 @@ export function AuroraInnerHero({ children, className = '' }) {
   };
 
   return (
-    <section className={`inner-hero ${className}`.trim()} onMouseMove={handleMouseMove}>
+    <section
+      ref={heroRef}
+      className={`inner-hero ${image ? 'has-backdrop' : ''} ${className}`.trim()}
+      onMouseMove={handleMouseMove}
+    >
+      {image && (
+        <motion.div className="inner-hero-backdrop" style={{ y: bgY }} aria-hidden="true">
+          <motion.img
+            key={image}
+            src={image}
+            alt={imageAlt}
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 0.25, scale: [1.02, 1.07] }}
+            transition={{
+              opacity: { duration: 0.75, ease: 'easeOut' },
+              scale: { duration: 9, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' },
+            }}
+          />
+          <span className="inner-hero-backdrop-wash" />
+        </motion.div>
+      )}
       <div
         className="hero-spotlight"
         style={{
-          background: `radial-gradient(560px circle at ${pointer.x}% ${pointer.y}%, rgba(79, 70, 229, 0.12), transparent 62%)`,
+          background: `radial-gradient(620px circle at ${pointer.x}% ${pointer.y}%, rgba(37, 99, 235, 0.15), transparent 62%)`,
         }}
         aria-hidden="true"
       />
@@ -124,6 +150,13 @@ export function AuroraInnerHero({ children, className = '' }) {
         aria-hidden="true"
       />
       {children}
+      <motion.span
+        className="inner-hero-beam"
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: 1 }}
+        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+        aria-hidden="true"
+      />
     </section>
   );
 }

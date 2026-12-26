@@ -1,0 +1,92 @@
+name: Deploy to cPanel
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: cpanel-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build website
+        run: npm run build
+        env:
+          # Optional. Set these as GitHub Actions Variables/Secrets if used.
+          VITE_SITE_URL: ${{ vars.VITE_SITE_URL || 'https://palappallilagencies.technobyteinnovations.in' }}
+          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID || '' }}
+          VITE_MAIL_ENDPOINT: ${{ vars.VITE_MAIL_ENDPOINT || '' }}
+
+      - name: Prepare deploy package
+        run: |
+          set -euo pipefail
+          rm -rf deploy
+          mkdir -p deploy
+          cp -R dist/. deploy/
+
+          mkdir -p deploy/api
+          rsync -av \
+            --exclude='config.php' \
+            --exclude='logs/' \
+            --exclude='.env' \
+            api/ deploy/api/
+
+          # Safety check: never upload local secrets.
+          if [ -f deploy/api/config.php ]; then
+            echo "ERROR: api/config.php must not be deployed" >&2
+            exit 1
+          fi
+
+          echo "Deploy package contents:"
+          find deploy -maxdepth 2 -type f | sort | head -40
+
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.CPANEL_FTP_SERVER }}
+          username: ${{ secrets.CPANEL_FTP_USERNAME }}
+          password: ${{ secrets.CPANEL_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: deploy/
+          # Must end with a slash, e.g. /palappallilagencies.technobyteinnovations.in/ or /public_html/
+          server-dir: ${{ secrets.CPANEL_FTP_SERVER_DIR || '/palappallilagencies.technobyteinnovations.in/' }}
+          dangerous-clean-slate: false
+          # Keep server-only files (credentials/logs/cPanel files) intact.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            **/api/config.php
+            **/api/logs/**
+            **/api/logs
+            **/api/.env
+            **/.well-known/**
+            **/.well-known
+            **/cgi-bin/**
+            **/cgi-bin
+            **/.ftpquota
+            **/error_log

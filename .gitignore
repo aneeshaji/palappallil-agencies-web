@@ -30,3 +30,6 @@ api/logs/
 .DS_Store
 Thumbs.db
 *.local
+
+# Claude local config
+.claude/

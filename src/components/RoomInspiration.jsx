@@ -9,9 +9,9 @@ import {
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { NavLink } from '../context/RouterContext';
 import modularKitchenImg from '../assets/modular-kitchen.jpg';
-import heroLivingImg from '../assets/hero-living.webp';
 import bedroomSuiteImg from '../assets/bedroom-suite.webp';
 import stairUnderstorageImg from '../assets/stair-understorage.jpg';
+import partitionDividerImg from '../assets/partition-divider.webp';
 
 const TILES = [
   {
@@ -27,16 +27,6 @@ const TILES = [
   {
     num: '02',
     size: 'wide',
-    chip: 'Living & Foyer',
-    title: 'Sunlit Living & Hall Walls',
-    desc: 'Travertine feature consoles, acoustic timber slats & concealed AV wiring.',
-    to: '/collections/hall',
-    image: heroLivingImg,
-    motionPan: ['-1.5%', '1.5%'],
-  },
-  {
-    num: '03',
-    size: 'small',
     chip: 'Bedroom Craft',
     title: 'Bedroom Suites',
     desc: 'Fluted Burma teak wardrobes & cove-lit headboards.',
@@ -45,7 +35,7 @@ const TILES = [
     motionPan: ['1%', '-1.5%'],
   },
   {
-    num: '04',
+    num: '03',
     size: 'small',
     chip: 'Stair & Understorage',
     title: 'Stairs & Under-Stair Storage',
@@ -53,6 +43,16 @@ const TILES = [
     to: '/collections/stair',
     image: stairUnderstorageImg,
     motionPan: ['-1%', '1.5%'],
+  },
+  {
+    num: '04',
+    size: 'small',
+    chip: 'Partitions',
+    title: 'Partitions & Divider Walls',
+    desc: 'Framed timber, glass & seamless joinery dividers that keep light flowing.',
+    to: '/collections/partition',
+    image: partitionDividerImg,
+    motionPan: ['1.5%', '-1%'],
   },
 ];
 

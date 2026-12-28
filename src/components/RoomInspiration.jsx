@@ -39,7 +39,7 @@ const TILES = [
     size: 'small',
     chip: 'Stair & Understorage',
     title: 'Stairs & Under-Stair Storage',
-    desc: '50mm teak treads, glass rails & pull-out under-stair drawers.',
+    desc: '50mm teak treads, glass rails & pull-out under-stair drawers — our stair under-storage solution maximizes every inch of Kerala homes.',
     to: '/collections/stair',
     image: stairUnderstorageImg,
     motionPan: ['-1%', '1.5%'],

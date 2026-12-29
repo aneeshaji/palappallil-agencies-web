@@ -25,6 +25,7 @@ import MaterialExplorer from '../components/MaterialExplorer';
 import Process from '../components/Process';
 import Testimonials from '../components/Testimonials';
 import ValueProps from '../components/ValueProps';
+import RoomInspiration from '../components/RoomInspiration';
 import ConsultCta from '../components/ConsultCta';
 import MobileCtaBar from '../components/MobileCtaBar';
 import TrustStrip from '../components/TrustStrip';
@@ -162,7 +163,7 @@ export default function HomePage({
                   }
                 }}
                 tabIndex={0}
-                role="user"
+                role="button"
                 aria-label={`Open ${product.title} details`}
               >
                 <div className="bright-tile-media">
@@ -215,6 +216,10 @@ export default function HomePage({
           })}
         </div>
       </section>
+
+      <motion.div {...sectionReveal}>
+        <RoomInspiration />
+      </motion.div>
 
       <motion.div {...sectionReveal}>
         <AboutSection compact />

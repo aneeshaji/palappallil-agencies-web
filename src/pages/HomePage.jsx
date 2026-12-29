@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   Building2,
   Check,
-  CheckCircle2,
   Home,
   Plus,
   Sparkles,
@@ -276,51 +275,6 @@ export default function HomePage({
           })}
         </div>
       </section>
-
-      {/* Dynamic Gradient Bulk Callout */}
-      <motion.section
-        className="bulk-banner-dynamic"
-        initial={{ opacity: 0, y: 28 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.55 }}
-      >
-        <div>
-          <span className="eyebrow eyebrow-light">Wholesale &amp; Builder Orders</span>
-          <h2 className="section-title" style={{ color: '#ffffff', marginTop: '0.85rem' }}>
-            Buying in bulk for apartments, resorts, or showrooms?
-          </h2>
-          <div className="bulk-banner-perks">
-            <span className="bulk-banner-perk">
-              <CheckCircle2 size={13} /> Tiered Wholesale Rates
-            </span>
-            <span className="bulk-banner-perk">
-              <CheckCircle2 size={13} /> Matched Wood-Grain Batches
-            </span>
-            <span className="bulk-banner-perk">
-              <CheckCircle2 size={13} /> Kerala-Wide Crate Dispatch
-            </span>
-          </div>
-        </div>
-        <div>
-          <p className="bulk-banner-copy">
-            Configure multi-unit quantities across designer wardrobes, dining room tables, and
-            designer dressing tables with direct trade pricing from Karunagappally.
-          </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.85rem', marginTop: '1.5rem' }}>
-            <NavLink to="/services" className="btn btn-mint">
-              Explore Services &amp; Bulk <ArrowUpRight size={16} />
-            </NavLink>
-            <button
-              type="button"
-              className="btn btn-ghost-light"
-              onClick={() => onOpenQuote({ source: 'Home Bulk Banner', mode: 'Bulk' })}
-            >
-              Request Bulk BOQ
-            </button>
-          </div>
-        </div>
-      </motion.section>
 
       <motion.div {...sectionReveal}>
         <TrustStrip />

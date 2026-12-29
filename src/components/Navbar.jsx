@@ -10,7 +10,6 @@ import {
   LayoutGrid,
   Menu,
   Search,
-  Sofa,
   TrendingUp,
   UtensilsCrossed,
   X,
@@ -25,7 +24,7 @@ const PRODUCT_DROPDOWN = [
   {
     label: 'All Systems',
     desc: 'Full catalog with filters',
-    count: '15 Models',
+    count: '12 Models',
     to: '/collections',
     icon: LayoutGrid,
   },
@@ -35,13 +34,6 @@ const PRODUCT_DROPDOWN = [
     count: '3 Models',
     to: '/collections/kitchen',
     icon: UtensilsCrossed,
-  },
-  {
-    label: 'Living & Hall',
-    desc: 'TV walls, arches & consoles',
-    count: '3 Models',
-    to: '/collections/hall',
-    icon: Sofa,
   },
   {
     label: 'Bedroom Systems',

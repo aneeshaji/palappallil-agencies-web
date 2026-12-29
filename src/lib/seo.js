@@ -8,7 +8,6 @@ export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 const CATEGORY_SLUGS = {
   kitchen: 'Modular Kitchens',
-  hall: 'Living & Hall',
   bedroom: 'Bedroom Systems',
   stair: 'Stair Under Storage',
   partition: 'Designer Partitions',
@@ -23,9 +22,9 @@ const STATIC_META = {
     canonical: '/',
   },
   '/collections': {
-    title: 'Architectural Catalog — 15 Kitchen, Hall, Bedroom, Stair & Partition Systems | Palappallil Agencies',
+    title: 'Architectural Catalog — 12 Kitchen, Bedroom, Stair Storage & Partition Systems | Palappallil Agencies',
     description:
-      'Browse all 15 architectural systems — IS:710 BWP modular kitchens, living hall walls, fluted bedroom wardrobes, cantilevered stairs, and reeded glass partitions from Karunagappally, Kerala.',
+      'Browse all 12 custom interior systems — modular kitchens, bedroom wardrobes, under-stair storage, and designer partitions from Karunagappally, Kerala.',
     canonical: '/collections',
   },
   '/services': {

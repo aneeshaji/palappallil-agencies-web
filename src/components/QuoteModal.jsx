@@ -55,7 +55,6 @@ const QUANTITIES = [
 
 const PRODUCT_LINES = [
   'Modular Kitchens',
-  'Living & Hall',
   'Bedroom Systems',
   'Stair Under Storage',
   'Designer Partitions',

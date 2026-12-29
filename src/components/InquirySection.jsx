@@ -521,7 +521,6 @@ export default function InquirySection({
                   onChange={handleChange}
                 >
                   <option value="Modular Kitchens">Modular Kitchens</option>
-                  <option value="Living & Hall">Living &amp; Hall</option>
                   <option value="Bedroom Systems">Bedroom Systems</option>
                   <option value="Stair Under Storage">Stair Under Storage</option>
                   <option value="Designer Partitions">Designer Partitions</option>

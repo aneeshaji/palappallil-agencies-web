@@ -63,7 +63,7 @@ describe('getRouteMeta', () => {
   });
 
   it('exposes a category intro for every collection page', () => {
-    const categories = ['kitchen', 'hall', 'bedroom', 'stair', 'partition'];
+    const categories = ['kitchen', 'bedroom', 'stair', 'partition'];
     for (const slug of categories) {
       const meta = getRouteMeta(`/collections/${slug}`);
       expect(meta.noindex).toBe(false);

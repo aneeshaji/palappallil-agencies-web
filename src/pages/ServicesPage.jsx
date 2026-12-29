@@ -2,15 +2,17 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
+  BedDouble,
+  Box,
   Building2,
+  Columns3,
+  Eye,
   Home,
   Layers,
-  PackageCheck,
   Palette,
-  ShieldCheck,
   Sparkles,
   Store,
-  Truck,
+  UtensilsCrossed,
 } from 'lucide-react';
 import { ABOUT_IMAGE, SECTORS_SERVED } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
@@ -19,52 +21,52 @@ import BulkSupplySection from '../components/BulkSupplySection';
 
 const SERVICES_LIST = [
   {
-    icon: PackageCheck,
+    icon: UtensilsCrossed,
     tone: 'electric',
-    tag: 'Wholesale & Trade',
-    title: 'Bulk Furniture Supply',
-    desc: 'High-volume supply of bedroom systems, architectural staircase components, and designer partitions with tiered wholesale pricing and uniform batch quality.',
-    points: ['MOQ from 5+ stairs/partitions or 10+ bedroom units', 'Consistent Burma teak & BWP matching', 'Factory-direct Kerala trade rates'],
+    tag: 'Core Service 01',
+    title: 'Modular Kitchen Planning & Installation',
+    desc: 'Tailored L-shape, parallel, and island kitchens built on IS:710 marine BWP cores with soft-close hardware and seamless appliance bays.',
+    points: ['Moisture-proof BWP carcasses & PUR edges', 'Ergonomic work-triangle & pantry zoning', 'On-site laser measurement & clean fitting'],
   },
   {
-    icon: Building2,
+    icon: BedDouble,
     tone: 'coral',
-    tag: 'Developers',
-    title: 'Builder & Villa Packages',
-    desc: 'Turnkey bedroom wardrobe, stair tread, and foyer partition packages for apartment complexes, gated villas, and residential townships across Kerala.',
-    points: ['Floor-by-floor scheduled dispatch', 'Standardized room dimensions', 'Dedicated project coordinator'],
+    tag: 'Core Service 02',
+    title: 'Bedroom & Wardrobe Systems',
+    desc: 'Floor-to-ceiling wardrobes, sliding closets, platform beds, and study bays crafted to maximize storage while keeping bedrooms calm and airy.',
+    points: ['Custom internal trays, drawers & loft bays', 'Fluted veneer, glass & matte laminate shutters', 'Soft-close hinges & concealed LED profiles'],
   },
   {
-    icon: Store,
+    icon: Box,
     tone: 'mint',
-    tag: 'B2B Partners',
-    title: 'Showroom & Dealer Supply',
-    desc: 'Fast-moving designer SKUs stocked at our Karunagappally hub to keep regional furniture showrooms supplied year-round.',
-    points: ['Attractive dealer margins', 'Rapid replenishment cycles', 'Display finish sample kits'],
+    tag: 'Core Service 03',
+    title: 'Under-Stair Storage Solutions',
+    desc: 'Turn unused space beneath staircases into precision-fitted pull-out drawers, concealed pantry cabinets, inverter racks, or compact study nooks.',
+    points: ['Slope-matched CNC tapered modules', '50 kg heavy-duty tandem drawer channels', 'Ventilated utility & shoe-bay options'],
+  },
+  {
+    icon: Columns3,
+    tone: 'coral',
+    tag: 'Core Service 04',
+    title: 'Custom Partitions & Space Dividers',
+    desc: 'Architectural timber louvers, slimline reeded glass frames, and privacy screens that define living and dining zones without blocking light.',
+    points: ['Fixed, pivot & sliding track configurations', 'Acoustic slat & frosted/reeded glass options', 'Clean floor-to-ceiling dry installation'],
+  },
+  {
+    icon: Eye,
+    tone: 'mint',
+    tag: 'Design Support',
+    title: '3D Layout & Elevation Previews',
+    desc: 'Preview room proportions, shutter alignments, lighting moods, and storage layouts digitally before a single board enters fabrication.',
+    points: ['Detailed cabinet & elevation drawings', 'Clear spatial planning for kitchens & stairs', 'Easy revision loop prior to production'],
   },
   {
     icon: Palette,
-    tone: 'coral',
-    tag: 'Customization',
-    title: 'Finish & Dimension Tailoring',
-    desc: 'Choose from Burma teak, smoked walnut, matte cashmere BWP laminates, 12mm toughened glass, and brushed brass hardware.',
-    points: ['20+ humidity-tested finishes', 'Cantilever, stringer & spiral stairs', 'Fixed, pivot & sliding partitions'],
-  },
-  {
-    icon: ShieldCheck,
-    tone: 'mint',
-    tag: 'Engineering',
-    title: 'Coastal-Climate Treatment',
-    desc: 'Every product is crafted using seasoned timber, BWP-grade substrates, and sealed edges engineered for Kerala’s tropical climate.',
-    points: ['Anti-warp core boards', '3-layer matte PU stain shield', 'Copper-free HD vanity mirrors'],
-  },
-  {
-    icon: Truck,
     tone: 'electric',
-    tag: 'Logistics',
-    title: 'Protected Crating & Delivery',
-    desc: 'Multi-layer foam & corner-guarded packaging with dependable logistics from Karunagappally to every district in Kerala and South India.',
-    points: ['Transit-safe knockdown options', 'On-schedule site unloading', 'Responsive after-sales support'],
+    tag: 'Material Guidance',
+    title: 'Material & Finish Consultation',
+    desc: 'Hands-on guidance for selecting coastal-tested plywood grades, timber tones, matte laminates, glass textures, and brushed metal hardware.',
+    points: ['Curated finishes built for Kerala humidity', 'Budget-aligned material & hardware pairing', 'Unified color flow across every room'],
   },
 ];
 
@@ -102,7 +104,7 @@ export default function ServicesPage({ onSelectTier }) {
                 Request Service Quote <ArrowUpRight size={16} />
               </NavLink>
               <NavLink to="/collections" className="btn btn-glass-light">
-                Browse 15 Models
+                Browse 12 Models
               </NavLink>
             </div>
           </motion.div>
@@ -114,8 +116,8 @@ export default function ServicesPage({ onSelectTier }) {
             </div>
             <div className="inner-hero-metrics">
               <div className="inner-hero-metric">
-                <strong>5+ / 10+</strong>
-                <span>Bulk Stair / Bedroom MOQ</span>
+                <strong>4 Core Lines</strong>
+                <span>Kitchen · Bedroom · Stair · Partition</span>
               </div>
               <div className="inner-hero-metric">
                 <strong>

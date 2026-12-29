@@ -7,7 +7,6 @@ import { AuroraInnerHero } from '../components/MotionPrimitives';
 
 const SLUG_TO_CATEGORY = {
   kitchen: 'Modular Kitchens',
-  hall: 'Living & Hall',
   bedroom: 'Bedroom Systems',
   stair: 'Stair Under Storage',
   partition: 'Designer Partitions',
@@ -16,7 +15,6 @@ const SLUG_TO_CATEGORY = {
 const CATEGORY_TO_SLUG = {
   All: '/collections',
   'Modular Kitchens': '/collections/kitchen',
-  'Living & Hall': '/collections/hall',
   'Bedroom Systems': '/collections/bedroom',
   'Stair Under Storage': '/collections/stair',
   'Designer Partitions': '/collections/partition',

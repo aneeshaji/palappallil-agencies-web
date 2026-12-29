@@ -103,18 +103,8 @@ export const CATEGORY_DOORS = [
     tone: 'emerald',
   },
   {
-    slug: 'hall',
-    num: '02',
-    category: 'Living & Hall',
-    tagline: 'Feature TV Walls, Foyers & Arch Consoles',
-    count: '3 Signature Models · Bespoke Fit',
-    highlight: 'Fluted Timber & Stone',
-    image: heroLivingImg,
-    tone: 'vermilion',
-  },
-  {
     slug: 'bedroom',
-    num: '03',
+    num: '02',
     category: 'Bedroom Systems',
     tagline: 'Fluted Wardrobes, Canopy Beds & Walk-In Closets',
     count: '3 Signature Models · Custom Bay Sizes',
@@ -124,7 +114,7 @@ export const CATEGORY_DOORS = [
   },
   {
     slug: 'stair',
-    num: '04',
+    num: '03',
     category: 'Stair Under Storage',
     tagline: 'Custom Pull-Out Drawers, Pantry Bays & Concealed Cabinets',
     count: '3 Signature Models · Site-Measured Fit',
@@ -134,7 +124,7 @@ export const CATEGORY_DOORS = [
   },
   {
     slug: 'partition',
-    num: '05',
+    num: '04',
     category: 'Designer Partitions',
     tagline: 'Timber Louvers, Reeded Glass & CNC Privacy Screens',
     count: '3 Signature Models · Fixed & Sliding',
@@ -146,7 +136,6 @@ export const CATEGORY_DOORS = [
 
 export const MARQUEE_ITEMS = [
   'Modular Kitchens',
-  'Living & Hall Interiors',
   'Bedroom Systems',
   'Stair Under Storage',
   'Designer Partitions',
@@ -170,9 +159,9 @@ export const COMPANY_STATS = [
     tone: 'vermilion',
   },
   {
-    value: '15 Models',
-    label: 'Across 5 Core Specialties',
-    sublabel: 'Kitchen · Hall · Bedroom · Stair · Partition',
+    value: '12 Models',
+    label: 'Across 4 Core Specialties',
+    sublabel: 'Kitchen · Bedroom · Stair Storage · Partition',
     tone: 'champagne',
   },
   {
@@ -186,7 +175,6 @@ export const COMPANY_STATS = [
 export const PRODUCT_CATEGORIES = [
   'All',
   'Modular Kitchens',
-  'Living & Hall',
   'Bedroom Systems',
   'Stair Under Storage',
   'Designer Partitions',
@@ -194,32 +182,27 @@ export const PRODUCT_CATEGORIES = [
 
 export const CATEGORY_INTROS = {
   All: {
-    eyebrow: 'Complete Collection · 15 Systems',
+    eyebrow: 'Complete Collection · 12 Systems',
     highlight: 'Retail & Wholesale Ready',
-    note: 'Every modular kitchen, living hall unit, bedroom suite, stair under storage system, and designer partition is engineered in Karunagappally with seasoned hardwoods and IS:710 marine BWP cores.',
+    note: 'Every modular kitchen, bedroom suite, stair under storage system, and designer partition is engineered in Karunagappally with seasoned hardwoods and IS:710 marine BWP cores.',
   },
   'Modular Kitchens': {
     eyebrow: 'Specialty 01 · 3 Systems',
     highlight: 'IS:710 Waterproof BWP Core',
     note: 'Modular kitchens with fluted walnut or matte acrylic shutters, quartz islands, stainless pull-outs, and zero-joint PUR edge sealing.',
   },
-  'Living & Hall': {
-    eyebrow: 'Specialty 02 · 3 Systems',
-    highlight: 'Architectural Focal Walls',
-    note: 'Bespoke living hall paneling, floating media consoles, foyer arch cabinetry, and bar units built for open-plan Kerala homes.',
-  },
   'Bedroom Systems': {
-    eyebrow: 'Specialty 03 · 3 Systems',
+    eyebrow: 'Specialty 02 · 3 Systems',
     highlight: 'BWP Marine-Grade Cores',
     note: 'Bedroom architecture — fluted wardrobes, walk-in closets, walnut headboards, floating nightstands, and cove-lit vanity bays.',
   },
   'Stair Under Storage': {
-    eyebrow: 'Specialty 04 · 3 Systems',
+    eyebrow: 'Specialty 03 · 3 Systems',
     highlight: 'Custom Site-Measured Fit',
     note: 'Maximize dead space beneath your staircase with full-extension pull-out drawers, concealed pantry bays, shoe lockers, and built-in wardrobe cabinets.',
   },
   'Designer Partitions': {
-    eyebrow: 'Specialty 05 · 3 Systems',
+    eyebrow: 'Specialty 04 · 3 Systems',
     highlight: 'Fixed, Pivot & Sliding Bays',
     note: 'Define living-dining zones and foyers with vertical teak louvers, slimline reeded glass frames, and CNC architectural screens.',
   },
@@ -323,105 +306,6 @@ export const PRODUCTS = [
       { label: 'Crockery Bay', value: '22mm Anodized Frame with 5mm Toughened Fluted Glass' },
       { label: 'Appliance Tower', value: 'Ventilated Cutouts for Built-In Oven & Microwave' },
       { label: 'Skirting', value: '100mm Clip-On Waterproof Brushed Aluminum Plinth' },
-    ],
-  },
-  {
-    id: 'ashtamudi-living-hall',
-    title: 'Ashtamudi Living Hall & Console Wall',
-    category: 'Living & Hall',
-    categorySlug: 'hall',
-    badgeTone: 'vermilion',
-    diagramType: 'hall-living',
-    series: 'Signature Hall',
-    dimensions: '3600 × 2750 × 450 mm',
-    variants: ['3000 mm Hall Wall', '3600 mm Master Living', 'Full Hall + Seating Package'],
-    moq: '1 System · Builder Bulk',
-    leadTime: '10 – 16 Days',
-    warranty: '5-Year Joinery & Finish Warranty',
-    image: heroLivingImg,
-    swatches: [
-      { name: 'Honed Travertine', hex: '#E0D6C6' },
-      { name: 'Seasoned White Oak', hex: '#B99166' },
-      { name: 'Warm Bouclé Linen', hex: '#EFECE5' },
-    ],
-    excerpt:
-      'Architectural living hall feature wall with travertine-clad plinth, concealed wire-chase TV console, and warm indirect perimeter cove lighting.',
-    overview:
-      'Crafted to anchor sunlit Kerala living halls without visual clutter, the Ashtamudi system hides all AV cabling behind removable timber and stone cladding panels while providing deep push-to-open console drawers.',
-    bulkAdvantage:
-      'Standardized modular back-panels allow fast 1-day site mounting in luxury apartments and gated villa handovers.',
-    finishes: ['Honed Travertine Cladding', 'Push-to-Open Console', 'Concealed Cable Chase', '2700K Cove Glow'],
-    specsTable: [
-      { label: 'Wall Paneling', value: '18mm BWP Core with Natural Veneer / Stone Cladding' },
-      { label: 'Console Hardware', value: 'Hettich/Blum Push-to-Open Concealed Drawer Runners' },
-      { label: 'Cable Routing', value: 'Removable Magnetic Access Raceway for HDMI & Power' },
-      { label: 'Lighting Prep', value: 'Recessed Aluminum Profile Channel for Warm LED Strip' },
-    ],
-  },
-  {
-    id: 'travancore-foyer-hall',
-    title: 'Travancore Arched Hall & Dining Crockery',
-    category: 'Living & Hall',
-    categorySlug: 'hall',
-    badgeTone: 'vermilion',
-    diagramType: 'hall-foyer',
-    series: 'Heritage Modern',
-    dimensions: '2700 × 2500 × 420 mm',
-    variants: ['Single Arch Niche (1200 mm)', 'Twin Arch Hall Unit (2700 mm)', 'Foyer + Bench Set'],
-    moq: '1 System · Bulk (6+)',
-    leadTime: '12 – 18 Days',
-    warranty: '5-Year Structural & Finish Warranty',
-    image: hospitalityImg,
-    swatches: [
-      { name: 'Limewash Alabaster', hex: '#EAE4DA' },
-      { name: 'Saddle Leather & Teak', hex: '#9A5A36' },
-      { name: 'Travertine Ledge', hex: '#DDD3C2' },
-    ],
-    excerpt:
-      'Sculpted arched hall display niches with concealed push-latch credenza storage, backlit art ledges, and foyer welcome bench.',
-    overview:
-      'Inspired by serene tropical architecture, the Travancore hall system softens formal living and dining transitions with curved archways, floating display shelves, and generous linen and crockery storage below.',
-    bulkAdvantage:
-      'Pre-fabricated CNC arch ribs eliminate tricky on-site gypsum curves and guarantee crisp symmetry across villa units.',
-    finishes: ['CNC Arched Niches', 'Backlit Display Ledge', 'Travertine Credenza Top', 'Concealed Hinges'],
-    specsTable: [
-      { label: 'Arch Construction', value: 'CNC-Milled Moisture-Resistant MDF & BWP Rib Frame' },
-      { label: 'Credenza Top', value: '18mm Sealed Travertine / Matte Quartz Ledge' },
-      { label: 'Illumination', value: 'Concealed Warm 3000K Arch Crown LED Diffuser' },
-      { label: 'Mounting', value: 'Flush Floor Plinth with Levelling Jack Feet' },
-    ],
-  },
-  {
-    id: 'kuttanad-media-wall',
-    title: 'Kuttanad Fluted Hall Paneling & Bar Bay',
-    category: 'Living & Hall',
-    categorySlug: 'hall',
-    badgeTone: 'vermilion',
-    diagramType: 'hall-media',
-    series: 'Atelier Timber',
-    dimensions: '3200 × 2700 × 450 mm',
-    variants: ['Media Wall Only (2400 mm)', 'Media + Bar Cabinet (3200 mm)', 'Double-Height Hall'],
-    moq: '1 System · Bulk (6+)',
-    leadTime: '10 – 16 Days',
-    warranty: '5-Year Timber & Hardware Warranty',
-    image: partitionDividerImg,
-    swatches: [
-      { name: 'Burma Teak Fluted', hex: '#7D4E31' },
-      { name: 'Matte Black Aluminum', hex: '#1E242B' },
-      { name: 'Reeded Glass Bay', hex: '#DCE3E5' },
-    ],
-    excerpt:
-      'Full-height acoustic vertical Burma teak wall slats paired with a smoked reeded-glass display cabinet and floating media credenza.',
-    overview:
-      'Engineered to reduce echo in high-ceiling Kerala living halls while showcasing sculptural timber rhythm, the Kuttanad pairs acoustic felt-backed teak slats with a lockable reeded-glass showcase bay.',
-    bulkAdvantage:
-      'Interlocking tongue-and-groove slat panels mount cleanly onto dry plaster walls in hours.',
-    finishes: ['Acoustic Felt-Backed Slats', 'Reeded Glass Showcase', 'Floating Credenza', 'Matte PU Seal'],
-    specsTable: [
-      { label: 'Acoustic Backing', value: '9mm High-Density Acoustic Felt Behind Teak Battens' },
-      { label: 'Display Shutter', value: '5mm Toughened Reeded Glass in Slim Matte Frame' },
-      { label: 'TV Console Load', value: 'Heavy-Duty Wall Cleats Rated for 85" Displays' },
-      { label: 'Finish Tone', value: 'UV-Stabilized Matte Polyurethane Clear Coat' },
     ],
   },
   {
@@ -920,8 +804,8 @@ export const CATEGORY_CARE_GUIDES = {
 
 export const FEATURED_PRODUCT_IDS = [
   'vembanad-fluted-kitchen',
-  'ashtamudi-living-hall',
   'vembanad-fluted-wardrobe',
+  'ashtamudi-floating-stair',
 ];
 
 export const QUALITY_PILLARS = [

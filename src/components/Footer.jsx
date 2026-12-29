@@ -132,7 +132,6 @@ export default function Footer() {
             <div className="footer-heading">Furniture &amp; Desk</div>
             <ul className="footer-list">
               <li><NavLink to="/collections/kitchen">Modular Kitchens</NavLink></li>
-              <li><NavLink to="/collections/hall">Living &amp; Hall</NavLink></li>
               <li><NavLink to="/collections/bedroom">Bedroom Systems</NavLink></li>
               <li><NavLink to="/collections/stair">Stair Under Storage</NavLink></li>
               <li><NavLink to="/collections/partition">Designer Partitions</NavLink></li>

@@ -6,7 +6,6 @@ import { BULK_TIERS } from '../data/palappallilData';
 const MIX_OPTIONS = [
   'Mixed / Full Interior Package',
   'Modular Kitchens',
-  'Living & Hall',
   'Bedroom Systems',
   'Stair Under Storage',
   'Designer Partitions',

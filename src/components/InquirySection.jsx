@@ -523,7 +523,7 @@ export default function InquirySection({
                   <option value="Modular Kitchens">Modular Kitchens</option>
                   <option value="Living & Hall">Living &amp; Hall</option>
                   <option value="Bedroom Systems">Bedroom Systems</option>
-                  <option value="Architectural Stairs">Architectural Stairs</option>
+                  <option value="Stair Under Storage">Stair Under Storage</option>
                   <option value="Designer Partitions">Designer Partitions</option>
                   <option value="Mixed / Full Interior Package">
                     Mixed / Full Interior Package

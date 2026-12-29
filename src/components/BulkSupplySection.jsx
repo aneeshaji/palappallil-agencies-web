@@ -8,7 +8,7 @@ const MIX_OPTIONS = [
   'Modular Kitchens',
   'Living & Hall',
   'Bedroom Systems',
-  'Architectural Stairs',
+  'Stair Under Storage',
   'Designer Partitions',
 ];
 

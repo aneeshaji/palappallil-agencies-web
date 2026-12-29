@@ -10,7 +10,7 @@ const CATEGORY_SLUGS = {
   kitchen: 'Modular Kitchens',
   hall: 'Living & Hall',
   bedroom: 'Bedroom Systems',
-  stair: 'Architectural Stairs',
+  stair: 'Stair Under Storage',
   partition: 'Designer Partitions',
 };
 

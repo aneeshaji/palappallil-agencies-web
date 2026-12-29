@@ -134,7 +134,7 @@ export default function Footer() {
               <li><NavLink to="/collections/kitchen">Modular Kitchens</NavLink></li>
               <li><NavLink to="/collections/hall">Living &amp; Hall</NavLink></li>
               <li><NavLink to="/collections/bedroom">Bedroom Systems</NavLink></li>
-              <li><NavLink to="/collections/stair">Architectural Stairs</NavLink></li>
+              <li><NavLink to="/collections/stair">Stair Under Storage</NavLink></li>
               <li><NavLink to="/collections/partition">Designer Partitions</NavLink></li>
               <li><a href={COMPANY_INFO.primaryPhoneHref}>{COMPANY_INFO.phone}</a></li>
               <li><a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a></li>

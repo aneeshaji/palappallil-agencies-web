@@ -51,8 +51,8 @@ const PRODUCT_DROPDOWN = [
     icon: BedDouble,
   },
   {
-    label: 'Architectural Stairs',
-    desc: 'Floating teak, stringer & spiral',
+    label: 'Stair Under Storage',
+    desc: 'Pull-out drawers, pantry & study bays',
     count: '3 Models',
     to: '/collections/stair',
     icon: TrendingUp,

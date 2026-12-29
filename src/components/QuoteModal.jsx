@@ -57,7 +57,7 @@ const PRODUCT_LINES = [
   'Modular Kitchens',
   'Living & Hall',
   'Bedroom Systems',
-  'Architectural Stairs',
+  'Stair Under Storage',
   'Designer Partitions',
   'Mixed / Full Interior Package',
 ];

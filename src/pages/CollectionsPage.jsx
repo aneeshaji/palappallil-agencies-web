@@ -9,7 +9,7 @@ const SLUG_TO_CATEGORY = {
   kitchen: 'Modular Kitchens',
   hall: 'Living & Hall',
   bedroom: 'Bedroom Systems',
-  stair: 'Architectural Stairs',
+  stair: 'Stair Under Storage',
   partition: 'Designer Partitions',
 };
 
@@ -18,7 +18,7 @@ const CATEGORY_TO_SLUG = {
   'Modular Kitchens': '/collections/kitchen',
   'Living & Hall': '/collections/hall',
   'Bedroom Systems': '/collections/bedroom',
-  'Architectural Stairs': '/collections/stair',
+  'Stair Under Storage': '/collections/stair',
   'Designer Partitions': '/collections/partition',
 };
 

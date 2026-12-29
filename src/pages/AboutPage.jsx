@@ -5,7 +5,6 @@ import { NavLink } from '../context/RouterContext';
 import { AnimatedNumber, AuroraInnerHero, TiltCard } from '../components/MotionPrimitives';
 import AboutSection from '../components/AboutSection';
 import StatsStrip from '../components/StatsStrip';
-import Testimonials from '../components/Testimonials';
 
 const PILLAR_ICONS = [Trees, Droplets, Sliders, Package];
 
@@ -163,8 +162,6 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-
-      <Testimonials />
     </motion.div>
   );
 }

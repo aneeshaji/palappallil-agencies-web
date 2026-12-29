@@ -22,7 +22,6 @@ import MarqueeStrip from '../components/MarqueeStrip';
 import StatsStrip from '../components/StatsStrip';
 import AboutSection from '../components/AboutSection';
 import Process from '../components/Process';
-import Testimonials from '../components/Testimonials';
 import ValueProps from '../components/ValueProps';
 import RoomInspiration from '../components/RoomInspiration';
 import ConsultCta from '../components/ConsultCta';
@@ -333,10 +332,6 @@ export default function HomePage({
 
       <motion.div {...sectionReveal}>
         <Process />
-      </motion.div>
-
-      <motion.div {...sectionReveal}>
-        <Testimonials />
       </motion.div>
 
       <MobileCtaBar onOpenQuote={onOpenQuote} />

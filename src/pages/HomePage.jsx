@@ -21,7 +21,6 @@ import { useHomeScrollMotion } from '../lib/scrollMotion';
 import MarqueeStrip from '../components/MarqueeStrip';
 import StatsStrip from '../components/StatsStrip';
 import AboutSection from '../components/AboutSection';
-import MaterialExplorer from '../components/MaterialExplorer';
 import Process from '../components/Process';
 import Testimonials from '../components/Testimonials';
 import ValueProps from '../components/ValueProps';
@@ -223,10 +222,6 @@ export default function HomePage({
 
       <motion.div {...sectionReveal}>
         <AboutSection compact />
-      </motion.div>
-
-      <motion.div {...sectionReveal}>
-        <MaterialExplorer />
       </motion.div>
 
       {/* Who We Serve Bento Band */}

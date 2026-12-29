@@ -16,7 +16,6 @@ import { ABOUT_IMAGE, SECTORS_SERVED } from '../data/palappallilData';
 import { NavLink } from '../context/RouterContext';
 import { AnimatedNumber, AuroraInnerHero, TiltCard } from '../components/MotionPrimitives';
 import BulkSupplySection from '../components/BulkSupplySection';
-import Process from '../components/Process';
 
 const SERVICES_LIST = [
   {
@@ -226,8 +225,6 @@ export default function ServicesPage({ onSelectTier }) {
           })}
         </div>
       </section>
-
-      <Process />
     </motion.div>
   );
 }

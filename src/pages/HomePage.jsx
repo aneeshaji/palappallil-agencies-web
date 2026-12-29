@@ -20,7 +20,6 @@ import { useHomeScrollMotion } from '../lib/scrollMotion';
 import MarqueeStrip from '../components/MarqueeStrip';
 import StatsStrip from '../components/StatsStrip';
 import AboutSection from '../components/AboutSection';
-import Process from '../components/Process';
 import ValueProps from '../components/ValueProps';
 import RoomInspiration from '../components/RoomInspiration';
 import ConsultCta from '../components/ConsultCta';
@@ -282,10 +281,6 @@ export default function HomePage({
 
       <motion.div {...sectionReveal}>
         <ConsultCta onOpenQuote={onOpenQuote} />
-      </motion.div>
-
-      <motion.div {...sectionReveal}>
-        <Process />
       </motion.div>
 
       <MobileCtaBar onOpenQuote={onOpenQuote} />

@@ -14,7 +14,6 @@ import {
 import { NavLink } from '../context/RouterContext';
 import { AnimatedNumber, AuroraInnerHero, TiltCard } from '../components/MotionPrimitives';
 import TrustStrip from '../components/TrustStrip';
-import Process from '../components/Process';
 import { COMPANY_STATS, DELIVERY_DISTRICTS, PRODUCTS, TESTIMONIALS } from '../data/palappallilData';
 
 const imageFor = (id, fallbackIndex = 0) =>
@@ -346,8 +345,6 @@ export default function ProjectsPage({ onOpenQuote = () => {} }) {
           </div>
         </div>
       </section>
-
-      <Process />
 
       <section className="project-cta-band">
         <div className="container-1460 project-cta-inner">
